@@ -519,6 +519,69 @@ body {
   margin-top: 6px;
 }
 
+.stages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.stage-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stage-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.stage-badge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #E8F5E9;
+  color: var(--primary);
+}
+
+.stage-dims {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-family: monospace;
+}
+
+.stage-card img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: #1A1D20;
+}
+
+.stage-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.stage-desc {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.4;
+  flex: 1;
+}
+
 /* Soil Test Form */
 .form-grid {
   display: grid;
@@ -3183,6 +3246,18 @@ function renderAnalyze(container) {
       </div>
       <div id="preprocessWarnings" style="margin-top: 12px;"></div>
 
+      <!-- 5-Stage OpenCV Preprocessing Visualization -->
+      <div id="preprocessingStagesSection" style="margin-top: 20px; border-top: 1px dashed var(--border); padding-top: 16px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;">
+          <div>
+            <h4 style="font-size: 15px; font-weight: 700; color: var(--primary); margin: 0;">🖼️ 5-Stage OpenCV Preprocessing Pipeline</h4>
+            <p style="font-size: 12px; color: var(--text-muted); margin: 2px 0 0 0;">Step-by-step visual inspection from raw upload to final 224 × 224 CNN input, including isolated foreground and removed background.</p>
+          </div>
+          <span id="preprocessingGrabcutBadge" style="font-size: 11px; font-weight: 600;"></span>
+        </div>
+        <div id="preprocessingStagesBox"></div>
+      </div>
+
       <!-- Live CNN Soil Prediction Result -->
       <div id="cnnPredictionSection" style="margin-top: 20px; border-top: 1px dashed var(--border); padding-top: 16px;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
@@ -3580,7 +3655,67 @@ function showPreprocessResult(imageId, warnings = []) {
     }
     pairSelect.value = String(Number(imageId));
   }
+  loadPreprocessingStages(imageId);
   runLivePrediction(imageId);
+}
+
+async function loadPreprocessingStages(imageId) {
+  const box = document.getElementById('preprocessingStagesBox');
+  const badge = document.getElementById('preprocessingGrabcutBadge');
+  if (!box) return;
+
+  if (badge) badge.innerHTML = '';
+  box.innerHTML = `
+    <div style="padding: 14px; background: #F8FAF9; border-radius: 8px; text-align: center; color: var(--text-muted); font-size: 13px;">
+      ⏳ Generating 5 preprocessing stage previews...
+    </div>
+  `;
+
+  try {
+    const data = await fetchApi(`/api/images/${Number(imageId)}/preprocessing-stages`);
+    if (badge) {
+      badge.innerHTML = data.grabcut_succeeded
+        ? `<span class="status-badge green">GrabCut Segmentation Applied</span>`
+        : `<span class="status-badge yellow">GrabCut Fallback (Original Retained)</span>`;
+    }
+
+    const stages = data.stages || [];
+    if (!stages.length) {
+      box.innerHTML = `<div style="padding: 12px; color: var(--text-muted); font-size: 13px;">No preprocessing stages returned.</div>`;
+      return;
+    }
+
+    const noticeHtml = !data.grabcut_succeeded
+      ? `<div style="background: var(--status-yellow-bg); color: var(--status-yellow); padding: 8px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; margin-bottom: 10px;">
+           ℹ️ Background segmentation did not isolate a distinct foreground (&lt;35% area or uniform image); the original colour-corrected image was preserved for Stages 3–5.
+         </div>`
+      : '';
+
+    const cardsHtml = stages.map((s) => {
+      const dataUrl = `data:image/${escHtml(s.format || 'jpeg')};base64,${s.image_b64}`;
+      const safeName = `soil_img_${Number(imageId)}_stage_${Number(s.stage)}.jpg`;
+      return `
+        <div class="stage-card">
+          <div class="stage-card-header">
+            <span class="stage-badge">Stage ${Number(s.stage)}</span>
+            <span class="stage-dims">${Number(s.width)} × ${Number(s.height)}</span>
+          </div>
+          <img src="${dataUrl}" alt="${escHtml(s.label)}">
+          <div class="stage-title">${escHtml(s.label)}</div>
+          <div class="stage-desc">${escHtml(s.description)}</div>
+          <a href="${dataUrl}" download="${safeName}" class="btn btn-secondary" style="font-size: 11px; padding: 5px 8px; text-align: center; text-decoration: none;">⬇ Download</a>
+        </div>
+      `;
+    }).join('');
+
+    box.innerHTML = `${noticeHtml}<div class="stages-grid">${cardsHtml}</div>`;
+  } catch (err) {
+    box.innerHTML = `
+      <div style="background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; padding: 10px 12px; border-radius: 8px; font-size: 13px;">
+        ❌ Could not load preprocessing stages: ${escHtml(err.message || 'Unknown error')}
+      </div>
+    `;
+  }
 }
 
 async function runLivePrediction(imageId) {

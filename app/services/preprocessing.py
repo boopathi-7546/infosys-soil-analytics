@@ -4,8 +4,9 @@ noise reduction, and quality assessment.
 All functions operate on BGR uint8 numpy arrays (OpenCV convention).
 """
 from pathlib import Path
-from typing import Any
+from typing import Any, Dict, Optional, Tuple
 
+import base64
 import cv2
 import numpy as np
 
@@ -127,6 +128,112 @@ def inspect_and_preprocess(img_bgr: np.ndarray, image_id: int) -> dict[str, Any]
         "mean_rgb": mean_rgb,
         "quality_ok": quality_ok,
         "rejection_reason": rejection_reason,
+    }
+
+
+def remove_background_with_mask(
+    img: np.ndarray,
+) -> Tuple[np.ndarray, np.ndarray, bool]:
+    """GrabCut background removal returning (foreground_img, mask, grabcut_succeeded).
+
+    Returns:
+        foreground_img : BGR image with background pixels blacked out.
+        mask           : uint8 binary mask (255 = foreground, 0 = background).
+        grabcut_succeeded : False if GrabCut failed or kept < 35% of the image.
+    """
+    h, w = img.shape[:2]
+    bgd = np.zeros((1, 65), np.float64)
+    fgd = np.zeros((1, 65), np.float64)
+    try:
+        scale = 256 / max(h, w)
+        small = cv2.resize(img, (max(1, int(w * scale)), max(1, int(h * scale))), interpolation=cv2.INTER_AREA)
+        sm = np.zeros(small.shape[:2], np.uint8)
+        sh, sw = small.shape[:2]
+        srect = (int(sw * 0.05), int(sh * 0.05), int(sw * 0.90), int(sh * 0.90))
+        cv2.grabCut(small, sm, srect, bgd, fgd, 3, cv2.GC_INIT_WITH_RECT)
+        fg_small = np.where((sm == cv2.GC_FGD) | (sm == cv2.GC_PR_FGD), 255, 0).astype(np.uint8)
+        fg = cv2.resize(fg_small, (w, h), interpolation=cv2.INTER_NEAREST)
+    except cv2.error:
+        full_mask = np.full((h, w), 255, dtype=np.uint8)
+        return img.copy(), full_mask, False
+
+    if (fg > 0).mean() < 0.35:
+        full_mask = np.full((h, w), 255, dtype=np.uint8)
+        return img.copy(), full_mask, False
+
+    foreground = cv2.bitwise_and(img, img, mask=fg)
+    return foreground, fg, True
+
+
+def preprocess_with_stages(
+    img_bytes: bytes,
+    size: int = 224,
+    bg_removal: bool = True,
+) -> Dict[str, Any]:
+    """Run the full preprocessing pipeline and return all intermediate stages.
+
+    Returns a dict with keys:
+        original_b64         : base64 JPEG of the original image (original dimensions)
+        color_corrected_b64  : base64 JPEG after gray-world + CLAHE
+        foreground_b64       : base64 JPEG foreground-only (background blacked out)
+        removed_bg_b64       : base64 JPEG showing only the removed (background) region
+                               on a neutral grey canvas (makes the removed area visible)
+        final_b64            : base64 JPEG of the final 224×224 output fed to the CNN
+        original_width       : int
+        original_height      : int
+        final_size           : int (always = size parameter)
+        grabcut_succeeded    : bool
+    """
+    original = decode_bgr(img_bytes)
+    oh, ow = original.shape[:2]
+
+    # Stage 1: original
+    original_b64 = base64.b64encode(encode_jpeg(original)).decode()
+
+    # Stage 2: colour correction (gray-world + CLAHE)
+    color_corrected = gray_world(original)
+    color_corrected = normalize_illumination(color_corrected)
+    color_corrected_b64 = base64.b64encode(encode_jpeg(color_corrected)).decode()
+
+    # Stage 3 & 4: background removal
+    after_noise = reduce_noise(color_corrected)
+    if bg_removal:
+        foreground, mask, grabcut_ok = remove_background_with_mask(after_noise)
+    else:
+        h, w = after_noise.shape[:2]
+        foreground = after_noise.copy()
+        mask = np.full((h, w), 255, dtype=np.uint8)
+        grabcut_ok = False
+
+    foreground_b64 = base64.b64encode(encode_jpeg(foreground)).decode()
+
+    # Stage 4: show removed pixels on a neutral grey canvas
+    if grabcut_ok:
+        # Invert mask to get background region
+        bg_mask = cv2.bitwise_not(mask)
+        grey_canvas = np.full_like(after_noise, 128, dtype=np.uint8)
+        removed_region = cv2.bitwise_and(after_noise, after_noise, mask=bg_mask)
+        grey_part = cv2.bitwise_and(grey_canvas, grey_canvas, mask=cv2.bitwise_not(bg_mask))
+        removed_bg_img = cv2.add(removed_region, grey_part)
+    else:
+        # No background removed – show a uniform grey image with annotation
+        removed_bg_img = np.full_like(after_noise, 180, dtype=np.uint8)
+    removed_bg_b64 = base64.b64encode(encode_jpeg(removed_bg_img)).decode()
+
+    # Stage 5: resize to final CNN input
+    final = cv2.resize(foreground, (size, size), interpolation=cv2.INTER_AREA)
+    final_b64 = base64.b64encode(encode_jpeg(final)).decode()
+
+    return {
+        "original_b64": original_b64,
+        "color_corrected_b64": color_corrected_b64,
+        "foreground_b64": foreground_b64,
+        "removed_bg_b64": removed_bg_b64,
+        "final_b64": final_b64,
+        "original_width": ow,
+        "original_height": oh,
+        "final_size": size,
+        "grabcut_succeeded": grabcut_ok,
     }
 
 

@@ -8,7 +8,7 @@ from sqlalchemy import text
 
 from . import config
 from .database import Base, engine
-from .routers import auth, cnn, dataset, fields, images, ml_models, soil_tests
+from .routers import auth, cnn, dataset, fields, images, ml_models, npk_deficiency, soil_tests
 
 STATIC_DIR = Path(__file__).parent / "static"
 
@@ -58,6 +58,7 @@ app.include_router(soil_tests.router)
 app.include_router(dataset.router)
 app.include_router(cnn.router)
 app.include_router(ml_models.router)
+app.include_router(npk_deficiency.router)
 
 # Include routers with /api prefix (standard REST convention)
 app.include_router(auth.router, prefix="/api")
@@ -67,6 +68,7 @@ app.include_router(soil_tests.router, prefix="/api")
 app.include_router(dataset.router, prefix="/api")
 app.include_router(cnn.router, prefix="/api")
 app.include_router(ml_models.router, prefix="/api")
+app.include_router(npk_deficiency.router, prefix="/api")
 
 
 @app.get("/", include_in_schema=False)

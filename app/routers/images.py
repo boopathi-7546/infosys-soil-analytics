@@ -346,6 +346,107 @@ def preprocess_and_inspect(
 
 
 # ---------------------------------------------------------------------------
+# Preprocessing Stages Visualization Endpoint
+# ---------------------------------------------------------------------------
+
+
+@router.get(
+    "/images/{image_id}/preprocessing-stages",
+    summary="Get all preprocessing stage images as base64 JPEG",
+    description=(
+        "Returns 5 preprocessing stages for the specified soil image: "
+        "original, colour-corrected, foreground-only, removed-background preview, and final 224×224. "
+        "Requires ownership of the image. Each stage is returned as a base64-encoded JPEG string."
+    ),
+)
+def get_preprocessing_stages(
+    image_id: int,
+    size: int = Query(224, ge=32, le=1024, description="Output size for the final stage (default 224)"),
+    current_farmer: Farmer = Depends(get_current_farmer),
+    db: Session = Depends(get_db),
+):
+    """Five-stage OpenCV preprocessing visualization (authenticated, farmer-isolated)."""
+    obj = _get_farmer_image_or_404(image_id, current_farmer, db)
+    try:
+        img_bytes = storage.read_image(obj.file_path)
+    except FileNotFoundError:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Image file missing on disk")
+
+    try:
+        stages = preprocessing.preprocess_with_stages(img_bytes, size=size, bg_removal=True)
+    except Exception as exc:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail=f"Preprocessing failed: {exc}",
+        )
+
+    return {
+        "image_id": image_id,
+        "grabcut_succeeded": stages["grabcut_succeeded"],
+        "original_width": stages["original_width"],
+        "original_height": stages["original_height"],
+        "final_size": stages["final_size"],
+        "stages": [
+            {
+                "stage": 1,
+                "label": "Original Image",
+                "description": "Raw uploaded image before any processing.",
+                "image_b64": stages["original_b64"],
+                "width": stages["original_width"],
+                "height": stages["original_height"],
+                "format": "jpeg",
+            },
+            {
+                "stage": 2,
+                "label": "Colour-Corrected",
+                "description": "After partial gray-world colour balance and CLAHE illumination normalisation.",
+                "image_b64": stages["color_corrected_b64"],
+                "width": stages["original_width"],
+                "height": stages["original_height"],
+                "format": "jpeg",
+            },
+            {
+                "stage": 3,
+                "label": "Foreground Only",
+                "description": (
+                    "Background removed using GrabCut segmentation. Background pixels are blacked out."
+                    if stages["grabcut_succeeded"]
+                    else "GrabCut did not converge or retained too little foreground; original used."
+                ),
+                "image_b64": stages["foreground_b64"],
+                "width": stages["original_width"],
+                "height": stages["original_height"],
+                "format": "jpeg",
+                "grabcut_applied": stages["grabcut_succeeded"],
+            },
+            {
+                "stage": 4,
+                "label": "Removed Background Preview",
+                "description": (
+                    "Pixels classified as background shown on a neutral grey canvas."
+                    if stages["grabcut_succeeded"]
+                    else "Background removal was not applied; uniform grey shown."
+                ),
+                "image_b64": stages["removed_bg_b64"],
+                "width": stages["original_width"],
+                "height": stages["original_height"],
+                "format": "jpeg",
+                "grabcut_applied": stages["grabcut_succeeded"],
+            },
+            {
+                "stage": 5,
+                "label": f"Final {size}×{size} Input",
+                "description": f"Resized to {size}×{size} pixels — the exact tensor fed to the EfficientNet-B0 CNN.",
+                "image_b64": stages["final_b64"],
+                "width": size,
+                "height": size,
+                "format": "jpeg",
+            },
+        ],
+    }
+
+
+# ---------------------------------------------------------------------------
 # CNN Soil Prediction Endpoints
 # ---------------------------------------------------------------------------
 @router.post("/images/{image_id}/predict", response_model=SoilPredictionOut, status_code=status.HTTP_200_OK)
