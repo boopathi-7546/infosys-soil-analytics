@@ -569,6 +569,72 @@ body {
   background: #1A1D20;
 }
 
+.stage-card img.stage-img-checkerboard {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(45deg, #d1d5db 25%, transparent 25%),
+    linear-gradient(-45deg, #d1d5db 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #d1d5db 75%),
+    linear-gradient(-45deg, transparent 75%, #d1d5db 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+.stage-empty-state {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  border: 1px dashed #F59E0B;
+  background: #FFFBEB;
+  color: #92400E;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.saved-images-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.saved-image-tile {
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  padding: 8px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+
+.saved-image-tile:hover {
+  border-color: var(--primary);
+}
+
+.saved-image-tile.active {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(27, 94, 32, 0.12);
+  background: #F4FBF7;
+}
+
+.saved-image-tile img {
+  width: 100%;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
 .stage-title {
   font-size: 13px;
   font-weight: 700;
@@ -3229,10 +3295,29 @@ function renderAnalyze(container) {
       </div>
     </div>
 
+    <!-- Previous Uploaded Soil Images (Persisted in PostgreSQL) -->
+    <div id="previousImagesCard" class="card" style="margin-bottom: 24px;">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">🗂️ Uploaded Soil Images</h3>
+          <div class="card-subtitle">Saved in PostgreSQL for your active farm • Automatically restored across page refreshes</div>
+        </div>
+        <span id="savedImagesCountBadge" class="status-badge">Loading...</span>
+      </div>
+      <div id="savedImagesBox">
+        <div style="padding: 12px; color: var(--text-muted); font-size: 13px;">⏳ Loading your saved soil images...</div>
+      </div>
+    </div>
+
     <!-- Preprocessing Comparison Display (Module 4) -->
     <div id="preprocessResultCard" class="card" style="display: none;">
-      <h3 class="card-title">🔬 OpenCV Image Preprocessing (224 × 224 CNN Normalization)</h3>
-      <p class="card-subtitle">Lighting correction with partial Gray-World, CLAHE illumination adjustment, noise filtering and background extraction.</p>
+      <div class="card-header" style="margin-bottom: 8px;">
+        <div>
+          <h3 class="card-title">🔬 OpenCV Image Preprocessing (224 × 224 CNN Normalization)</h3>
+          <p class="card-subtitle">Lighting correction with partial Gray-World, CLAHE illumination adjustment, noise filtering and background extraction.</p>
+        </div>
+        <span id="activeImageMetaBadge" style="font-size: 12px; font-weight: 600; color: var(--text-muted);"></span>
+      </div>
       
       <div class="comparison-grid">
         <div class="comparison-item">
@@ -3442,7 +3527,8 @@ function bindAnalyzeEvents() {
         body: formData,
       });
       showToast('Image uploaded and preprocessed successfully!', 'success');
-      showPreprocessResult(res.image.id, res.warnings);
+      showPreprocessResult(res.image.id, res.warnings, res.image);
+      loadSavedFieldImages({ autoSelectLatest: false, activeImageId: res.image.id });
     } catch (err) {
       showToast('Upload error: ' + err.message, 'error');
     }
@@ -3549,21 +3635,16 @@ function bindAnalyzeEvents() {
       btnUse.style.display = 'none';
       placeholder.style.display = 'block';
       snapImg.style.display = 'none';
-      showPreprocessResult(res.image.id, res.warnings);
+      showPreprocessResult(res.image.id, res.warnings, res.image);
+      loadSavedFieldImages({ autoSelectLatest: false, activeImageId: res.image.id });
     } catch (err) {
       showToast('Camera upload error: ' + err.message, 'error');
     }
   };
 
-  // --- Soil Laboratory Test Form Handler ---
-  const pairSelect = document.getElementById('pairSoilImageSelect');
-  if (pairSelect && state.activeFieldId) {
-    fetchApi(`/api/fields/${state.activeFieldId}/images`).then((imgs) => {
-      const unpaired = (imgs || []).filter(img => img.soil_test_id == null);
-      pairSelect.innerHTML = '<option value="">-- None (Do not pair) --</option>' + unpaired.map(img =>
-        `<option value="${Number(img.id)}">Image #${Number(img.id)} (${escHtml(img.original_filename || img.original_format)})</option>`
-      ).join('');
-    }).catch(() => {});
+  // --- Load Persisted Soil Images & Populate Pairing Dropdown ---
+  if (state.activeFieldId) {
+    loadSavedFieldImages({ autoSelectLatest: true });
   }
 
   document.getElementById('soilTestForm').onsubmit = async (e) => {
@@ -3622,12 +3703,140 @@ function stopCamera() {
   }
 }
 
-function showPreprocessResult(imageId, warnings = []) {
+function _updateActiveImageBadge(imgMeta, restored = false) {
+  const metaBadge = document.getElementById('activeImageMetaBadge');
+  if (!metaBadge || !imgMeta) return;
+  const fname = imgMeta.original_filename || `soil_${imgMeta.id}.${imgMeta.original_format || 'jpg'}`;
+  const dims = (imgMeta.width && imgMeta.height) ? `${imgMeta.width} × ${imgMeta.height}` : '';
+  const statusText = restored ? 'Restored from PostgreSQL' : 'Uploaded & Saved';
+  metaBadge.innerHTML = `
+    <span class="status-badge green" style="margin-right: 6px;">${statusText}</span>
+    <span>Image #${Number(imgMeta.id)} • <b>${escHtml(fname)}</b>${dims ? ` (${dims})` : ''}</span>
+  `;
+}
+
+async function loadSavedFieldImages({ autoSelectLatest = true, activeImageId = null } = {}) {
+  const box = document.getElementById('savedImagesBox');
+  const countBadge = document.getElementById('savedImagesCountBadge');
+  const pairSelect = document.getElementById('pairSoilImageSelect');
+  if (!state.activeFieldId) return;
+
+  try {
+    const imgs = (await fetchApi(`/api/fields/${state.activeFieldId}/images`)) || [];
+    state.savedFieldImages = imgs;
+
+    // Populate pairing dropdown
+    if (pairSelect) {
+      const unpaired = imgs.filter(img => img.soil_test_id == null);
+      pairSelect.innerHTML = '<option value="">-- None (Do not pair) --</option>' + unpaired.map(img =>
+        `<option value="${Number(img.id)}">Image #${Number(img.id)} (${escHtml(img.original_filename || img.original_format)})</option>`
+      ).join('');
+      if (activeImageId) {
+        pairSelect.value = String(Number(activeImageId));
+      }
+    }
+
+    if (countBadge) {
+      countBadge.textContent = `${imgs.length} Saved`;
+      countBadge.className = imgs.length > 0 ? 'status-badge green' : 'status-badge';
+    }
+
+    if (!box) return;
+    if (imgs.length === 0) {
+      box.innerHTML = `
+        <div style="padding: 20px; text-align: center; background: var(--bg); border: 1px dashed var(--border); border-radius: 10px; color: var(--text-muted); font-size: 13px;">
+          📷 No soil images uploaded yet for this farm. Select a file or capture a photo above to get started.
+        </div>
+      `;
+      return;
+    }
+
+    const selectedId = activeImageId || (autoSelectLatest ? imgs[0].id : state.activeImageId);
+    state.activeImageId = selectedId;
+
+    box.innerHTML = `
+      <div class="saved-images-grid">
+        ${imgs.map((img) => {
+          const isActive = Number(img.id) === Number(selectedId);
+          const fname = img.original_filename || `soil_${img.id}.${img.original_format || 'jpg'}`;
+          const dt = img.uploaded_at ? new Date(img.uploaded_at).toLocaleString() : '';
+          return `
+            <button type="button" class="saved-image-tile ${isActive ? 'active' : ''}" data-image-id="${Number(img.id)}">
+              <img src="${authImgUrl(`/api/images/${Number(img.id)}/file`)}" alt="${escHtml(fname)}">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 4px;">
+                <span style="font-size: 11px; font-weight: 700; color: var(--primary);">#${Number(img.id)}</span>
+                ${isActive ? '<span class="status-badge green" style="font-size: 10px; padding: 1px 6px;">Active</span>' : ''}
+              </div>
+              <div style="font-size: 12px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${escHtml(fname)}">${escHtml(fname)}</div>
+              <div style="font-size: 10px; color: var(--text-muted);">${Number(img.width)} × ${Number(img.height)} • ${escHtml(dt)}</div>
+            </button>
+          `;
+        }).join('')}
+      </div>
+    `;
+
+    box.querySelectorAll('.saved-image-tile').forEach((btn) => {
+      btn.onclick = () => {
+        const id = Number(btn.getAttribute('data-image-id'));
+        const found = (state.savedFieldImages || []).find(i => Number(i.id) === id);
+        if (found) {
+          restoreImageAnalysis(found);
+          loadSavedFieldImages({ autoSelectLatest: false, activeImageId: found.id });
+        }
+      };
+    });
+
+    if (autoSelectLatest && imgs.length > 0) {
+      restoreImageAnalysis(imgs[0]);
+    }
+  } catch (err) {
+    if (countBadge) countBadge.textContent = 'Error';
+    if (box) {
+      box.innerHTML = `<div style="padding: 12px; color: #B91C1C; font-size: 13px;">Could not load saved images: ${escHtml(err.message)}</div>`;
+    }
+  }
+}
+
+function restoreImageAnalysis(imgMeta) {
+  if (!imgMeta || !imgMeta.id) return;
+  const imageId = Number(imgMeta.id);
+  state.activeImageId = imageId;
   const card = document.getElementById('preprocessResultCard');
   if (!card) return;
   card.style.display = 'block';
   document.getElementById('cmpOriginalImg').src = authImgUrl(`/api/images/${imageId}/file?t=${Date.now()}`);
   document.getElementById('cmpProcessedImg').src = authImgUrl(`/api/images/${imageId}/preprocessed?t=${Date.now()}`);
+  _updateActiveImageBadge(imgMeta, true);
+
+  const fname = imgMeta.original_filename || `soil_${imageId}.${imgMeta.original_format || 'jpg'}`;
+  const warnDiv = document.getElementById('preprocessWarnings');
+  if (warnDiv) {
+    warnDiv.innerHTML = `
+      <div style="background: var(--status-green-bg); color: var(--status-green); padding: 8px 12px; border-radius: 6px; font-size: 13px; font-weight: 600;">
+        ✓ Restored saved image <b>#${imageId} (${escHtml(fname)})</b> from PostgreSQL.
+      </div>
+    `;
+  }
+
+  const pairSelect = document.getElementById('pairSoilImageSelect');
+  if (pairSelect) {
+    pairSelect.value = String(imageId);
+  }
+
+  loadPreprocessingStages(imageId);
+  runLivePrediction(imageId, true);
+}
+
+function showPreprocessResult(imageId, warnings = [], imgMeta = null) {
+  const card = document.getElementById('preprocessResultCard');
+  if (!card) return;
+  state.activeImageId = Number(imageId);
+  card.style.display = 'block';
+  document.getElementById('cmpOriginalImg').src = authImgUrl(`/api/images/${imageId}/file?t=${Date.now()}`);
+  document.getElementById('cmpProcessedImg').src = authImgUrl(`/api/images/${imageId}/preprocessed?t=${Date.now()}`);
+  if (imgMeta) {
+    _updateActiveImageBadge(imgMeta, false);
+  }
 
   const warnDiv = document.getElementById('preprocessWarnings');
   if (warnings && warnings.length > 0) {
@@ -3656,7 +3865,7 @@ function showPreprocessResult(imageId, warnings = []) {
     pairSelect.value = String(Number(imageId));
   }
   loadPreprocessingStages(imageId);
-  runLivePrediction(imageId);
+  runLivePrediction(imageId, false);
 }
 
 async function loadPreprocessingStages(imageId) {
@@ -3673,10 +3882,11 @@ async function loadPreprocessingStages(imageId) {
 
   try {
     const data = await fetchApi(`/api/images/${Number(imageId)}/preprocessing-stages`);
+    const fgPct = data.foreground_ratio != null ? Math.round(data.foreground_ratio * 100) : null;
     if (badge) {
       badge.innerHTML = data.grabcut_succeeded
-        ? `<span class="status-badge green">GrabCut Segmentation Applied</span>`
-        : `<span class="status-badge yellow">GrabCut Fallback (Original Retained)</span>`;
+        ? `<span class="status-badge green">✓ Segmentation Succeeded${fgPct !== null ? ` (${fgPct}% soil foreground)` : ''}</span>`
+        : `<span class="status-badge yellow">⚠ Segmentation Failed — Original Preserved</span>`;
     }
 
     const stages = data.stages || [];
@@ -3687,23 +3897,33 @@ async function loadPreprocessingStages(imageId) {
 
     const noticeHtml = !data.grabcut_succeeded
       ? `<div style="background: var(--status-yellow-bg); color: var(--status-yellow); padding: 8px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; margin-bottom: 10px;">
-           ℹ️ Background segmentation did not isolate a distinct foreground (&lt;35% area or uniform image); the original colour-corrected image was preserved for Stages 3–5.
+           ⚠️ Background segmentation could not reliably separate foreground from background. No artificial mask was generated; the original colour-corrected image is preserved.
          </div>`
       : '';
 
     const cardsHtml = stages.map((s) => {
-      const dataUrl = `data:image/${escHtml(s.format || 'jpeg')};base64,${s.image_b64}`;
-      const safeName = `soil_img_${Number(imageId)}_stage_${Number(s.stage)}.jpg`;
+      const fmt = (s.format || 'jpeg').toLowerCase();
+      const hasImg = Boolean(s.image_b64);
+      const dataUrl = hasImg ? `data:image/${escHtml(fmt)};base64,${s.image_b64}` : '';
+      const ext = fmt === 'png' ? 'png' : 'jpg';
+      const safeName = `soil_img_${Number(imageId)}_stage_${Number(s.stage)}.${ext}`;
+      const imgClass = Number(s.stage) === 3 ? 'stage-img-checkerboard' : '';
+      const mediaHtml = hasImg
+        ? `<img src="${dataUrl}" class="${imgClass}" alt="${escHtml(s.label)}">`
+        : `<div class="stage-empty-state">Segmentation failed — no background pixels were removed.</div>`;
+      const downloadHtml = hasImg
+        ? `<a href="${dataUrl}" download="${safeName}" class="btn btn-secondary" style="font-size: 11px; padding: 5px 8px; text-align: center; text-decoration: none;">⬇ Download (${ext.toUpperCase()})</a>`
+        : `<span style="font-size: 11px; color: var(--text-muted); text-align: center; padding: 5px 8px;">No removed-background image</span>`;
       return `
         <div class="stage-card">
           <div class="stage-card-header">
             <span class="stage-badge">Stage ${Number(s.stage)}</span>
             <span class="stage-dims">${Number(s.width)} × ${Number(s.height)}</span>
           </div>
-          <img src="${dataUrl}" alt="${escHtml(s.label)}">
+          ${mediaHtml}
           <div class="stage-title">${escHtml(s.label)}</div>
           <div class="stage-desc">${escHtml(s.description)}</div>
-          <a href="${dataUrl}" download="${safeName}" class="btn btn-secondary" style="font-size: 11px; padding: 5px 8px; text-align: center; text-decoration: none;">⬇ Download</a>
+          ${downloadHtml}
         </div>
       `;
     }).join('');
@@ -3718,16 +3938,26 @@ async function loadPreprocessingStages(imageId) {
   }
 }
 
-async function runLivePrediction(imageId) {
+async function runLivePrediction(imageId, preferCached = false) {
   const resultBox = document.getElementById('cnnPredictionResultBox');
   if (!resultBox) return;
   resultBox.innerHTML = `
     <div style="padding: 16px; background: #F8FAF9; border-radius: 8px; text-align: center; color: var(--text-muted); font-size: 13px;">
-      <span style="display: inline-block; animation: spin 1s linear infinite; margin-right: 6px;">⏳</span> Running EfficientNet-B0 inference across 6 soil categories...
+      <span style="display: inline-block; animation: spin 1s linear infinite; margin-right: 6px;">⏳</span> ${preferCached ? 'Restoring saved CNN prediction...' : 'Running EfficientNet-B0 inference across 6 soil categories...'}
     </div>
   `;
   try {
-    const res = await fetchApi(`/api/images/${imageId}/predict`, { method: 'POST' });
+    let res = null;
+    if (preferCached) {
+      try {
+        res = await fetchApi(`/api/images/${imageId}/prediction`);
+      } catch (_notFound) {
+        res = null;
+      }
+    }
+    if (!res) {
+      res = await fetchApi(`/api/images/${imageId}/predict`, { method: 'POST' });
+    }
     const pred = res.prediction;
     const formatName = (k) => k.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
 

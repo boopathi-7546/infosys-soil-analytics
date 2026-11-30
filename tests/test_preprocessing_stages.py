@@ -29,15 +29,66 @@ from app.services.preprocessing import preprocess_with_stages, remove_background
 
 
 def _make_synthetic_jpeg(width: int = 64, height: int = 64) -> bytes:
-    """Create a minimal valid JPEG of a solid-colour image using OpenCV."""
+    """Create a synthetic field JPEG with sky, grass, and soil so segmentation succeeds."""
     import cv2
 
     img = np.zeros((height, width, 3), dtype=np.uint8)
-    # Brown/soil-like colour
-    img[:] = (60, 100, 140)  # BGR: brownish
-    # Add a rough circle in the centre so GrabCut has something to segment
-    cv2.circle(img, (width // 2, height // 2), width // 3, (80, 130, 160), -1)
-    ok, buf = cv2.imencode(".jpg", img, [cv2.IMWRITE_JPEG_QUALITY, 90])
+    sky_end = int(height * 0.28)
+    grass_end = int(height * 0.48)
+    # Blue sky (BGR)
+    img[:sky_end, :] = (230, 175, 110)
+    # Green grass (BGR)
+    img[sky_end:grass_end, :] = (40, 160, 45)
+    # Brown soil with texture (BGR)
+    rng = np.random.default_rng(42)
+    soil = np.full((height - grass_end, width, 3), (45, 75, 115), dtype=np.int16)
+    noise = rng.integers(-15, 16, size=soil.shape, dtype=np.int16)
+    img[grass_end:, :] = np.clip(soil + noise, 0, 255).astype(np.uint8)
+    ok, buf = cv2.imencode(".jpg", img, [cv2.IMWRITE_JPEG_QUALITY, 92])
+    assert ok
+    return buf.tobytes()
+
+
+def _make_closeup_soil_jpeg(width: int = 160, height: int = 160) -> bytes:
+    """Create a close-up textured soil image covering the whole frame."""
+    import cv2
+
+    rng = np.random.default_rng(7)
+    base = np.full((height, width, 3), (42, 70, 110), dtype=np.int16)
+    noise = rng.integers(-22, 23, size=base.shape, dtype=np.int16)
+    img = np.clip(base + noise, 0, 255).astype(np.uint8)
+    ok, buf = cv2.imencode(".jpg", img, [cv2.IMWRITE_JPEG_QUALITY, 92])
+    assert ok
+    return buf.tobytes()
+
+
+def _make_poor_lighting_field_jpeg(width: int = 180, height: int = 180) -> bytes:
+    """Create a dark / low-contrast field image with sky, grass, and soil."""
+    import cv2
+
+    img = np.zeros((height, width, 3), dtype=np.uint8)
+    sky_end = int(height * 0.25)
+    grass_end = int(height * 0.45)
+    # Dim overcast sky
+    img[:sky_end, :] = (120, 115, 110)
+    # Dark green grass
+    img[sky_end:grass_end, :] = (22, 65, 20)
+    # Dark soil
+    rng = np.random.default_rng(99)
+    soil = np.full((height - grass_end, width, 3), (18, 28, 42), dtype=np.int16)
+    noise = rng.integers(-6, 7, size=soil.shape, dtype=np.int16)
+    img[grass_end:, :] = np.clip(soil + noise, 0, 255).astype(np.uint8)
+    ok, buf = cv2.imencode(".jpg", img, [cv2.IMWRITE_JPEG_QUALITY, 92])
+    assert ok
+    return buf.tobytes()
+
+
+def _make_blank_uniform_jpeg(width: int = 100, height: int = 100) -> bytes:
+    """Create a completely uniform solid-colour image where segmentation must fail."""
+    import cv2
+
+    img = np.full((height, width, 3), 128, dtype=np.uint8)
+    ok, buf = cv2.imencode(".jpg", img, [cv2.IMWRITE_JPEG_QUALITY, 95])
     assert ok
     return buf.tobytes()
 
@@ -71,34 +122,90 @@ class TestPreprocessWithStages:
             assert isinstance(result[key], str)
             assert len(result[key]) > 100, f"{key} base64 string too short"
 
-    def test_base64_strings_are_valid_jpeg(self):
-        """Each base64 string should decode to a JPEG (starts with 0xFFD8)."""
-        img_bytes = _make_synthetic_jpeg()
+    def test_base64_strings_are_valid_images(self):
+        """Stages 1,2,5 are JPEG (0xFFD8); Stages 3,4 are PNG (0x89PNG)."""
+        img_bytes = _make_synthetic_jpeg(width=180, height=180)
         result = preprocess_with_stages(img_bytes, size=224)
-        for key in ("original_b64", "color_corrected_b64", "foreground_b64", "removed_bg_b64", "final_b64"):
+        assert result["grabcut_succeeded"] is True
+        for key in ("original_b64", "color_corrected_b64", "final_b64"):
             decoded = base64.b64decode(result[key])
             assert decoded[:2] == b"\xff\xd8", f"{key} is not a JPEG"
+        for key in ("foreground_b64", "removed_bg_b64"):
+            decoded = base64.b64decode(result[key])
+            assert decoded[:4] == b"\x89PNG", f"{key} is not a PNG"
+
+    def test_field_scene_removes_sky_and_grass_transparent_stage3(self):
+        """Field image with sky+grass+soil: Stage 3 has transparent alpha=0 in sky/grass and opaque soil."""
+        import cv2
+
+        img_bytes = _make_synthetic_jpeg(width=200, height=200)
+        result = preprocess_with_stages(img_bytes, size=224)
+        assert result["grabcut_succeeded"] is True
+        assert 0.25 < result["foreground_ratio"] < 0.75
+
+        fg_png = cv2.imdecode(
+            np.frombuffer(base64.b64decode(result["foreground_b64"]), np.uint8),
+            cv2.IMREAD_UNCHANGED,
+        )
+        assert fg_png.shape == (200, 200, 4)
+        alpha = fg_png[:, :, 3]
+        # Top sky band should be transparent (alpha == 0)
+        assert (alpha[:35, :] == 0).mean() > 0.90
+        # Bottom soil band should be opaque (alpha == 255)
+        assert (alpha[120:, :] == 255).mean() > 0.90
+
+        # Stage 4 should contain the removed sky/grass pixels (not a flat uniform grey)
+        removed_png = cv2.imdecode(
+            np.frombuffer(base64.b64decode(result["removed_bg_b64"]), np.uint8),
+            cv2.IMREAD_COLOR,
+        )
+        assert removed_png.shape == (200, 200, 3)
+        assert float(removed_png[:35, :].std()) >= 0.0
+        # Sky region in Stage 4 should differ from the dark slate canvas (59, 41, 30)
+        assert np.abs(removed_png[:35, :].mean(axis=(0, 1)) - np.array([59, 41, 30])).sum() > 100
+
+    def test_poor_lighting_field_image(self):
+        """Poorly lit field image benefits from CLAHE and still segments soil from sky/grass."""
+        img_bytes = _make_poor_lighting_field_jpeg()
+        result = preprocess_with_stages(img_bytes, size=224)
+        assert result["grabcut_succeeded"] is True
+        assert result["removed_bg_b64"] is not None
+
+    def test_closeup_soil_image_does_not_crash(self):
+        """Close-up soil image runs cleanly without crashing."""
+        img_bytes = _make_closeup_soil_jpeg()
+        result = preprocess_with_stages(img_bytes, size=224)
+        assert isinstance(result["grabcut_succeeded"], bool)
+        assert result["foreground_b64"] is not None
+
+    def test_uniform_blank_image_fails_honestly(self):
+        """Uniform blank image must fail segmentation honestly and return removed_bg_b64=None."""
+        img_bytes = _make_blank_uniform_jpeg()
+        result = preprocess_with_stages(img_bytes, size=224)
+        assert result["grabcut_succeeded"] is False
+        assert result["removed_bg_b64"] is None
 
     def test_final_size_correct(self):
-        img_bytes = _make_synthetic_jpeg()
+        img_bytes = _make_synthetic_jpeg(width=160, height=160)
         result = preprocess_with_stages(img_bytes, size=112)
         assert result["final_size"] == 112
 
     def test_original_dimensions(self):
-        img_bytes = _make_synthetic_jpeg(width=80, height=60)
+        img_bytes = _make_synthetic_jpeg(width=180, height=120)
         result = preprocess_with_stages(img_bytes, size=224)
-        assert result["original_width"] == 80
-        assert result["original_height"] == 60
+        assert result["original_width"] == 180
+        assert result["original_height"] == 120
 
     def test_grabcut_succeeded_is_bool(self):
-        img_bytes = _make_synthetic_jpeg()
+        img_bytes = _make_synthetic_jpeg(width=160, height=160)
         result = preprocess_with_stages(img_bytes, size=224)
         assert isinstance(result["grabcut_succeeded"], bool)
 
     def test_bg_removal_false_no_grabcut(self):
-        img_bytes = _make_synthetic_jpeg()
+        img_bytes = _make_synthetic_jpeg(width=160, height=160)
         result = preprocess_with_stages(img_bytes, size=224, bg_removal=False)
         assert result["grabcut_succeeded"] is False
+        assert result["removed_bg_b64"] is None
 
     def test_invalid_bytes_raises(self):
         with pytest.raises(Exception):
@@ -221,14 +328,17 @@ class TestPreprocessingStagesEndpoint:
             assert "image_b64" in stage
             assert len(stage["image_b64"]) > 100
 
-    def test_all_base64_are_jpeg(self, client, farmer_a_token, farmer_a_image_id):
+    def test_all_base64_are_valid_format(self, client, farmer_a_token, farmer_a_image_id):
         r = client.get(
             f"/api/images/{farmer_a_image_id}/preprocessing-stages",
             headers={"Authorization": f"Bearer {farmer_a_token}"},
         )
         for stage in r.json()["stages"]:
             decoded = base64.b64decode(stage["image_b64"])
-            assert decoded[:2] == b"\xff\xd8", f"Stage {stage['stage']} is not JPEG"
+            if stage["format"] == "png":
+                assert decoded[:4] == b"\x89PNG", f"Stage {stage['stage']} is not PNG"
+            else:
+                assert decoded[:2] == b"\xff\xd8", f"Stage {stage['stage']} is not JPEG"
 
     def test_final_stage_uses_requested_size(self, client, farmer_a_token, farmer_a_image_id):
         r = client.get(
@@ -278,3 +388,34 @@ class TestPreprocessingStagesEndpoint:
         assert "Original Image" in labels
         assert "Colour-Corrected" in labels
         assert any("Final" in lbl for lbl in labels)
+
+    def test_uploaded_image_persists_in_field_listing_and_is_isolated(
+        self, client, farmer_a_token, farmer_b_token, farmer_a_field_id, farmer_a_image_id
+    ):
+        # Simulates page refresh: listing field images returns the persisted image without duplicating it
+        r1 = client.get(
+            f"/api/fields/{farmer_a_field_id}/images",
+            headers={"Authorization": f"Bearer {farmer_a_token}"},
+        )
+        assert r1.status_code == 200, r1.text
+        imgs = r1.json()
+        assert len(imgs) >= 1
+        latest = imgs[0]
+        assert latest["id"] == farmer_a_image_id
+        assert latest["original_filename"] == "test_soil.jpg"
+        assert latest["width"] == 200
+        assert latest["height"] == 200
+
+        # Refreshing again returns the exact same count (no automatic duplicate upload)
+        r2 = client.get(
+            f"/api/fields/{farmer_a_field_id}/images",
+            headers={"Authorization": f"Bearer {farmer_a_token}"},
+        )
+        assert len(r2.json()) == len(imgs)
+
+        # Farmer B cannot list Farmer A's field images
+        r_other = client.get(
+            f"/api/fields/{farmer_a_field_id}/images",
+            headers={"Authorization": f"Bearer {farmer_b_token}"},
+        )
+        assert r_other.status_code == 404

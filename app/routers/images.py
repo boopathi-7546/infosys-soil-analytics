@@ -383,6 +383,7 @@ def get_preprocessing_stages(
     return {
         "image_id": image_id,
         "grabcut_succeeded": stages["grabcut_succeeded"],
+        "foreground_ratio": stages["foreground_ratio"],
         "original_width": stages["original_width"],
         "original_height": stages["original_height"],
         "final_size": stages["final_size"],
@@ -407,36 +408,40 @@ def get_preprocessing_stages(
             },
             {
                 "stage": 3,
-                "label": "Foreground Only",
+                "label": "Background-Removed (Foreground)",
                 "description": (
-                    "Background removed using GrabCut segmentation. Background pixels are blacked out."
+                    "Isolated soil/ground region with transparent background (PNG RGBA)."
                     if stages["grabcut_succeeded"]
-                    else "GrabCut did not converge or retained too little foreground; original used."
+                    else "Segmentation failed or no background detected; original colour-corrected image preserved."
                 ),
                 "image_b64": stages["foreground_b64"],
                 "width": stages["original_width"],
                 "height": stages["original_height"],
-                "format": "jpeg",
+                "format": "png",
                 "grabcut_applied": stages["grabcut_succeeded"],
             },
             {
                 "stage": 4,
-                "label": "Removed Background Preview",
+                "label": "Removed Background",
                 "description": (
-                    "Pixels classified as background shown on a neutral grey canvas."
+                    "Actual pixels removed from the original image (e.g., sky, grass), shown against a contrasting dark slate background."
                     if stages["grabcut_succeeded"]
-                    else "Background removal was not applied; uniform grey shown."
+                    else "Background segmentation failed — no pixels were removed."
                 ),
                 "image_b64": stages["removed_bg_b64"],
                 "width": stages["original_width"],
                 "height": stages["original_height"],
-                "format": "jpeg",
+                "format": "png",
                 "grabcut_applied": stages["grabcut_succeeded"],
             },
             {
                 "stage": 5,
                 "label": f"Final {size}×{size} Input",
-                "description": f"Resized to {size}×{size} pixels — the exact tensor fed to the EfficientNet-B0 CNN.",
+                "description": (
+                    f"Resized to {size}×{size} pixels with background removed — fed to the EfficientNet-B0 CNN."
+                    if stages["grabcut_succeeded"]
+                    else f"Resized to {size}×{size} pixels (original preserved because segmentation did not succeed)."
+                ),
                 "image_b64": stages["final_b64"],
                 "width": size,
                 "height": size,
