@@ -1,174 +1,111 @@
-# AI-Powered Soil Analytics System for Nutrient Assessment and Intelligent Crop Advisory
+# SoilSense AI — AI-Powered Soil Analytics & Crop Advisory System
 
 [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB.svg?style=flat&logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.110+-009688.svg?style=flat&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791.svg?style=flat&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 [![OpenCV](https://img.shields.io/badge/OpenCV-4.9+-5C3EE8.svg?style=flat&logo=opencv&logoColor=white)](https://opencv.org/)
-[![Tests](https://img.shields.io/badge/Tests-31%20Passed-2EA44F.svg?style=flat&logo=pytest&logoColor=white)](tests/)
+[![XGBoost](https://img.shields.io/badge/XGBoost-ML%20%2B%20SHAP-FF6600.svg?style=flat)](https://xgboost.readthedocs.io/)
 
-An end-to-end enterprise agricultural analytics system combining **OpenCV image preprocessing (224×224 CNN input)**, **laboratory soil test ingestion (N, P, K, pH, Organic Matter, Moisture)**, **PostgreSQL 16 persistence**, and an **agronomic rule-based crop advisory engine** presented through a farmer-friendly, multilingual dashboard.
-
----
-
-## 🏗️ Architecture Overview
-
-```mermaid
-flowchart TD
-    subgraph Client["Farmer Client Interface"]
-        A1["📱 Android Chrome Live Camera\n(getUserMedia rear lens)"]
-        A2["📁 Gallery / Desktop Upload\n(JPEG / JPG / PNG)"]
-        A3["🧪 Lab Soil Test Form\n(N, P, K, pH, OM, Moisture)"]
-    end
-
-    subgraph Backend["FastAPI Backend (app/)"]
-        B1["/api/images/upload-base64\n& /fields/{id}/images"]
-        B2["Image Validation Engine\nPillow verify & EXIF sanitization"]
-        B3["OpenCV Preprocessing\nGray-World + CLAHE + 224x224 Resize"]
-        B4["/api/soil-tests\nValidation & Health Scoring"]
-        B5["Agronomic Advisory Engine\nCrop Compatibility & Soil Remedies"]
-        B6["/api/dataset/status\nBenchmark Distribution"]
-    end
-
-    subgraph Storage["Storage & Persistence"]
-        DB[("🐘 PostgreSQL 16\n(soildb)")]
-        Disk[("💾 uploads/ & data/processed/\n(Preprocessed artifacts)")]
-    end
-
-    A1 -->|Base64 JSON| B1
-    A2 -->|Multipart/Form-Data| B1
-    A3 -->|JSON Payload| B4
-
-    B1 --> B2 --> B3 --> Disk
-    B2 -->|Metadata & Blur Score| DB
-    B4 -->|Nutrient Records| DB
-    B4 --> B5
-    B6 --> DB
-```
+An end-to-end agricultural soil analytics platform combining **OpenCV 5-stage image preprocessing**, **EfficientNet-B0 soil classification with Grad-CAM**, **structured soil-test & NPK deficiency analysis (rule-based + experimental XGBoost with SHAP)**, **PostgreSQL 16 persistence**, and a **mobile-responsive multilingual farmer dashboard**.
 
 ---
 
-## 📦 Key Upgraded Modules
+## Architecture Overview
 
-| Module | Feature | Implementation Details |
-|---|---|---|
-| **Module 1** | Separate Upload & Camera | Option A: Gallery picker (file preview, remove/replace). Option B: Live camera stream via WebRTC `getUserMedia({ facingMode: { ideal: "environment" } })` with Capture, Retake, and Use Photo actions. |
-| **Module 2** | Soil Test Data API | Validated ranges for Nitrogen (0–500 kg/ha), Phosphorus (0–150 kg/ha), Potassium (0–800 kg/ha), pH (0–14), Organic Matter (0–100%), and Moisture (0–100%). Rule-based advisory engine. |
-| **Module 3** | PostgreSQL Migration | Primary production database migrated to PostgreSQL 16 on Docker Compose with SQLAlchemy 2.0 and `psycopg2-binary`. Safe migration script `scripts/migrate_sqlite_to_pg.py` preserves SQLite records. |
-| **Module 4** | OpenCV Preprocessing | Gentle partial Gray-World color-cast correction, LAB lightness channel CLAHE, Gaussian noise reduction, GrabCut background extraction, and standardized 224×224 resize for CNN ingestion. |
-| **Module 5** | Real Soil Dataset | Organized raw directory schema (`black_soil`, `red_soil`, `alluvial_soil`, `laterite_soil`, `sandy_soil`, `clay_soil`), `data/sources.csv` attribution catalog, and `/api/dataset/status` endpoint. |
-| **Module 6** | Redesigned Dashboard | Modern agricultural tech aesthetic (warm cream `#F8F6F0`, forest green `#1B4332`, leaf green `#40916C`), 7 modular sections, KPI cards, interactive SVG charts, and printable PDF reports. |
-| **Module 7** | Multilingual Architecture | Full interface translations for **English**, **தமிழ் (Tamil)**, **हिंदी (Hindi)**, and **ಕನ್ನಡ (Kannada)** with accurate preservation of scientific units (`kg/ha`, `pH`, `%`). |
-| **Module 8** | Mobile & Android Testing | Mobile-first bottom navigation, touch targets ≥ 44px, rear camera preference, and complete `docs/android_testing_checklist.md`. |
-| **Module 9** | Test Suite & Quality | 31 comprehensive pytest test cases covering all image formats, oversized payloads, malformed data, advisory formulas, and API endpoints with 100% pass rate. |
+- **Frontend (`app/static/index.html`):** Farmer authentication (Email/Password + Google OAuth), farm management, gallery & rear-camera upload (`getUserMedia` / `capture=environment`), persistent PostgreSQL-backed image gallery, 5-stage OpenCV visualization, CNN + Grad-CAM inspection, soil test entry, and NPK advisory.
+- **Backend (`app/main.py`, `app/routers/`):** FastAPI REST API with JWT authentication, strict farmer/field ownership isolation, Pydantic validation, and PostgreSQL (`SQLAlchemy 2.0`) persistence.
+- **Image Preprocessing (`app/services/preprocessing.py`):**
+  1. **Stage 1 – Original:** Untouched uploaded image.
+  2. **Stage 2 – Colour-Corrected:** Partial Gray-World balance + LAB lightness CLAHE.
+  3. **Stage 3 – Background-Removed (Foreground):** Soil-aware GrabCut segmentation (HSV sky + Excess Green vegetation cues) returned as PNG RGBA with transparent background.
+  4. **Stage 4 – Removed Background:** Actual removed pixels (sky, grass) on a dark contrasting canvas (`null` with honest failure notice if segmentation fails).
+  5. **Stage 5 – Final 224×224 Input:** Resized tensor fed to EfficientNet-B0.
 
 ---
 
-## 🚀 Quick Start Guide
+## Setup & Installation
 
-### 1. Clone Repository & Setup Virtual Environment
+### 1. Clone & Virtual Environment
 
-```bash
+```powershell
 git clone https://github.com/boopathi-7546/infosys-soil-analytics.git
 cd infosys-soil-analytics
 
-# Create and activate virtual environment
 python -m venv venv
 .\venv\Scripts\activate          # Windows PowerShell
 # source venv/bin/activate       # Linux / macOS
 
-# Install dependencies
 pip install -r requirements.txt
 ```
 
-### 2. Launch PostgreSQL with Docker Compose
+> **PyTorch CPU vs GPU:** `requirements.txt` installs `torch` and `torchvision`. On CPU-only servers without CUDA, install PyTorch first using:
+> `pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu`
 
-```bash
-# Start PostgreSQL 16 container
+### 2. PostgreSQL & Environment Configuration
+
+Start PostgreSQL 16 via Docker Compose (if using the included `docker-compose.yml`):
+
+```powershell
 docker compose up -d db
-
-# Verify container is healthy
-docker compose ps
 ```
 
-### 3. Configure Environment Variables
+Create a `.env` file (never commit `.env` to Git) with your local settings:
 
-```bash
-# Copy example configuration
-cp .env.example .env             # Linux / macOS
-# copy .env.example .env         # Windows CMD
+```env
+DATABASE_URL=postgresql+psycopg2://soil:<your_db_password>@localhost:5432/soildb
+JWT_SECRET_KEY=<generate_a_strong_random_secret>
+GOOGLE_CLIENT_ID=<optional_google_oauth_client_id>
+GOOGLE_CLIENT_SECRET=<optional_google_oauth_client_secret>
 ```
 
-Ensure `.env` contains:
-```ini
-DATABASE_URL=postgresql+psycopg2://soil:soil@localhost:5432/soildb
-UPLOAD_DIR=uploads
-MAX_UPLOAD_MB=10
+### 3. Run the Application
+
+```powershell
+.\venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8001 --reload
 ```
 
-### 4. Run the Application
-
-```bash
-uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
-```
-
-- **Web Dashboard**: http://localhost:8000/
-- **Interactive Swagger Docs**: http://localhost:8000/docs
-- **Health Check**: http://localhost:8000/health
+- **Dashboard UI:** `http://127.0.0.1:8001/`
+- **Swagger / OpenAPI Docs:** `http://127.0.0.1:8001/docs`
+- **Health Check:** `http://127.0.0.1:8001/health`
 
 ---
 
-## 🗄️ Database Setup & Migration
+## AI/ML Capabilities & Honesty Disclaimers
 
-### Schema (4 Core Entities):
-1. **`fields`**: Farm plot name, farmer name, location, and creation timestamp.
-2. **`soil_tests`**: Laboratory N, P, K, pH, organic matter, moisture, notes, and test date.
-3. **`soil_images`**: File path, original format, byte size, width, height, blur score (Laplacian variance), and upload date.
-4. **`analysis_results`**: Relational junction table linking fields, images, and laboratory tests with model prediction payloads (JSONB).
+| Capability | Endpoint / Service | Maturity | Notes |
+|---|---|---|---|
+| **Soil Type CNN + Grad-CAM** | `POST /api/images/{id}/predict`, `GET /api/images/{id}/gradcam` | Demonstration / Active | EfficientNet-B0 (`models/soil_classifier/best_model.pth`) |
+| **Rule-Based NPK Deficiency** | `POST /api/ml/predict-nutrient-deficiency` | `rule_based` (**Primary**) | Uses cited USDA NRCS / FAO / ICAR thresholds (`mg/kg` / `ppm`); rejects unsupported units (`HTTP 422`) |
+| **XGBoost NPK Deficiency + SHAP** | `POST /api/ml/predict-nutrient-deficiency-xgb` | `experimental_ml` | Separate N, P, K `XGBClassifier` bundles (`models/npk_deficiency_xgboost/`) trained on Ontario `OTSP` (`n=1,511`) without target leakage |
+| **Soil Texture / Maize Deficiency / Degradation / Fusion** | `app/routers/ml_models.py` | Demonstration / Experimental | Clearly labelled in API & UI; hybrid fusion awaits genuine paired field records |
 
-### Safe SQLite to PostgreSQL Migration:
-If you have existing historical data in `soil.db`, migrate it safely without data loss:
-```bash
-python scripts/migrate_sqlite_to_pg.py
-```
-
----
-
-## 📡 REST API Reference
-
-| Method | Endpoint | Description |
-|---|---|---|
-| `GET` | `/health` | Application liveness and database connectivity check |
-| `POST` | `/api/fields` | Register a new farm field |
-| `GET` | `/api/fields` | List all registered farm fields |
-| `GET` | `/api/fields/{id}/stats` | Retrieve aggregate statistics for a farm field |
-| `DELETE`| `/api/fields/{id}` | Delete a farm field and its associated records |
-| `POST` | `/api/fields/{id}/images` | Multipart upload for soil photographs |
-| `POST` | `/api/images/upload-base64`| Base64 image upload from live camera capture |
-| `GET` | `/api/images/{id}/file` | Serve normalized RGB JPEG image file |
-| `GET` | `/api/images/{id}/preprocessed`| Stream OpenCV preprocessed 224×224 image bytes |
-| `GET` | `/api/images/{id}/preprocess` | Return preprocessing metrics (mean RGB, quality ok, blur variance) |
-| `POST` | `/api/fields/{id}/soil-tests` | Save laboratory soil test measurements |
-| `GET` | `/api/fields/{id}/soil-tests` | Retrieve historical soil tests for a field |
-| `GET` | `/api/soil-tests/{id}/advisory` | Generate rule-based crop recommendations and soil remedies |
-| `GET` | `/api/dataset/status` | Current count of real-world dataset samples per soil class |
+### Important NPK Model Limitations
+- The active XGBoost NPK models are **validated within Ontario (`OTSP`) only** (`N Macro-F1 = 0.788`, `P = 0.567`, `K = 0.651` on 101 held-out farms).
+- **Do NOT assume pan-Indian generalisation or use ML predictions for fertilizer dosage.** Cross-state Indian testing (`AgriNet UP` ↔ `Pune MH`) showed `0.26–0.42` Macro-F1 due to regional soil domain shift.
+- Missing `region`, unfamiliar regions (e.g., `India`), and out-of-domain inputs automatically emit warnings and set `uncertain: true`.
 
 ---
 
-## 🧪 Testing Suite
+## Verified Datasets, Licences & Reproducibility
 
-Execute the automated test suite with verbose output:
+Original external datasets are excluded from Git via `.gitignore` (`data/external/`). Verified public CC BY 4.0 datasets used for NPK auditing & training:
 
-```bash
-pytest -v
-```
+1. **Ontario Topsoil Sampling Project (OTSP)** — OMAFA, Zenodo `10.5281/zenodo.22681515` (`CC BY 4.0`, `n = 1,511` across `504` farms).
+2. **AgriNet** — ICAR–IVRI KVK Bareilly, Mendeley `10.17632/c7tr9j78td.1` (`CC BY 4.0`, `n = 257`).
+3. **Soil Nutrient Dataset for Crop Advice (Pune SHC)** — Vispute & Sankhla, Mendeley `10.17632/6n3jjhncbp.1` (`CC BY 4.0`, `130` deduplicated physical Soil Health Card samples).
 
-**Results:**
-```text
-======================== 31 passed in 2.04s ========================
-```
+Reproducibility scripts (run after downloading datasets into `data/external/npk_verified/`):
+- `scripts/audit_npk_verified_datasets.py` — Audits OTSP & AgriNet and prepares `otsp_prepared.csv`.
+- `scripts/audit_indian_npk_datasets.py` — Audits & deduplicates AgriNet + Pune SHC.
+- `ml/train_npk_deficiency_xgboost.py` — Trains `models/npk_deficiency_xgboost/{n,p,k}_model.joblib` with `GroupShuffleSplit` (`SURVEY_ID`) and `SHAP TreeExplainer`.
+- `ml/optimize_npk_models.py` — Runs 5-fold `StratifiedGroupKFold` comparisons, calibration checks, and Indian cross-state validation.
 
 ---
 
-## 📱 Android Device Verification
+## Testing
 
-For complete mobile camera testing procedures on a physical Android smartphone, refer to [docs/android_testing_checklist.md](docs/android_testing_checklist.md).
+```powershell
+.\venv\Scripts\python.exe -m pytest -q
+```
+
+- **Latest verified result on the project environment:** `183 passed, 4 warnings` *(observed on Windows Python 3.11.9 with SQLite isolated test fixtures via `tests/conftest.py`; results on other machines depend on local dependency installation)*.
