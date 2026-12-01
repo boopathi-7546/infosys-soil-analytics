@@ -296,3 +296,175 @@ class TestNPKDeficiencyEndpoint:
         body = resp.json()
         assert isinstance(body["feature_importance"], list)
         assert len(body["feature_importance"]) >= 1
+
+
+# ---------------------------------------------------------------------------
+# XGBoost NPK Deficiency + SHAP tests
+# ---------------------------------------------------------------------------
+
+
+class TestNPKDeficiencyXGBoost:
+    def test_xgb_models_available(self):
+        from app.services.npk_xgboost import is_xgb_npk_available
+
+        assert is_xgb_npk_available() is True
+
+    def test_xgb_service_predictions_and_shap(self):
+        from app.services.npk_xgboost import predict_npk_deficiency_xgboost
+
+        out = predict_npk_deficiency_xgboost(
+            ph=6.8,
+            organic_carbon=1.1,
+            nitrogen_pct=0.11,
+            phosphorus_ppm=7.0,
+            potassium_ppm=65.0,
+            cec=12.0,
+            sand=65.0,
+            silt=25.0,
+            clay=10.0,
+            soil_type="Sandy loam",
+            crop_type="maize",
+        )
+        assert out["model_maturity"] == "experimental_ml"
+        assert set(out["predictions"].keys()) == {"N", "P", "K"}
+        for nut in ("N", "P", "K"):
+            p = out["predictions"][nut]
+            assert p["predicted_category"] in ("Low", "Medium", "High")
+            assert 0.0 <= p["confidence"] <= 1.0
+            assert abs(sum(p["probabilities"].values()) - 1.0) < 1e-2
+            assert isinstance(p["top_shap_factors"], list)
+            assert len(p["top_shap_factors"]) >= 1
+
+    def test_xgb_low_vs_high_toc_changes_n_prediction(self):
+        from app.services.npk_xgboost import predict_npk_deficiency_xgboost
+
+        low_oc = predict_npk_deficiency_xgboost(ph=6.5, organic_carbon=0.6, sand=70.0, clay=8.0, cec=8.0)
+        high_oc = predict_npk_deficiency_xgboost(ph=6.8, organic_carbon=3.5, sand=20.0, clay=35.0, cec=26.0)
+        assert low_oc["predictions"]["N"]["predicted_category"] == "Low"
+        assert high_oc["predictions"]["N"]["predicted_category"] == "High"
+
+    def test_xgb_endpoint_requires_auth(self, client):
+        resp = client.post(
+            "/api/ml/predict-nutrient-deficiency-xgb",
+            json={"ph": 6.5, "organic_matter": 2.5},
+        )
+        assert resp.status_code == 401
+
+    def test_xgb_endpoint_success_with_missing_optional_fields(self, client, farmer_token):
+        resp = client.post(
+            "/api/ml/predict-nutrient-deficiency-xgb",
+            json={"ph": 6.5, "organic_matter": 2.2, "crop_type": "soybean"},
+            headers={"Authorization": f"Bearer {farmer_token}"},
+        )
+        assert resp.status_code == 200, resp.text
+        body = resp.json()
+        assert body["model_maturity"] == "experimental_ml"
+        assert "Ontario Topsoil" in body["dataset_provenance"]
+        assert set(body["predictions"].keys()) == {"N", "P", "K"}
+        for nut in ("N", "P", "K"):
+            assert len(body["predictions"][nut]["top_shap_factors"]) >= 1
+
+    def test_xgb_endpoint_invalid_inputs_422(self, client, farmer_token):
+        resp = client.post(
+            "/api/ml/predict-nutrient-deficiency-xgb",
+            json={"ph": 22.0, "nitrogen_pct": -1.0},
+            headers={"Authorization": f"Bearer {farmer_token}"},
+        )
+        assert resp.status_code == 422
+
+    def test_xgb_missing_toc_ph_emits_warnings(self, client, farmer_token):
+        resp = client.post(
+            "/api/ml/predict-nutrient-deficiency-xgb",
+            json={"crop_type": "maize"},
+            headers={"Authorization": f"Bearer {farmer_token}"},
+        )
+        assert resp.status_code == 200
+        body = resp.json()
+        assert len(body["warnings"]) >= 2
+        assert any("Organic carbon" in w for w in body["warnings"])
+        assert any("Soil pH" in w for w in body["warnings"])
+
+    def test_rule_based_rejects_unsupported_unit_422(self, client, farmer_token):
+        resp = client.post(
+            "/api/ml/predict-nutrient-deficiency",
+            json={"nitrogen": 120.0, "phosphorus": 15.0, "potassium": 150.0, "unit": "kg/ha"},
+            headers={"Authorization": f"Bearer {farmer_token}"},
+        )
+        assert resp.status_code == 422
+
+    def test_rule_based_accepts_ppm_unit(self, client, farmer_token):
+        resp = client.post(
+            "/api/ml/predict-nutrient-deficiency",
+            json={"nitrogen": 10.0, "phosphorus": 25.0, "potassium": 200.0, "unit": "ppm"},
+            headers={"Authorization": f"Bearer {farmer_token}"},
+        )
+        assert resp.status_code == 200
+        assert "N_DEFICIENT" in resp.json()["deficiencies"]
+
+    def test_xgb_rejects_unsupported_unit_system_422(self, client, farmer_token):
+        resp = client.post(
+            "/api/ml/predict-nutrient-deficiency-xgb",
+            json={"ph": 6.5, "organic_carbon": 1.5, "unit_system": "kg/ha"},
+            headers={"Authorization": f"Bearer {farmer_token}"},
+        )
+        assert resp.status_code == 422
+
+    def test_xgb_rejects_inconsistent_texture_sum_422(self, client, farmer_token):
+        resp = client.post(
+            "/api/ml/predict-nutrient-deficiency-xgb",
+            json={"ph": 6.5, "sand": 50.0, "silt": 50.0, "clay": 50.0},
+            headers={"Authorization": f"Bearer {farmer_token}"},
+        )
+        assert resp.status_code == 422
+
+    def test_xgb_rejects_oc_greater_than_om_422(self, client, farmer_token):
+        resp = client.post(
+            "/api/ml/predict-nutrient-deficiency-xgb",
+            json={"ph": 6.5, "organic_carbon": 4.0, "organic_matter": 2.0},
+            headers={"Authorization": f"Bearer {farmer_token}"},
+        )
+        assert resp.status_code == 422
+
+    def test_xgb_missing_region_not_treated_as_ontario(self, client, farmer_token):
+        resp = client.post(
+            "/api/ml/predict-nutrient-deficiency-xgb",
+            json={"ph": 6.8, "organic_carbon": 2.1},
+            headers={"Authorization": f"Bearer {farmer_token}"},
+        )
+        assert resp.status_code == 200
+        body = resp.json()
+        assert any("region not provided" in w.lower() for w in body["warnings"])
+        assert all(body["predictions"][n]["uncertain"] is True for n in ("N", "P", "K"))
+
+    def test_xgb_unfamiliar_region_india_flagged_uncertain(self, client, farmer_token):
+        resp = client.post(
+            "/api/ml/predict-nutrient-deficiency-xgb",
+            json={"ph": 7.2, "organic_carbon": 0.4, "region": "India"},
+            headers={"Authorization": f"Bearer {farmer_token}"},
+        )
+        assert resp.status_code == 200
+        body = resp.json()
+        assert any("unfamiliar region" in w.lower() for w in body["warnings"])
+        assert all(body["predictions"][n]["uncertain"] is True for n in ("N", "P", "K"))
+
+    def test_xgb_out_of_domain_value_flagged_uncertain(self, client, farmer_token):
+        resp = client.post(
+            "/api/ml/predict-nutrient-deficiency-xgb",
+            json={"ph": 6.8, "organic_carbon": 2.1, "phosphorus_ppm": 500.0, "region": "Ontario, Canada"},
+            headers={"Authorization": f"Bearer {farmer_token}"},
+        )
+        assert resp.status_code == 200
+        body = resp.json()
+        assert any("out-of-domain" in w.lower() for w in body["warnings"])
+        assert all(body["predictions"][n]["uncertain"] is True for n in ("N", "P", "K"))
+
+    def test_xgb_ontario_in_domain_no_region_warning(self, client, farmer_token):
+        resp = client.post(
+            "/api/ml/predict-nutrient-deficiency-xgb",
+            json={"ph": 6.8, "organic_carbon": 2.1, "region": "Ontario, Canada"},
+            headers={"Authorization": f"Bearer {farmer_token}"},
+        )
+        assert resp.status_code == 200
+        body = resp.json()
+        assert not any("region" in w.lower() for w in body["warnings"])
+        assert not any("out-of-domain" in w.lower() for w in body["warnings"])

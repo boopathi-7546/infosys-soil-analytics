@@ -8,10 +8,10 @@ See docs/NPK_DEFICIENCY_MODEL_REPORT.md for the full dataset audit and rationale
 
 from __future__ import annotations
 
-from typing import List, Optional
+from typing import Any, Dict, List, Optional
 
-from fastapi import APIRouter, Depends
-from pydantic import BaseModel, Field, field_validator
+from fastapi import APIRouter, Depends, HTTPException, status
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 from ..services.auth import get_current_farmer
 from ..services.npk_deficiency import (
@@ -19,6 +19,7 @@ from ..services.npk_deficiency import (
     NPKDeficiencyResponse,
     classify_npk_deficiency,
 )
+from ..services.npk_xgboost import is_xgb_npk_available, predict_npk_deficiency_xgboost
 
 router = APIRouter(tags=["ml-nutrient-deficiency"])
 
@@ -74,6 +75,21 @@ class NutrientDeficiencyIn(BaseModel):
             "General thresholds are used for unrecognised values."
         ),
     )
+    unit: str = Field(
+        "mg/kg",
+        description="Measurement unit for N, P, K. Supported: 'mg/kg' or 'ppm'.",
+    )
+
+    @field_validator("unit")
+    @classmethod
+    def validate_supported_unit(cls, v: str) -> str:
+        norm = v.strip().lower()
+        if norm not in ("mg/kg", "ppm"):
+            raise ValueError(
+                f"Unsupported nutrient unit '{v}'. This endpoint requires 'mg/kg' or 'ppm' "
+                "and does not silently convert other units (e.g., kg/ha)."
+            )
+        return norm
 
     @field_validator("nitrogen", "phosphorus", "potassium", mode="before")
     @classmethod
@@ -172,3 +188,126 @@ def predict_nutrient_deficiency(
         crop_type=body.crop_type,
     )
     return _response_to_out(result)
+
+
+# ---------------------------------------------------------------------------
+# XGBoost NPK Deficiency Endpoint (OTSP-trained, SHAP-explained)
+# ---------------------------------------------------------------------------
+
+
+class NutrientDeficiencyXGBIn(BaseModel):
+    """Input schema for the OTSP-trained XGBoost NPK deficiency models."""
+
+    ph: Optional[float] = Field(None, ge=0.0, le=14.0, description="Soil pH (0–14).")
+    organic_carbon: Optional[float] = Field(None, ge=0.0, le=100.0, description="Total organic carbon (%).")
+    organic_matter: Optional[float] = Field(None, ge=0.0, le=100.0, description="Organic matter (%).")
+    nitrogen_pct: Optional[float] = Field(
+        None, ge=0.0, le=20.0, description="Total Nitrogen (%) — used only as co-feature for P and K models."
+    )
+    phosphorus_ppm: Optional[float] = Field(
+        None, ge=0.0, le=2000.0, description="Olsen-P (ppm) — used only as co-feature for N and K models."
+    )
+    potassium_ppm: Optional[float] = Field(
+        None, ge=0.0, le=5000.0, description="NH4OAc Potassium (ppm) — used only as co-feature for N and P models."
+    )
+    cec: Optional[float] = Field(None, ge=0.0, le=200.0, description="Cation exchange capacity (cmol+/kg).")
+    bulk_density: Optional[float] = Field(None, ge=0.1, le=3.0, description="Bulk density (g/cm3).")
+    sand: Optional[float] = Field(None, ge=0.0, le=100.0, description="Sand (%).")
+    silt: Optional[float] = Field(None, ge=0.0, le=100.0, description="Silt (%).")
+    clay: Optional[float] = Field(None, ge=0.0, le=100.0, description="Clay (%).")
+    soil_type: Optional[str] = Field(None, max_length=64, description="Soil texture/type.")
+    crop_type: Optional[str] = Field(None, max_length=64, description="Crop type.")
+    region: Optional[str] = Field(None, max_length=64, description="Geographic region/country (e.g., 'Ontario, Canada', 'India').")
+    unit_system: str = Field(
+        "otsp_standard",
+        description="Expected unit system: 'otsp_standard' (Total N %, Olsen-P ppm, NH4OAc-K ppm).",
+    )
+
+    @field_validator("unit_system")
+    @classmethod
+    def validate_unit_system(cls, v: str) -> str:
+        norm = v.strip().lower()
+        if norm not in ("otsp_standard", "ppm_pct"):
+            raise ValueError(
+                f"Unsupported unit_system '{v}'. Expected 'otsp_standard' (Total N %, Olsen-P ppm, NH4OAc-K ppm); "
+                "incompatible units such as kg/ha are not silently converted."
+            )
+        return norm
+
+    @model_validator(mode="after")
+    def validate_physical_consistency(self) -> "NutrientDeficiencyXGBIn":
+        if self.sand is not None and self.silt is not None and self.clay is not None:
+            total = self.sand + self.silt + self.clay
+            if not (95.0 <= total <= 105.0):
+                raise ValueError(
+                    f"Sand + Silt + Clay must sum to ~100% (95%–105%), got {total:.1f}%."
+                )
+        if self.organic_carbon is not None and self.organic_matter is not None:
+            if self.organic_carbon > self.organic_matter:
+                raise ValueError(
+                    f"organic_carbon ({self.organic_carbon}%) cannot exceed organic_matter ({self.organic_matter}%)."
+                )
+        return self
+
+
+class ShapFactorOut(BaseModel):
+    feature: str
+    shap_value: float
+    impact: str
+
+
+class SingleNutrientXGBOut(BaseModel):
+    nutrient: str
+    predicted_category: str
+    confidence: float
+    uncertain: bool = False
+    probabilities: Dict[str, float]
+    is_deficient: bool
+    top_shap_factors: List[ShapFactorOut]
+
+
+class NutrientDeficiencyXGBOut(BaseModel):
+    predictions: Dict[str, SingleNutrientXGBOut]
+    deficiencies: List[str]
+    warnings: List[str] = []
+    model_maturity: str
+    model_type: str
+    dataset_provenance: str
+    disclaimer: str
+
+
+@router.post(
+    "/ml/predict-nutrient-deficiency-xgb",
+    response_model=NutrientDeficiencyXGBOut,
+    summary="Predict N, P, K deficiency categories using trained XGBoost + SHAP",
+    description=(
+        "Uses three separate XGBClassifier models (N, P, K) trained on the Ontario Topsoil Sampling "
+        "Project (CC BY 4.0, n=1,511) without target leakage, returning per-nutrient Low/Medium/High "
+        "categories, confidence scores, and SHAP TreeExplainer explanations."
+    ),
+)
+def predict_nutrient_deficiency_xgb(
+    body: NutrientDeficiencyXGBIn,
+    farmer=Depends(get_current_farmer),
+):
+    if not is_xgb_npk_available():
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="XGBoost NPK deficiency models are not trained or missing on disk.",
+        )
+    return predict_npk_deficiency_xgboost(
+        ph=body.ph,
+        organic_carbon=body.organic_carbon,
+        organic_matter=body.organic_matter,
+        nitrogen_pct=body.nitrogen_pct,
+        phosphorus_ppm=body.phosphorus_ppm,
+        potassium_ppm=body.potassium_ppm,
+        cec=body.cec,
+        bulk_density=body.bulk_density,
+        sand=body.sand,
+        silt=body.silt,
+        clay=body.clay,
+        soil_type=body.soil_type,
+        crop_type=body.crop_type,
+        region=body.region,
+    )
