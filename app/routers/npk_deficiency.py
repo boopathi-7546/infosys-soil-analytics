@@ -12,7 +12,11 @@ from typing import Any, Dict, List, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, Field, field_validator, model_validator
+from sqlalchemy import select
+from sqlalchemy.orm import Session
 
+from ..database import get_db
+from ..models import AnalysisResult, SoilTest
 from ..services.auth import get_current_farmer
 from ..services.npk_deficiency import (
     DeficiencyResult,
@@ -78,6 +82,11 @@ class NutrientDeficiencyIn(BaseModel):
     unit: str = Field(
         "mg/kg",
         description="Measurement unit for N, P, K. Supported: 'mg/kg' or 'ppm'.",
+    )
+    soil_test_id: Optional[int] = Field(
+        None,
+        ge=1,
+        description="Optional SoilTest ID to persist this diagnosis in PostgreSQL.",
     )
 
     @field_validator("unit")
@@ -173,12 +182,19 @@ def _response_to_out(resp: NPKDeficiencyResponse) -> NutrientDeficiencyOut:
 def predict_nutrient_deficiency(
     body: NutrientDeficiencyIn,
     farmer=Depends(get_current_farmer),
+    db: Session = Depends(get_db),
 ):
     """Rule-based NPK deficiency classification.
 
-    Requires authentication. The result is computed on-the-fly from the
-    provided values using documented scientific thresholds. No database writes occur.
+    Requires authentication. When soil_test_id is provided and owned by the
+    authenticated farmer, persists the diagnosis in AnalysisResult if not yet saved.
     """
+    soil_test: Optional[SoilTest] = None
+    if body.soil_test_id is not None:
+        soil_test = db.get(SoilTest, body.soil_test_id)
+        if not soil_test or not soil_test.field or soil_test.field.farmer_id != farmer.id:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Soil test not found")
+
     result = classify_npk_deficiency(
         nitrogen=body.nitrogen,
         phosphorus=body.phosphorus,
@@ -187,7 +203,34 @@ def predict_nutrient_deficiency(
         organic_matter=body.organic_matter,
         crop_type=body.crop_type,
     )
-    return _response_to_out(result)
+    out = _response_to_out(result)
+
+    if soil_test is not None:
+        existing = db.scalars(
+            select(AnalysisResult).where(AnalysisResult.soil_test_id == soil_test.id)
+        ).all()
+        already_saved = any(
+            isinstance(ar.result, dict) and ar.result.get("analysis_type") == "npk_deficiency_rule_based"
+            for ar in existing
+        )
+        if not already_saved:
+            diag_dict = out.model_dump()
+            diag_dict["soil_test_id"] = soil_test.id
+            diag_dict["unit"] = body.unit
+            db.add(
+                AnalysisResult(
+                    field_id=soil_test.field_id,
+                    soil_test_id=soil_test.id,
+                    result={
+                        "analysis_type": "npk_deficiency_rule_based",
+                        "unit": body.unit,
+                        "diagnosis": diag_dict,
+                    },
+                )
+            )
+            db.commit()
+
+    return out
 
 
 # ---------------------------------------------------------------------------

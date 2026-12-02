@@ -2918,6 +2918,26 @@ function renderSoilTestModalContent(t, advisory) {
       </div>
     </div>
 
+    <!-- NPK Nutrient Deficiency Diagnosis (Persisted Rule-Based) -->
+    <div id="soilHistoryNpkDiagnosisBox" style="margin-bottom: 18px;">
+      ${t.npk_deficiency_diagnosis
+        ? renderNpkDeficiencySectionHtml(
+            t.npk_deficiency_diagnosis,
+            'Saved rule-based N, P, K threshold evaluation recorded with this soil test'
+          )
+        : `
+          <div style="background: #F8FAFC; border: 1px dashed #CBD5E1; border-radius: 10px; padding: 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 4px;">
+              <h4 style="margin: 0; font-size: 14px; color: var(--primary);">🧪 NPK Nutrient Deficiency Diagnosis</h4>
+              <span class="status-badge" style="font-size: 11px;">Rule-Based (USDA / FAO / ICAR) • Deterministic</span>
+            </div>
+            <p style="margin: 0; font-size: 12px; color: var(--text-muted);">
+              NPK deficiency diagnosis was not recorded for this test.
+            </p>
+          </div>
+        `}
+    </div>
+
     <!-- Secondary / Optional Soil Parameters Card -->
     <div style="background: #FFF; border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; margin-bottom: 18px;">
       <div style="font-size: 12px; font-weight: 700; color: #475569; text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px;">
@@ -4136,6 +4156,8 @@ function showSoilResults(test, advisory) {
         </div>
       </div>
 
+      <div id="npkDeficiencyDiagnosisBox" style="margin-top: 20px;"></div>
+
       <div id="shapNutrientMlBox" style="margin-top: 16px;"></div>
 
       <p style="font-size: 11px; color: var(--text-muted); margin-top: 18px; font-style: italic;">
@@ -4143,6 +4165,9 @@ function showSoilResults(test, advisory) {
       </p>
     </div>
   `;
+
+  // Fetch Rule-Based NPK Nutrient Deficiency Diagnosis (primary for measured mg/kg or ppm)
+  loadNpkDeficiencyDiagnosis(test);
 
   // Fetch XGBoost + SHAP explanation for structured NPK inputs
   const shapBox = document.getElementById('shapNutrientMlBox');
@@ -4175,6 +4200,111 @@ function showSoilResults(test, advisory) {
         </div>
       `;
     }).catch(() => {});
+  }
+}
+
+function renderNpkDeficiencySectionHtml(res, subtitle = 'Individual N, P, K threshold evaluation • Separate from experimental ML fertility predictions below') {
+  const mapStatus = (raw) => {
+    const s = String(raw || '').toUpperCase();
+    if (s === 'DEFICIENT') return { label: 'Deficient', cls: 'red' };
+    if (s === 'LOW') return { label: 'Deficient (Low)', cls: 'yellow' };
+    if (s === 'ADEQUATE') return { label: 'Sufficient', cls: 'green' };
+    if (s === 'HIGH') return { label: 'High', cls: 'green' };
+    return { label: 'Not Measured', cls: '' };
+  };
+
+  const cardsHtml = (res.nutrient_details || []).map((d) => {
+    const st = mapStatus(d.status);
+    const valText = d.value !== null && d.value !== undefined ? `${Number(d.value).toFixed(1)} ${escHtml(d.unit)}` : 'N/A';
+    return `
+      <div style="background: #FFFFFF; border: 1px solid var(--border); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 6px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px;">
+          <span style="font-size: 13px; font-weight: 700; color: var(--primary);">${escHtml(d.nutrient)}</span>
+          <span class="status-badge ${st.cls}" style="font-size: 11px;">${escHtml(st.label)}</span>
+        </div>
+        <div style="font-size: 12px; color: var(--text-muted);">Measured: <b>${valText}</b></div>
+        <div style="font-size: 12px; color: var(--text); line-height: 1.4;">${escHtml(d.explanation)}</div>
+        <div style="font-size: 10px; color: var(--text-muted); margin-top: auto;">Source: ${escHtml(d.citation)}</div>
+      </div>
+    `;
+  }).join('');
+
+  return `
+    <div style="background: #F4FBF7; border: 1px solid #A7F3D0; border-radius: 10px; padding: 16px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+        <div>
+          <h4 style="margin: 0; font-size: 15px; color: var(--primary);">🧪 NPK Nutrient Deficiency Diagnosis</h4>
+          <p style="margin: 2px 0 0 0; font-size: 12px; color: var(--text-muted);">${escHtml(subtitle)}</p>
+        </div>
+        <span class="status-badge green" style="font-size: 11px;">Rule-Based (USDA / FAO / ICAR) • Deterministic</span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 12px;">
+        ${cardsHtml}
+      </div>
+
+      <div style="background: #FFFFFF; border: 1px solid #D1FAE5; border-radius: 8px; padding: 10px 12px; font-size: 12px; color: var(--text); line-height: 1.5;">
+        <div><b>Overall Assessment:</b> ${escHtml(res.overall_assessment || '')}</div>
+        ${res.ph_note ? `<div style="margin-top: 4px;"><b>pH Availability Note:</b> ${escHtml(res.ph_note)}</div>` : ''}
+      </div>
+      <p style="font-size: 11px; color: var(--text-muted); margin: 8px 0 0 0;">${escHtml(res.disclaimer || '')}</p>
+    </div>
+  `;
+}
+
+async function loadNpkDeficiencyDiagnosis(test) {
+  const box = document.getElementById('npkDeficiencyDiagnosisBox');
+  if (!box || !test) return;
+
+  if (test.npk_deficiency_diagnosis) {
+    box.innerHTML = renderNpkDeficiencySectionHtml(test.npk_deficiency_diagnosis);
+    return;
+  }
+
+  box.innerHTML = `
+    <div style="padding: 14px; background: #F8FAF9; border: 1px solid var(--border); border-radius: 8px; color: var(--text-muted); font-size: 13px;">
+      ⏳ Evaluating N, P, K nutrient deficiency status...
+    </div>
+  `;
+
+  const nUnit = (test.nitrogen_unit || 'kg/ha').toLowerCase();
+  const pUnit = (test.phosphorus_unit || 'kg/ha').toLowerCase();
+  const kUnit = (test.potassium_unit || 'kg/ha').toLowerCase();
+
+  // Send the actual measured values & unit without altering or converting lab data
+  try {
+    if (nUnit !== pUnit || pUnit !== kUnit) {
+      throw new Error(`Mixed nutrient units detected (N: ${nUnit}, P: ${pUnit}, K: ${kUnit}). Please use matching mg/kg or ppm units.`);
+    }
+    const unitToSend = nUnit;
+    const res = await fetchApi('/api/ml/predict-nutrient-deficiency', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        nitrogen: test.nitrogen,
+        phosphorus: test.phosphorus,
+        potassium: test.potassium,
+        ph: test.ph,
+        organic_matter: test.organic_matter,
+        unit: unitToSend,
+        soil_test_id: test.id || null,
+      }),
+    });
+
+    box.innerHTML = renderNpkDeficiencySectionHtml(res);
+  } catch (err) {
+    box.innerHTML = `
+      <div style="background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 10px; padding: 14px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px;">
+          <h4 style="margin: 0; font-size: 14px; color: #92400E;">🧪 NPK Nutrient Deficiency Diagnosis</h4>
+          <span class="status-badge yellow" style="font-size: 11px;">Unit / Input Notice</span>
+        </div>
+        <p style="margin: 0; font-size: 12px; color: #92400E; line-height: 1.5;">
+          ${escHtml(err.message || 'Could not compute rule-based NPK deficiency diagnosis.')}
+          (Lab values were preserved without silent unit conversion; select <b>mg/kg</b> or <b>ppm</b> in the form above for USDA/FAO/ICAR threshold diagnosis.)
+        </p>
+      </div>
+    `;
   }
 }
 

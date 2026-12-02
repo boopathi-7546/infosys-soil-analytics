@@ -154,6 +154,7 @@ class SoilTestOut(BaseModel):
     organic_carbon: float | None = None
     ph_method: str | None = None
     data_provenance: str | None = None
+    npk_deficiency_diagnosis: dict[str, Any] | None = None
 
 
 class AdvisoryOut(BaseModel):

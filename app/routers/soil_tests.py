@@ -24,6 +24,7 @@ from ..database import get_db
 from ..models import AnalysisResult, Farmer, Field, SoilImage, SoilTest
 from ..schemas import AdvisoryOut, SoilTestIn, SoilTestOut, SoilTrendResponseOut
 from ..services.auth import get_current_farmer
+from ..services.npk_deficiency import classify_npk_deficiency
 from ..services.soil_trends import compute_historical_soil_trends
 from .fields import get_farmer_field_or_404
 
@@ -46,6 +47,44 @@ def _get_farmer_test_number_map(farmer_id: int, db: Session) -> dict[int, int]:
     )
     test_ids = db.scalars(stmt).all()
     return {test_id: idx + 1 for idx, test_id in enumerate(test_ids)}
+
+
+def _serialize_npk_diagnosis(resp, unit: str, soil_test_id: int) -> dict:
+    return {
+        "soil_test_id": soil_test_id,
+        "unit": unit,
+        "deficiencies": list(resp.deficiencies),
+        "nutrient_details": [
+            {
+                "nutrient": r.nutrient,
+                "status": r.status,
+                "value": r.value,
+                "threshold_low": r.threshold_low,
+                "threshold_medium": r.threshold_medium,
+                "unit": r.unit,
+                "explanation": r.explanation,
+                "citation": r.citation,
+            }
+            for r in resp.nutrient_details
+        ],
+        "ph_note": resp.ph_note,
+        "overall_assessment": resp.overall_assessment,
+        "model_maturity": resp.model_maturity,
+        "disclaimer": resp.disclaimer,
+        "feature_importance": list(resp.feature_importance),
+    }
+
+
+def _get_saved_npk_diagnosis(soil_test_id: int, db: Session) -> dict | None:
+    rows = db.scalars(
+        select(AnalysisResult)
+        .where(AnalysisResult.soil_test_id == soil_test_id)
+        .order_by(AnalysisResult.id.desc())
+    ).all()
+    for ar in rows:
+        if isinstance(ar.result, dict) and ar.result.get("analysis_type") == "npk_deficiency_rule_based":
+            return ar.result.get("diagnosis")
+    return None
 
 
 def _enrich(obj: SoilTest, test_number: int | None = None, db: Session | None = None) -> SoilTestOut:
@@ -88,6 +127,8 @@ def _enrich(obj: SoilTest, test_number: int | None = None, db: Session | None = 
         out.data_provenance = "User-Entered Record (Unverified)"
     else:
         out.data_provenance = getattr(obj, "data_provenance", None)
+    if db is not None:
+        out.npk_deficiency_diagnosis = _get_saved_npk_diagnosis(obj.id, db)
     return out
 
 def _compute_health_score(t: SoilTest) -> float:
@@ -253,6 +294,31 @@ def create_soil_test(
         ).all()
         for ar in analyses:
             ar.soil_test_id = obj.id
+
+    # Persist rule-based NPK deficiency diagnosis when all 3 macronutrients use supported mg/kg or ppm units
+    n_unit = (obj.nitrogen_unit or "kg/ha").strip().lower()
+    p_unit = (obj.phosphorus_unit or "kg/ha").strip().lower()
+    k_unit = (obj.potassium_unit or "kg/ha").strip().lower()
+    if n_unit == p_unit == k_unit and n_unit in ("mg/kg", "ppm"):
+        resp = classify_npk_deficiency(
+            nitrogen=obj.nitrogen,
+            phosphorus=obj.phosphorus,
+            potassium=obj.potassium,
+            ph=obj.ph,
+            organic_matter=obj.organic_matter,
+        )
+        diag_dict = _serialize_npk_diagnosis(resp, unit=n_unit, soil_test_id=obj.id)
+        db.add(
+            AnalysisResult(
+                field_id=field.id,
+                soil_test_id=obj.id,
+                result={
+                    "analysis_type": "npk_deficiency_rule_based",
+                    "unit": n_unit,
+                    "diagnosis": diag_dict,
+                },
+            )
+        )
 
     db.commit()
     db.refresh(obj)

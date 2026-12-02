@@ -468,3 +468,174 @@ class TestNPKDeficiencyXGBoost:
         body = resp.json()
         assert not any("region" in w.lower() for w in body["warnings"])
         assert not any("out-of-domain" in w.lower() for w in body["warnings"])
+
+    def test_dashboard_places_npk_diagnosis_between_lab_and_shap(self, client):
+        resp = client.get("/")
+        assert resp.status_code == 200
+        html = resp.text
+        pos_lab = html.index("Validated Lab Data")
+        pos_npk = html.index("npkDeficiencyDiagnosisBox")
+        pos_shap = html.index("shapNutrientMlBox")
+        assert pos_lab < pos_npk < pos_shap
+        assert "/api/ml/predict-nutrient-deficiency" in html
+
+    def test_soil_test_to_npk_deficiency_integration(self, client, farmer_token):
+        f_resp = client.post(
+            "/api/fields",
+            json={"name": "NPK UI Integration Field", "location": "Test", "area_hectares": 1.0},
+            headers={"Authorization": f"Bearer {farmer_token}"},
+        )
+        assert f_resp.status_code == 201
+        field_id = f_resp.json()["id"]
+
+        st_resp = client.post(
+            f"/api/fields/{field_id}/soil-tests",
+            json={
+                "nitrogen": 12.0,
+                "phosphorus": 25.0,
+                "potassium": 80.0,
+                "nitrogen_unit": "mg/kg",
+                "phosphorus_unit": "mg/kg",
+                "potassium_unit": "mg/kg",
+                "ph": 6.5,
+                "organic_matter": 2.1,
+                "moisture": 30.0,
+            },
+            headers={"Authorization": f"Bearer {farmer_token}"},
+        )
+        assert st_resp.status_code == 201, st_resp.text
+        st = st_resp.json()
+
+        diag = client.post(
+            "/api/ml/predict-nutrient-deficiency",
+            json={
+                "nitrogen": st["nitrogen"],
+                "phosphorus": st["phosphorus"],
+                "potassium": st["potassium"],
+                "ph": st["ph"],
+                "organic_matter": st["organic_matter"],
+                "unit": st["nitrogen_unit"],
+            },
+            headers={"Authorization": f"Bearer {farmer_token}"},
+        )
+        assert diag.status_code == 200
+        body = diag.json()
+        assert "N_DEFICIENT" in body["deficiencies"]
+        assert "K_DEFICIENT" in body["deficiencies"]
+        statuses = {d["nutrient"]: d["status"] for d in body["nutrient_details"]}
+        assert statuses["Nitrogen (N)"] == "DEFICIENT"
+        assert statuses["Phosphorus (P)"] == "ADEQUATE"
+        assert statuses["Potassium (K)"] == "DEFICIENT"
+
+    def test_soil_test_persists_npk_diagnosis_and_history_returns_it(self, client, farmer_token):
+        from app.database import SessionLocal
+        from app.models import AnalysisResult
+
+        f_resp = client.post(
+            "/api/fields",
+            json={"name": "NPK History Persistence Field", "location": "Test", "area_hectares": 2.0},
+            headers={"Authorization": f"Bearer {farmer_token}"},
+        )
+        assert f_resp.status_code == 201
+        field_id = f_resp.json()["id"]
+
+        # 1. Submit mg/kg soil test -> diagnosis automatically persisted
+        st_resp = client.post(
+            f"/api/fields/{field_id}/soil-tests",
+            json={
+                "nitrogen": 10.0,
+                "phosphorus": 25.0,
+                "potassium": 60.0,
+                "nitrogen_unit": "mg/kg",
+                "phosphorus_unit": "mg/kg",
+                "potassium_unit": "mg/kg",
+                "ph": 6.4,
+                "organic_matter": 2.0,
+                "moisture": 35.0,
+            },
+            headers={"Authorization": f"Bearer {farmer_token}"},
+        )
+        assert st_resp.status_code == 201, st_resp.text
+        created = st_resp.json()
+        test_id = created["id"]
+        assert created["npk_deficiency_diagnosis"] is not None
+        assert created["npk_deficiency_diagnosis"]["soil_test_id"] == test_id
+        assert "N_DEFICIENT" in created["npk_deficiency_diagnosis"]["deficiencies"]
+        assert "K_DEFICIENT" in created["npk_deficiency_diagnosis"]["deficiencies"]
+
+        # 2. Historical GET returns the exact saved diagnosis without creating duplicate AnalysisResult rows
+        with SessionLocal() as db:
+            before_count = db.query(AnalysisResult).filter(AnalysisResult.soil_test_id == test_id).count()
+        assert before_count == 1
+
+        hist_detail = client.get(
+            f"/api/soil-tests/{test_id}",
+            headers={"Authorization": f"Bearer {farmer_token}"},
+        )
+        assert hist_detail.status_code == 200
+        assert hist_detail.json()["npk_deficiency_diagnosis"] == created["npk_deficiency_diagnosis"]
+
+        hist_list = client.get(
+            "/api/soil-tests",
+            headers={"Authorization": f"Bearer {farmer_token}"},
+        )
+        assert hist_list.status_code == 200
+        matched = next(item for item in hist_list.json() if item["id"] == test_id)
+        assert matched["npk_deficiency_diagnosis"] == created["npk_deficiency_diagnosis"]
+
+        with SessionLocal() as db:
+            after_count = db.query(AnalysisResult).filter(AnalysisResult.soil_test_id == test_id).count()
+        assert after_count == before_count
+
+        # 3. kg/ha soil test does NOT fabricate/persist a mg/kg diagnosis
+        kgha_resp = client.post(
+            f"/api/fields/{field_id}/soil-tests",
+            json={
+                "nitrogen": 280.0,
+                "phosphorus": 40.0,
+                "potassium": 250.0,
+                "nitrogen_unit": "kg/ha",
+                "phosphorus_unit": "kg/ha",
+                "potassium_unit": "kg/ha",
+                "ph": 6.8,
+                "organic_matter": 2.5,
+                "moisture": 40.0,
+            },
+            headers={"Authorization": f"Bearer {farmer_token}"},
+        )
+        assert kgha_resp.status_code == 201
+        kgha_test = kgha_resp.json()
+        assert kgha_test["npk_deficiency_diagnosis"] is None
+
+        # 4. Farmer isolation: another farmer cannot read Farmer A's test or attach diagnosis to it
+        other_email = "other_npk_hist@example.com"
+        client.post(
+            "/api/auth/register",
+            json={"full_name": "Other Farmer", "email": other_email, "password": "OtherPass!99"},
+        )
+        other_login = client.post(
+            "/api/auth/login",
+            json={"email": other_email, "password": "OtherPass!99"},
+        )
+        other_token = other_login.json()["access_token"]
+
+        assert client.get(
+            f"/api/soil-tests/{test_id}",
+            headers={"Authorization": f"Bearer {other_token}"},
+        ).status_code == 404
+
+        assert client.post(
+            "/api/ml/predict-nutrient-deficiency",
+            json={"nitrogen": 10.0, "phosphorus": 25.0, "potassium": 200.0, "unit": "mg/kg", "soil_test_id": test_id},
+            headers={"Authorization": f"Bearer {other_token}"},
+        ).status_code == 404
+
+    def test_history_modal_places_npk_diagnosis_between_primary_and_extended(self, client):
+        resp = client.get("/")
+        assert resp.status_code == 200
+        html = resp.text
+        pos_primary = html.index("Primary Soil Chemical Parameters")
+        pos_hist_npk = html.index("soilHistoryNpkDiagnosisBox")
+        pos_extended = html.index("Extended Analytical Metadata & Optional Parameters")
+        assert pos_primary < pos_hist_npk < pos_extended
+        assert "NPK deficiency diagnosis was not recorded for this test." in html
