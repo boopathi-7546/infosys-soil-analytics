@@ -295,6 +295,7 @@ class NutrientDeficiencyXGBIn(BaseModel):
 
 class ShapFactorOut(BaseModel):
     feature: str
+    input_value: Any = None
     shap_value: float
     impact: str
 
@@ -306,6 +307,11 @@ class SingleNutrientXGBOut(BaseModel):
     uncertain: bool = False
     probabilities: Dict[str, float]
     is_deficient: bool
+    shap_output_scale: str = "log_odds_margin"
+    base_value: Optional[float] = None
+    model_margin: Optional[float] = None
+    reconstructed_margin: Optional[float] = None
+    reconstruction_error: Optional[float] = None
     top_shap_factors: List[ShapFactorOut]
 
 
@@ -314,6 +320,7 @@ class NutrientDeficiencyXGBOut(BaseModel):
     deficiencies: List[str]
     warnings: List[str] = []
     model_maturity: str
+    model_version: str = "npk_deficiency_xgb_v1.0_otsp"
     model_type: str
     dataset_provenance: str
     disclaimer: str

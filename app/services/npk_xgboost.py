@@ -100,6 +100,8 @@ def _predict_single(
 
     # SHAP explanation for the predicted class
     shap_vals = explainer.shap_values(X_t)
+    ev = explainer.expected_value
+    base_value = float(ev[pred_idx]) if isinstance(ev, (list, np.ndarray)) else float(ev)
     if isinstance(shap_vals, list):
         sv = np.asarray(shap_vals[pred_idx])[0]
     elif shap_vals.ndim == 3:
@@ -107,10 +109,28 @@ def _predict_single(
     else:
         sv = shap_vals[0]
 
-    top_idx = np.argsort(np.abs(sv))[::-1][:5]
+    raw_margins = model.predict(X_t, output_margin=True)[0]
+    model_margin = float(raw_margins[pred_idx]) if isinstance(raw_margins, (list, np.ndarray)) else float(raw_margins)
+    reconstructed_margin = float(base_value + np.sum(sv))
+    reconstruction_error = abs(model_margin - reconstructed_margin)
+
+    def _raw_input_for_feature(clean_name: str) -> Any:
+        if clean_name in row_dict:
+            v = row_dict[clean_name]
+            if v is None or (isinstance(v, float) and np.isnan(v)):
+                return "median_imputed"
+            return round(float(v), 4) if isinstance(v, (int, float, np.floating)) else str(v)
+        if clean_name.startswith("texture_clean_"):
+            return f"1.0 (if {row_dict.get('texture_clean', 'Unknown')})" if row_dict.get("texture_clean") == clean_name.replace("texture_clean_", "") else 0.0
+        if clean_name.startswith("crop_clean_"):
+            return f"1.0 (if {row_dict.get('crop_clean', 'Unknown')})" if row_dict.get("crop_clean") == clean_name.replace("crop_clean_", "") else 0.0
+        return None
+
+    top_idx = np.argsort(np.abs(sv))[::-1][:8]
     top_factors = [
         {
-            "feature": feat_names[i].replace("num__", "").replace("cat__", ""),
+            "feature": (fname := feat_names[i].replace("num__", "").replace("cat__", "")),
+            "input_value": _raw_input_for_feature(fname),
             "shap_value": round(float(sv[i]), 4),
             "impact": "increases_probability" if sv[i] >= 0 else "decreases_probability",
         }
@@ -125,6 +145,11 @@ def _predict_single(
         "uncertain": confidence < 0.55,
         "probabilities": {cls: round(float(probs[i]), 4) for i, cls in enumerate(classes)},
         "is_deficient": pred_class == "Low",
+        "shap_output_scale": "log_odds_margin (additive TreeExplainer contributions relative to base_value; not probability %)",
+        "base_value": round(base_value, 4),
+        "model_margin": round(model_margin, 4),
+        "reconstructed_margin": round(reconstructed_margin, 4),
+        "reconstruction_error": round(reconstruction_error, 8),
         "top_shap_factors": top_factors,
     }
 
@@ -243,6 +268,7 @@ def predict_npk_deficiency_xgboost(
         "deficiencies": deficiencies,
         "warnings": warnings,
         "model_maturity": "experimental_ml",
+        "model_version": "npk_deficiency_xgb_v1.0_otsp",
         "model_type": "XGBClassifier (separate N, P, K models with SHAP TreeExplainer)",
         "dataset_provenance": "Ontario Topsoil Sampling Project (OMAFA, Zenodo 22681515, CC BY 4.0, n=1,511)",
         "disclaimer": (

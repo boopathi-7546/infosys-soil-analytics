@@ -4160,6 +4160,8 @@ function showSoilResults(test, advisory) {
 
       <div id="shapNutrientMlBox" style="margin-top: 16px;"></div>
 
+      <div id="xgbNpkShapBox" style="margin-top: 16px;"></div>
+
       <p style="font-size: 11px; color: var(--text-muted); margin-top: 18px; font-style: italic;">
         ${t('disclaimer')}
       </p>
@@ -4168,6 +4170,9 @@ function showSoilResults(test, advisory) {
 
   // Fetch Rule-Based NPK Nutrient Deficiency Diagnosis (primary for measured mg/kg or ppm)
   loadNpkDeficiencyDiagnosis(test);
+
+  // Fetch Experimental XGBoost NPK Prediction & SHAP Explanation (separate from rule-based & fertility XGBoost)
+  loadExperimentalXgbNpkShap(test);
 
   // Fetch XGBoost + SHAP explanation for structured NPK inputs
   const shapBox = document.getElementById('shapNutrientMlBox');
@@ -4305,6 +4310,104 @@ async function loadNpkDeficiencyDiagnosis(test) {
         </p>
       </div>
     `;
+  }
+}
+
+async function loadExperimentalXgbNpkShap(test) {
+  const box = document.getElementById('xgbNpkShapBox');
+  if (!box || !test) return;
+
+  const pUnit = (test.phosphorus_unit || 'kg/ha').toLowerCase();
+  const kUnit = (test.potassium_unit || 'kg/ha').toLowerCase();
+  const payload = {
+    ph: test.ph,
+    organic_matter: test.organic_matter,
+    phosphorus_ppm: (pUnit === 'ppm' || pUnit === 'mg/kg') ? test.phosphorus : null,
+    potassium_ppm: (kUnit === 'ppm' || kUnit === 'mg/kg') ? test.potassium : null,
+    bulk_density: (test.bulk_density != null && (test.bulk_density_unit || 'g/cm3') === 'g/cm3') ? test.bulk_density : null,
+    unit_system: 'otsp_standard',
+  };
+
+  try {
+    const res = await fetchApi('/api/ml/predict-nutrient-deficiency-xgb', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+
+    const preds = res.predictions || {};
+    const nutCards = ['N', 'P', 'K'].map((nut) => {
+      const p = preds[nut];
+      if (!p) return '';
+      const cat = p.predicted_category || 'Unknown';
+      const cls = cat === 'Low' ? 'red' : (cat === 'Medium' ? 'yellow' : 'green');
+      const factors = p.top_shap_factors || [];
+      const maxAbs = Math.max(0.01, ...factors.map(f => Math.abs(Number(f.shap_value) || 0)));
+
+      const barsHtml = factors.slice(0, 5).map((f) => {
+        const sv = Number(f.shap_value) || 0;
+        const pct = Math.min(100, Math.round((Math.abs(sv) / maxAbs) * 100));
+        const isPos = sv >= 0;
+        const barColor = isPos ? '#15803D' : '#B91C1C';
+        const valStr = f.input_value !== null && f.input_value !== undefined ? String(f.input_value) : 'N/A';
+        return `
+          <div style="margin-bottom: 6px;">
+            <div style="display: flex; justify-content: space-between; font-size: 11px; color: #334155;">
+              <span><b>${escHtml(f.feature)}</b> <span style="color: #64748B;">(${escHtml(valStr)})</span></span>
+              <span style="font-family: monospace; color: ${barColor}; font-weight: 700;">${sv >= 0 ? '+' : ''}${sv.toFixed(4)}</span>
+            </div>
+            <div style="height: 6px; background: #E2E8F0; border-radius: 999px; overflow: hidden; margin-top: 2px;">
+              <div style="width: ${pct}%; height: 100%; background: ${barColor};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div style="background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 8px; padding: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px;">
+            <span style="font-size: 13px; font-weight: 700; color: var(--primary);">${escHtml(nut)} Prediction</span>
+            <div style="display: flex; gap: 4px; align-items: center;">
+              <span class="status-badge ${cls}" style="font-size: 11px;">${escHtml(cat)} (${(Number(p.confidence) * 100).toFixed(1)}%)</span>
+              ${p.uncertain ? '<span class="status-badge yellow" style="font-size: 10px;">Uncertain</span>' : ''}
+            </div>
+          </div>
+          <div style="font-size: 10px; color: #64748B; margin-bottom: 8px;">
+            Base margin: <code>${p.base_value ?? '–'}</code> → Reconstructed: <code>${p.reconstructed_margin ?? '–'}</code>
+          </div>
+          ${barsHtml || '<div style="font-size: 11px; color: var(--text-muted);">No non-zero SHAP factors.</div>'}
+        </div>
+      `;
+    }).join('');
+
+    const warns = (res.warnings || []).map(w => `<li>${escHtml(w)}</li>`).join('');
+
+    box.innerHTML = `
+      <div style="background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 10px; padding: 14px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;">
+          <div>
+            <h4 style="margin: 0; font-size: 14px; color: var(--primary);">🧬 Experimental XGBoost NPK Prediction & SHAP Explanation</h4>
+            <p style="margin: 2px 0 0 0; font-size: 11px; color: var(--text-muted);">
+              Model: <code>${escHtml(res.model_version || 'npk_deficiency_xgb_v1.0_otsp')}</code> • Dataset: ${escHtml(res.dataset_provenance || 'Ontario OTSP')}
+            </p>
+          </div>
+          <span class="status-badge yellow" style="font-size: 10px;">Experimental ML • Ontario-Trained Only</span>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 10px;">
+          ${nutCards}
+        </div>
+
+        <div style="font-size: 11px; color: #334155; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 6px; padding: 8px 10px; margin-bottom: 8px;">
+          <b>SHAP Output Scale:</b> Contributions are in <b>log-odds (margin) units</b> relative to the model's base value (not probability percentages or causal effects).
+        </div>
+
+        ${warns ? `<ul style="margin: 0 0 8px 0; padding-left: 18px; font-size: 11px; color: #92400E;">${warns}</ul>` : ''}
+        <p style="font-size: 11px; color: #92400E; margin: 0;">${escHtml(res.disclaimer || '')}</p>
+      </div>
+    `;
+  } catch (err) {
+    box.innerHTML = '';
   }
 }
 
