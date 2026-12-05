@@ -71,3 +71,24 @@ def test_ml_capabilities_endpoint(client):
     ):
         assert key in data["active_features"]
     assert "hybrid_fusion_model" in data["blocked_features"]
+
+
+def test_single_cnn_capabilities_route_and_dynamic_metrics(client):
+    import json
+    from pathlib import Path
+    from app.routers.cnn import router as cnn_router
+
+    cap_routes = [r for r in cnn_router.routes if getattr(r, "path", None) == "/cnn/capabilities"]
+    assert len(cap_routes) == 1
+    openapi_paths = client.get("/openapi.json").json()["paths"]
+    assert "/api/cnn/capabilities" in openapi_paths
+
+    metrics_path = Path("models/soil_classifier/metrics.json")
+    metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
+    res = client.get("/api/cnn/capabilities")
+    assert res.status_code == 200
+    soil_cap = res.json()["active_features"]["soil_type_classification"]
+    expected_acc = metrics.get("accuracy") if metrics.get("accuracy") is not None else metrics.get("test_accuracy")
+    expected_f1 = metrics.get("macro_avg", {}).get("f1_score") or metrics.get("macro_avg", {}).get("f1")
+    assert soil_cap["test_accuracy"] == expected_acc
+    assert soil_cap["macro_f1"] == expected_f1

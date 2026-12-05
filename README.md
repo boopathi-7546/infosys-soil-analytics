@@ -61,12 +61,12 @@ GOOGLE_CLIENT_SECRET=<optional_google_oauth_client_secret>
 ### 3. Run the Application
 
 ```powershell
-.\venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8001 --reload
+.\venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
-- **Dashboard UI:** `http://127.0.0.1:8001/`
-- **Swagger / OpenAPI Docs:** `http://127.0.0.1:8001/docs`
-- **Health Check:** `http://127.0.0.1:8001/health`
+- **Dashboard UI:** `http://127.0.0.1:8000/`
+- **Swagger / OpenAPI Docs:** `http://127.0.0.1:8000/docs`
+- **Health Check:** `http://127.0.0.1:8000/health`
 
 ---
 
