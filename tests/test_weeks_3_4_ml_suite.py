@@ -61,8 +61,13 @@ def test_model_registry_and_manifest_exist(client):
         "nutrient_classifier",
         "hybrid_fusion",
         "degradation_forecaster",
+        "npk_deficiency_xgboost",
     ):
         assert key in models
+    assert "0.2625" in models["nutrient_classifier"]["limitations"]
+    assert "0.6788" in models["degradation_forecaster"]["limitations"]
+    assert "PLANT LEAF MODEL ONLY" in models["nutrient_deficiency_detector"]["limitations"]
+    assert "StratifiedGroupKFold" in models["soil_texture_classifier"]["limitations"]
 
     manifest = Path("data/DATASET_MANIFEST.csv")
     assert manifest.is_file()
@@ -75,11 +80,11 @@ def test_model_registry_and_manifest_exist(client):
 
 
 def test_existing_cnn_checkpoint_sha256_preserved():
-    """Original 6-class EfficientNet-B0 checkpoint must remain untouched."""
+    """Promoted leak-free seed-42 6-class EfficientNet-B0 checkpoint SHA-256 must match."""
     ckpt = Path("models/soil_classifier/best_model.pth")
     assert ckpt.is_file()
     digest = hashlib.sha256(ckpt.read_bytes()).hexdigest()
-    assert digest == "1b11f7e08c386e85f863c307c8256d8c4998a8f63b39b1a62ae4e03d6e2ac1e5"
+    assert digest == "9b6b71a141b98e2ec2e7237bbf02a5ad965037b95ad74d77c572887ae1fe7b47"
 
 
 def test_visible_deficiency_endpoint_and_isolation(client):

@@ -1,76 +1,79 @@
 {
   "model_name": "soil_texture_classifier",
-  "model_version": "soil_texture_efficientnet_b0_v1.0",
+  "model_version": "soil_texture_efficientnet_b0_grouped_v2.0",
   "architecture": "EfficientNet-B0 (PyTorch)",
   "dataset": "A 92k Soil Texture Image Patch Dataset (Loam, Sand, Clay) (Zenodo 10.5281/zenodo.20404766)",
-  "dataset_version": "v3",
+  "dataset_version": "v3 (parent-grouped StratifiedGroupKFold, 0 parent overlap)",
   "license": "CC BY 4.0",
-  "training_date": "2026-11-27",
+  "training_date": "2026-12-05",
   "random_seed": 42,
-  "best_epoch": 1,
+  "best_epoch": 5,
   "classes": [
     "clay",
     "loam",
     "sand"
   ],
-  "train_samples": 2520,
-  "val_samples": 540,
-  "test_samples": 540,
+  "train_samples": 3925,
+  "val_samples": 975,
+  "test_samples": 1250,
+  "train_parent_images": 157,
+  "val_parent_images": 39,
+  "test_parent_images": 50,
   "metrics": {
-    "accuracy": 1.0,
-    "macro_precision": 1.0,
-    "macro_recall": 1.0,
-    "macro_f1": 1.0,
+    "accuracy": 0.9024,
+    "macro_precision": 0.9098,
+    "macro_recall": 0.9089,
+    "macro_f1": 0.9093,
     "confusion_matrix": [
       [
-        180,
-        0,
+        339,
+        59,
+        2
+      ],
+      [
+        57,
+        468,
         0
       ],
       [
+        4,
         0,
-        180,
-        0
-      ],
-      [
-        0,
-        0,
-        180
+        321
       ]
     ],
     "classification_report": {
       "clay": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1-score": 1.0,
-        "support": 180.0
+        "precision": 0.8475,
+        "recall": 0.8475,
+        "f1-score": 0.8475,
+        "support": 400.0
       },
       "loam": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1-score": 1.0,
-        "support": 180.0
+        "precision": 0.888045540796964,
+        "recall": 0.8914285714285715,
+        "f1-score": 0.8897338403041825,
+        "support": 525.0
       },
       "sand": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1-score": 1.0,
-        "support": 180.0
+        "precision": 0.9938080495356038,
+        "recall": 0.9876923076923076,
+        "f1-score": 0.9907407407407407,
+        "support": 325.0
       },
-      "accuracy": 1.0,
+      "accuracy": 0.9024,
       "macro avg": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1-score": 1.0,
-        "support": 540.0
+        "precision": 0.9097845301108559,
+        "recall": 0.9088736263736265,
+        "f1-score": 0.9093248603483076,
+        "support": 1250.0
       },
       "weighted avg": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1-score": 1.0,
-        "support": 540.0
+        "precision": 0.9025692200139818,
+        "recall": 0.9024,
+        "f1-score": 0.9024808055203491,
+        "support": 1250.0
       }
     }
   },
-  "limitations": "Visual surface texture classification from image patches; distinct from 6-class soil type and lab hydrometer testing."
+  "limitations": "Parent-grouped StratifiedGroupKFold split (0 parent-image overlap between train/val/test). Visual surface texture patch model only; not a laboratory hydrometer/sieve particle-size test."
 }

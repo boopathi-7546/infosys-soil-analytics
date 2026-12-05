@@ -56,5 +56,5 @@
       "r2": -0.0008
     }
   },
-  "limitations": "ML Soil Degradation Forecast trained on SoilHealthDB V2 multi-site experiments; distinct from descriptive Historical Soil Trend Analysis."
+  "limitations": "EXPERIMENTAL/DEMONSTRATION ONLY — distinct from descriptive Historical Soil Trend Analysis. On chronological test split (2010-2016, n=274), classification accuracy is 0.6788 (vs majority-class dummy 0.8796; ROC-AUC 0.4662, PR-AUC 0.1172) and regression R^2 is -0.0008."
 }

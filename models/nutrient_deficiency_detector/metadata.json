@@ -72,5 +72,5 @@
       }
     }
   },
-  "limitations": "Visual nutrient deficiency indication from plant leaf image only; not a laboratory soil NPK measurement."
+  "limitations": "PLANT LEAF MODEL ONLY (Maize Phosphorus Leaf Deficiency, MPLD): expects maize/crop leaf photographs, NOT soil surface images. Visual indication only; not a laboratory soil NPK measurement."
 }

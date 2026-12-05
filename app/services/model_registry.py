@@ -32,6 +32,7 @@ def get_model_registry() -> dict[str, dict[str, Any]]:
     nutrient_meta = _read_json(MODELS_DIR / "nutrient_classifier" / "metadata.json")
     fusion_meta = _read_json(MODELS_DIR / "hybrid_fusion" / "metadata.json")
     degradation_meta = _read_json(MODELS_DIR / "degradation_forecaster" / "metadata.json")
+    npk_xgb_meta = _read_json(MODELS_DIR / "npk_deficiency_xgboost" / "metadata.json")
 
     soil_ckpt = MODELS_DIR / "soil_classifier" / "best_model.pth"
     texture_ckpt = MODELS_DIR / "soil_texture_classifier" / "best_model.pth"
@@ -39,6 +40,7 @@ def get_model_registry() -> dict[str, dict[str, Any]]:
     nutrient_ckpt = MODELS_DIR / "nutrient_classifier" / "model.joblib"
     fusion_ckpt = MODELS_DIR / "hybrid_fusion" / "best_model.pth"
     degradation_ckpt = MODELS_DIR / "degradation_forecaster" / "model.joblib"
+    npk_n_ckpt = MODELS_DIR / "npk_deficiency_xgboost" / "n_model.joblib"
 
     return {
         "soil_type_classifier": {
@@ -130,6 +132,28 @@ def get_model_registry() -> dict[str, dict[str, Any]]:
             "features": degradation_meta.get("features", []),
             "metrics": degradation_meta.get("metrics", {}),
             "limitations": degradation_meta.get("limitations", "ML Soil Degradation Forecast; distinct from descriptive Historical Soil Trend Analysis."),
+        },
+        "npk_deficiency_xgboost": {
+            "model_name": "npk_deficiency_xgboost",
+            "version": "otsp_xgboost_shap_v1.0",
+            "architecture": "3x XGBoost Classifiers (N, P, K) + TreeExplainer SHAP",
+            "dataset": npk_xgb_meta.get("primary_dataset", "Ontario Topsoil Sampling Project (Zenodo 22681515, CC BY 4.0)"),
+            "dataset_version": "OTSP-v1",
+            "training_date": "2026-11-28",
+            "status": "trained_and_validated" if npk_n_ckpt.is_file() else "not_trained",
+            "checkpoint_path": "models/npk_deficiency_xgboost/",
+            "classes": npk_xgb_meta.get("classes", ["Low", "Medium", "High"]),
+            "metrics": {
+                "otsp_models": [
+                    {k: v for k, v in m.items() if k in ("nutrient", "train_samples", "test_samples", "xgboost")}
+                    for m in npk_xgb_meta.get("otsp_models", [])
+                ],
+                "indian_external_validation": {
+                    "cross_state_macro_f1": "0.2639-0.4179 (AgriNet <-> Pune)",
+                    "loro_p_k_macro_f1": "0.18-0.45",
+                },
+            },
+            "limitations": "Trained on Canadian Ontario Topsoil (OTSP) distribution; cross-state Indian external validation yields Macro-F1 0.2639-0.4179 (LORO 0.18-0.45 for P/K). Use with regional calibration disclaimer.",
         },
     }
 

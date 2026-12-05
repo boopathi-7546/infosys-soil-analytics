@@ -96,5 +96,5 @@
       }
     }
   },
-  "limitations": "Trained on Rice NPK fertility dataset (N, P, K); requires unit compatibility with training distribution."
+  "limitations": "DEMO/EXPERIMENTAL ONLY — NOT FOR AGRONOMIC USE. Test accuracy is 0.2625 (Macro-F1 0.2082, ROC-AUC 0.4831), below the majority-class dummy baseline of 0.3475 (139/400) on the Rice NPK fertility dataset."
 }

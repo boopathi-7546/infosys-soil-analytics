@@ -25,7 +25,7 @@ from sklearn.metrics import (
     precision_score,
     recall_score,
 )
-from sklearn.model_selection import StratifiedShuffleSplit
+from sklearn.model_selection import StratifiedGroupKFold
 from torch.utils.data import DataLoader, Dataset
 from torchvision import transforms
 from torchvision.models import EfficientNet_B0_Weights, efficientnet_b0
@@ -54,11 +54,14 @@ class TextureDataset(Dataset):
             return self.transform(rgb), label
 
 
-def discover_texture_samples(root_dir: Path, max_per_class: int | None = 1500) -> tuple[list[tuple[Path, int]], list[str]]:
+def discover_texture_samples(
+    root_dir: Path,
+    max_patches_per_parent: int | None = 25,
+) -> tuple[list[tuple[Path, int, str]], list[str]]:
     if not root_dir.exists():
         raise FileNotFoundError(f"Extracted texture dataset not found: {root_dir}")
 
-    by_class: dict[str, list[Path]] = {}
+    by_class_parent: dict[str, dict[str, list[Path]]] = {}
     seen_sha: set[str] = set()
     for p in sorted(root_dir.rglob("*")):
         if not p.is_file() or p.suffix.lower() not in IMG_EXTS:
@@ -66,40 +69,56 @@ def discover_texture_samples(root_dir: Path, max_per_class: int | None = 1500) -
         if "__MACOSX" in p.parts:
             continue
         cls_name = p.parent.name.strip().lower().replace(" ", "_")
-        if max_per_class is not None and len(by_class.get(cls_name, [])) >= max_per_class:
+        parent_id = f"{cls_name}::{p.stem.rsplit('_', 1)[0]}"
+        parent_list = by_class_parent.setdefault(cls_name, {}).setdefault(parent_id, [])
+        if max_patches_per_parent is not None and len(parent_list) >= max_patches_per_parent:
             continue
         sha = hashlib.sha256(p.read_bytes()).hexdigest()
         if sha in seen_sha:
             continue
         seen_sha.add(sha)
-        by_class.setdefault(cls_name, []).append(p)
+        parent_list.append(p)
 
-    valid_classes = sorted(c for c, paths in by_class.items() if len(paths) >= 10)
+    valid_classes = sorted(c for c, parents in by_class_parent.items() if sum(len(v) for v in parents.values()) >= 10)
     if len(valid_classes) < 2:
-        raise RuntimeError(f"Need at least 2 texture classes; found {list(by_class.keys())}")
+        raise RuntimeError(f"Need at least 2 texture classes; found {list(by_class_parent.keys())}")
 
     class_to_idx = {c: i for i, c in enumerate(valid_classes)}
-    samples = [(p, class_to_idx[c]) for c in valid_classes for p in by_class[c]]
+    samples = [
+        (p, class_to_idx[c], pid)
+        for c in valid_classes
+        for pid, paths in by_class_parent[c].items()
+        for p in paths
+    ]
     return samples, valid_classes
 
 
-def train_and_evaluate(epochs: int = 3, batch_size: int = 32, seed: int = 42, max_per_class: int = 1200) -> dict:
+def train_and_evaluate(epochs: int = 5, batch_size: int = 32, seed: int = 42, max_patches_per_parent: int = 25) -> dict:
     torch.manual_seed(seed)
     np.random.seed(seed)
 
-    samples, classes = discover_texture_samples(EXTRACT_DIR, max_per_class=max_per_class)
-    labels = np.array([y for _, y in samples])
+    samples, classes = discover_texture_samples(EXTRACT_DIR, max_patches_per_parent=max_patches_per_parent)
+    labels = np.array([y for _, y, _ in samples])
+    groups = np.array([g for _, _, g in samples])
 
-    s1 = StratifiedShuffleSplit(n_splits=1, test_size=0.30, random_state=seed)
-    train_idx, temp_idx = next(s1.split(np.zeros(len(labels)), labels))
-    s2 = StratifiedShuffleSplit(n_splits=1, test_size=0.50, random_state=seed)
-    val_rel, test_rel = next(s2.split(np.zeros(len(temp_idx)), labels[temp_idx]))
-    val_idx = temp_idx[val_rel]
-    test_idx = temp_idx[test_rel]
+    sgkf_outer = StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=seed)
+    train_val_idx, test_idx = next(sgkf_outer.split(np.zeros(len(labels)), labels, groups))
 
-    train_samples = [samples[i] for i in train_idx]
-    val_samples = [samples[i] for i in val_idx]
-    test_samples = [samples[i] for i in test_idx]
+    sgkf_inner = StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=seed)
+    tr_rel, val_rel = next(sgkf_inner.split(np.zeros(len(train_val_idx)), labels[train_val_idx], groups[train_val_idx]))
+    train_idx = train_val_idx[tr_rel]
+    val_idx = train_val_idx[val_rel]
+
+    train_groups = set(groups[train_idx])
+    val_groups = set(groups[val_idx])
+    test_groups = set(groups[test_idx])
+    assert not (train_groups & val_groups), "Parent image leakage between train and val!"
+    assert not (train_groups & test_groups), "Parent image leakage between train and test!"
+    assert not (val_groups & test_groups), "Parent image leakage between val and test!"
+
+    train_samples = [(samples[i][0], samples[i][1]) for i in train_idx]
+    val_samples = [(samples[i][0], samples[i][1]) for i in val_idx]
+    test_samples = [(samples[i][0], samples[i][1]) for i in test_idx]
 
     train_tf = transforms.Compose([
         transforms.Resize((224, 224)),
@@ -187,10 +206,10 @@ def train_and_evaluate(epochs: int = 3, batch_size: int = 32, seed: int = 42, ma
     (OUT_DIR / "class_names.json").write_text(json.dumps({"classes": classes}, indent=2), encoding="utf-8")
     metadata = {
         "model_name": "soil_texture_classifier",
-        "model_version": "soil_texture_efficientnet_b0_v1.0",
+        "model_version": "soil_texture_efficientnet_b0_grouped_v2.0",
         "architecture": "EfficientNet-B0 (PyTorch)",
         "dataset": "A 92k Soil Texture Image Patch Dataset (Loam, Sand, Clay) (Zenodo 10.5281/zenodo.20404766)",
-        "dataset_version": "v3",
+        "dataset_version": "v3 (parent-grouped StratifiedGroupKFold, 0 parent overlap)",
         "license": "CC BY 4.0",
         "training_date": dt.date.today().isoformat(),
         "random_seed": seed,
@@ -199,6 +218,9 @@ def train_and_evaluate(epochs: int = 3, batch_size: int = 32, seed: int = 42, ma
         "train_samples": len(train_samples),
         "val_samples": len(val_samples),
         "test_samples": len(test_samples),
+        "train_parent_images": len(train_groups),
+        "val_parent_images": len(val_groups),
+        "test_parent_images": len(test_groups),
         "metrics": {
             "accuracy": round(acc, 4),
             "macro_precision": round(macro_p, 4),
@@ -207,7 +229,7 @@ def train_and_evaluate(epochs: int = 3, batch_size: int = 32, seed: int = 42, ma
             "confusion_matrix": cm,
             "classification_report": report,
         },
-        "limitations": "Visual surface texture classification from image patches; distinct from 6-class soil type and lab hydrometer testing.",
+        "limitations": "Parent-grouped StratifiedGroupKFold split (0 parent-image overlap between train/val/test). Visual surface texture patch model only; not a laboratory hydrometer/sieve particle-size test.",
     }
     (OUT_DIR / "metadata.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
     print(f"[TEXTURE_CNN] Test Acc={acc:.4f} | MacroF1={macro_f1:.4f} | Saved to {ckpt_path}")
