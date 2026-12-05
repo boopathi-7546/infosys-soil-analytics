@@ -123,7 +123,7 @@ def test_successful_cnn_prediction_contract(client):
     assert 0.0 <= pred["confidence"] <= 1.0
     assert 0.0 <= pred["confidence_percentage"] <= 100.0
     assert pred["model_version"] == "efficientnet_b0_v1.0"
-    assert pred["best_epoch"] == 7
+    assert pred["best_epoch"] == 6
 
     # Check all 6 classes are present in probabilities dictionary
     probs = pred["probabilities"]
@@ -360,7 +360,7 @@ def test_get_prediction_detail_endpoint(client):
     for cls_name in DEFAULT_CLASSES:
         assert cls_name in data["probabilities"]
     assert data["model_version"] == "efficientnet_b0_v1.0"
-    assert data["best_epoch"] == 7
+    assert data["best_epoch"] == 6
 
     # 2. Farmer B tries to fetch Farmer A's prediction -> 404 (IDOR protected)
     res_b = client.get(f"/api/predictions/{pred_record_id}", headers=farmer_b["headers"])

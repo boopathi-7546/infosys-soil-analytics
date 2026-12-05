@@ -43,11 +43,11 @@ def get_model_registry() -> dict[str, dict[str, Any]]:
     return {
         "soil_type_classifier": {
             "model_name": "soil_type_classifier",
-            "version": "efficientnet_b0_v1.0",
+            "version": "efficientnet_b0_clean_v2.0",
             "architecture": "EfficientNet-B0 (PyTorch)",
-            "dataset": "SoilSense 6-Class Soil Type Dataset (Phantom-fs, Kaggle, Wikimedia)",
-            "dataset_version": "v1.0",
-            "training_date": "2026-11-23",
+            "dataset": "SoilSense Clean 6-Class Soil Type Dataset (data/processed/phase_d2_clean)",
+            "dataset_version": "phase_d2_clean",
+            "training_date": "2026-12-05",
             "status": "trained_and_validated" if soil_ckpt.is_file() else "missing_checkpoint",
             "checkpoint_path": "models/soil_classifier/best_model.pth",
             "classes": soil_classes.get("classes", [
@@ -56,10 +56,15 @@ def get_model_registry() -> dict[str, dict[str, Any]]:
             ]),
             "metrics": {
                 "accuracy": soil_metrics.get("accuracy"),
+                "balanced_accuracy": soil_metrics.get("balanced_accuracy"),
                 "macro_f1": soil_metrics.get("macro_avg", {}).get("f1_score"),
+                "weighted_f1": soil_metrics.get("weighted_avg", {}).get("f1_score"),
+                "val_accuracy": soil_metrics.get("val_accuracy"),
+                "val_macro_f1": soil_metrics.get("val_macro_f1"),
                 "total_test_samples": soil_metrics.get("total_test_samples"),
+                "multiseed_5seed_summary": soil_metrics.get("multiseed_5seed_summary"),
             },
-            "limitations": "Classifies surface soil type only; does not measure chemical NPK or particle-size texture.",
+            "limitations": "Classifies surface soil type only; does not measure chemical NPK or particle-size texture. sandy_soil test support is n=8 (single-sample shifts change recall by +/-12.5 percentage points).",
         },
         "soil_texture_classifier": {
             "model_name": "soil_texture_classifier",

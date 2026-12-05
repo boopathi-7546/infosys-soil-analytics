@@ -25,21 +25,52 @@ import cv2
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from PIL import Image
 from app.services import preprocessing  # noqa: E402
 
 EXTS = {".jpg", ".jpeg", ".png"}
+DEFAULT_QUARANTINE = Path("data/CONFLICTING_LABEL_QUARANTINE.csv")
 
 
 def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def collect(raw: Path, min_side: int):
-    """Return {class: [(path, sha)]} after removing corrupt/small/duplicate files."""
-    seen, data, dropped = set(), {}, Counter()
+def compute_dhash(path: Path) -> int:
+    with Image.open(path) as img:
+        gray = img.convert("L").resize((9, 8), Image.Resampling.LANCZOS)
+        px = list(gray.get_flattened_data()) if hasattr(gray, "get_flattened_data") else list(gray.getdata())
+    bits = 0
+    for r in range(8):
+        for c in range(8):
+            if px[r * 9 + c] > px[r * 9 + c + 1]:
+                bits |= 1 << (r * 8 + c)
+    return bits
+
+
+def load_quarantine(quarantine_csv: Path) -> set[str]:
+    if not quarantine_csv.is_file():
+        return set()
+    quarantined = set()
+    with open(quarantine_csv, newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            rel = (row.get("relative_path") or "").strip().replace("\\", "/")
+            if rel:
+                quarantined.add(rel)
+    return quarantined
+
+
+def collect(raw: Path, min_side: int, quarantine_csv: Path = DEFAULT_QUARANTINE, dhash_threshold: int = 6):
+    """Return {class: [(path, sha)]} after removing quarantined, corrupt/small, and SHA/dHash duplicates."""
+    seen_sha, seen_dhashes, data, dropped = set(), [], {}, Counter()
+    quarantined = load_quarantine(quarantine_csv)
     for cls_dir in sorted(p for p in raw.iterdir() if p.is_dir()):
         for p in sorted(cls_dir.rglob("*")):
             if p.suffix.lower() not in EXTS:
+                continue
+            rel = p.relative_to(raw).as_posix()
+            if rel in quarantined:
+                dropped["quarantined"] += 1
                 continue
             img = cv2.imread(str(p))
             if img is None:
@@ -49,10 +80,15 @@ def collect(raw: Path, min_side: int):
                 dropped["too_small"] += 1
                 continue
             h = sha256(p)
-            if h in seen:
-                dropped["duplicate"] += 1
+            if h in seen_sha:
+                dropped["duplicate_sha256"] += 1
                 continue
-            seen.add(h)
+            dh = compute_dhash(p)
+            if any((dh ^ prev).bit_count() <= dhash_threshold for prev in seen_dhashes):
+                dropped["duplicate_dhash"] += 1
+                continue
+            seen_sha.add(h)
+            seen_dhashes.append(dh)
             data.setdefault(cls_dir.name, []).append((p, h))
     return data, dropped
 

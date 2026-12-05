@@ -43,5 +43,6 @@ data/external/
 # NPK model backups and experimental calibrated candidates (keep active models/npk_deficiency_xgboost/ tracked)
 models/npk_deficiency_xgboost_backup/
 models/npk_deficiency_optimized/
-# Experimental Phase C2/D2 checkpoints (keep locally, exclude from Git history)
+# Experimental Phase C2/D2 checkpoints and local model backups (keep locally, exclude from Git history)
 models/experiments/
+models/*/backup_*/

@@ -1,119 +1,145 @@
 {
-  "test_loss": 0.4039497783868709,
-  "accuracy": 0.8980582524271845,
+  "model_name": "efficientnet_b0_clean_weighted_ce",
+  "dataset": "data/processed/phase_d2_clean",
+  "seed": 42,
+  "selection_criterion": "highest validation accuracy across 5 multiseed weighted_ce runs (val_acc=0.917127, val_macro_f1=0.894053)",
+  "val_accuracy": 0.9171270718232044,
+  "val_macro_f1": 0.8940527389923915,
+  "test_loss": 0.335232049720722,
+  "accuracy": 0.9171270718232044,
+  "balanced_accuracy": 0.8921298224258151,
   "macro_avg": {
-    "precision": 0.8837937611215535,
-    "recall": 0.9049868341535007,
-    "f1_score": 0.8899187592374999
+    "precision": 0.88743564993565,
+    "recall": 0.8921298224258151,
+    "f1_score": 0.887731056378329
   },
   "weighted_avg": {
-    "precision": 0.9085480773838163,
-    "recall": 0.8980582524271845,
-    "f1_score": 0.8988971921844093
+    "precision": 0.9255652850956718,
+    "recall": 0.9171270718232044,
+    "f1_score": 0.9191257975198032
   },
   "classification_report": {
     "alluvial_soil": {
-      "precision": 0.9302325581395349,
-      "recall": 0.7692307692307693,
-      "f1-score": 0.8421052631578947,
-      "support": 52.0
+      "precision": 0.9428571428571428,
+      "recall": 0.9166666666666666,
+      "f1-score": 0.9295774647887324,
+      "support": 36.0
     },
     "black_soil": {
-      "precision": 0.9811320754716981,
-      "recall": 0.9629629629629629,
-      "f1-score": 0.9719626168224299,
-      "support": 54.0
+      "precision": 1.0,
+      "recall": 0.9811320754716981,
+      "f1-score": 0.9904761904761905,
+      "support": 53.0
     },
     "clay_soil": {
-      "precision": 0.7727272727272727,
-      "recall": 0.9444444444444444,
-      "f1-score": 0.85,
-      "support": 18.0
+      "precision": 0.875,
+      "recall": 0.9333333333333333,
+      "f1-score": 0.9032258064516129,
+      "support": 15.0
     },
     "laterite_soil": {
-      "precision": 0.7560975609756098,
-      "recall": 0.9393939393939394,
-      "f1-score": 0.8378378378378378,
-      "support": 33.0
+      "precision": 0.7567567567567568,
+      "recall": 0.9032258064516129,
+      "f1-score": 0.8235294117647058,
+      "support": 31.0
     },
     "red_soil": {
-      "precision": 0.9736842105263158,
-      "recall": 0.925,
-      "f1-score": 0.9487179487179487,
-      "support": 40.0
+      "precision": 1.0,
+      "recall": 0.868421052631579,
+      "f1-score": 0.9295774647887324,
+      "support": 38.0
     },
     "sandy_soil": {
-      "precision": 0.8888888888888888,
-      "recall": 0.8888888888888888,
-      "f1-score": 0.8888888888888888,
-      "support": 9.0
+      "precision": 0.75,
+      "recall": 0.75,
+      "f1-score": 0.75,
+      "support": 8.0
     },
-    "accuracy": 0.8980582524271845,
+    "accuracy": 0.9171270718232044,
     "macro avg": {
-      "precision": 0.8837937611215535,
-      "recall": 0.9049868341535007,
-      "f1-score": 0.8899187592374999,
-      "support": 206.0
+      "precision": 0.88743564993565,
+      "recall": 0.8921298224258151,
+      "f1-score": 0.887731056378329,
+      "support": 181.0
     },
     "weighted avg": {
-      "precision": 0.9085480773838163,
-      "recall": 0.8980582524271845,
-      "f1-score": 0.8988971921844093,
-      "support": 206.0
+      "precision": 0.9255652850956718,
+      "recall": 0.9171270718232044,
+      "f1-score": 0.9191257975198032,
+      "support": 181.0
     }
   },
-  "classification_report_text": "               precision    recall  f1-score   support\n\nalluvial_soil       0.93      0.77      0.84        52\n   black_soil       0.98      0.96      0.97        54\n    clay_soil       0.77      0.94      0.85        18\nlaterite_soil       0.76      0.94      0.84        33\n     red_soil       0.97      0.93      0.95        40\n   sandy_soil       0.89      0.89      0.89         9\n\n     accuracy                           0.90       206\n    macro avg       0.88      0.90      0.89       206\n weighted avg       0.91      0.90      0.90       206\n",
+  "classification_report_text": "               precision    recall  f1-score   support\n\nalluvial_soil       0.94      0.92      0.93        36\n   black_soil       1.00      0.98      0.99        53\n    clay_soil       0.88      0.93      0.90        15\nlaterite_soil       0.76      0.90      0.82        31\n     red_soil       1.00      0.87      0.93        38\n   sandy_soil       0.75      0.75      0.75         8\n\n     accuracy                           0.92       181\n    macro avg       0.89      0.89      0.89       181\n weighted avg       0.93      0.92      0.92       181\n",
   "confusion_matrix": [
     [
-      40,
+      33,
+      0,
       1,
-      4,
-      7,
-      0,
-      0
-    ],
-    [
-      0,
-      52,
-      0,
       1,
       0,
       1
     ],
     [
       0,
-      0,
-      17,
+      52,
       1,
+      0,
       0,
       0
     ],
     [
-      1,
       0,
       0,
-      31,
+      14,
       1,
+      0,
       0
     ],
     [
       2,
       0,
-      1,
       0,
-      37,
+      28,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      5,
+      33,
       0
     ],
     [
       0,
       0,
       0,
-      1,
+      2,
       0,
-      8
+      6
     ]
   ],
-  "total_test_samples": 206,
-  "best_epoch": 7,
-  "total_training_time_seconds": 615.1342828273773
+  "total_test_samples": 181,
+  "best_epoch": 6,
+  "multiseed_5seed_summary": {
+    "seeds": [
+      42,
+      123,
+      2024,
+      3407,
+      7777
+    ],
+    "test_accuracy_mean": 0.8895,
+    "test_accuracy_std": 0.0237,
+    "macro_f1_mean": 0.8549,
+    "macro_f1_std": 0.0307,
+    "weighted_f1_mean": 0.8911,
+    "weighted_f1_std": 0.0238,
+    "balanced_accuracy_mean": 0.8663,
+    "balanced_accuracy_std": 0.0308
+  },
+  "limitations": [
+    "sandy_soil test support is n=8 (single-sample shifts change sandy_soil recall by +/-12.5 percentage points); collect more sandy_soil samples before field deployment."
+  ]
 }

@@ -19,8 +19,10 @@ def test_cnn_metrics_endpoint(client):
     assert "macro_avg" in data
     assert "classification_report" in data
     assert "confusion_matrix" in data
-    assert data["total_test_samples"] == 206
-    assert data["best_epoch"] == 7
+    assert data["total_test_samples"] == 181
+    assert data["best_epoch"] == 6
+    assert data["seed"] == 42
+    assert "balanced_accuracy" in data
 
     # Verify all 6 soil classes are present
     expected_classes = [
