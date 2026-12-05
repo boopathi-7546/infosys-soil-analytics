@@ -1,0 +1,7307 @@
+{
+  "experiments": [
+    {
+      "experiment": "exp1_agrinet_regression",
+      "task": "regression",
+      "target": "N",
+      "n_samples": 257,
+      "features": [
+        "pH",
+        "EC",
+        "OC",
+        "S",
+        "Zn",
+        "B",
+        "Fe",
+        "Mn",
+        "Cu"
+      ],
+      "oof_csv": "reports\\phase_c2\\oof_predictions\\exp1_agrinet_regression_N_oof.csv",
+      "models": {
+        "dummy_median": {
+          "pooled_oof": {
+            "mae": 26.7899,
+            "rmse": 32.864,
+            "r2": -0.0572
+          },
+          "per_fold": [
+            {
+              "mae": 23.3846,
+              "rmse": 28.6249,
+              "r2": -0.2182,
+              "fold": 1,
+              "n_train": 205,
+              "n_test": 52
+            },
+            {
+              "mae": 28.3846,
+              "rmse": 34.5704,
+              "r2": -0.2135,
+              "fold": 2,
+              "n_train": 205,
+              "n_test": 52
+            },
+            {
+              "mae": 28.4314,
+              "rmse": 35.8039,
+              "r2": -0.1341,
+              "fold": 3,
+              "n_train": 206,
+              "n_test": 51
+            },
+            {
+              "mae": 27.1373,
+              "rmse": 32.3243,
+              "r2": -0.0673,
+              "fold": 4,
+              "n_train": 206,
+              "n_test": 51
+            },
+            {
+              "mae": 26.6471,
+              "rmse": 32.585,
+              "r2": -0.0473,
+              "fold": 5,
+              "n_train": 206,
+              "n_test": 51
+            }
+          ],
+          "failed": null,
+          "warnings_count": 0,
+          "warnings_sample": [],
+          "shap": null
+        },
+        "ridge": {
+          "pooled_oof": {
+            "mae": 6.5732,
+            "rmse": 8.1853,
+            "r2": 0.9344
+          },
+          "per_fold": [
+            {
+              "mae": 7.1336,
+              "rmse": 9.0123,
+              "r2": 0.8792,
+              "fold": 1,
+              "n_train": 205,
+              "n_test": 52
+            },
+            {
+              "mae": 7.2653,
+              "rmse": 8.727,
+              "r2": 0.9227,
+              "fold": 2,
+              "n_train": 205,
+              "n_test": 52
+            },
+            {
+              "mae": 6.3011,
+              "rmse": 7.7754,
+              "r2": 0.9465,
+              "fold": 3,
+              "n_train": 206,
+              "n_test": 51
+            },
+            {
+              "mae": 5.1264,
+              "rmse": 6.3507,
+              "r2": 0.9588,
+              "fold": 4,
+              "n_train": 206,
+              "n_test": 51
+            },
+            {
+              "mae": 7.015,
+              "rmse": 8.739,
+              "r2": 0.9247,
+              "fold": 5,
+              "n_train": 206,
+              "n_test": 51
+            }
+          ],
+          "failed": null,
+          "warnings_count": 0,
+          "warnings_sample": [],
+          "shap": null
+        },
+        "random_forest": {
+          "pooled_oof": {
+            "mae": 6.3432,
+            "rmse": 8.2434,
+            "r2": 0.9335
+          },
+          "per_fold": [
+            {
+              "mae": 7.1282,
+              "rmse": 9.4499,
+              "r2": 0.8672,
+              "fold": 1,
+              "n_train": 205,
+              "n_test": 52
+            },
+            {
+              "mae": 6.1413,
+              "rmse": 7.4507,
+              "r2": 0.9436,
+              "fold": 2,
+              "n_train": 205,
+              "n_test": 52
+            },
+            {
+              "mae": 5.6623,
+              "rmse": 7.1609,
+              "r2": 0.9546,
+              "fold": 3,
+              "n_train": 206,
+              "n_test": 51
+            },
+            {
+              "mae": 5.9317,
+              "rmse": 7.9735,
+              "r2": 0.9351,
+              "fold": 4,
+              "n_train": 206,
+              "n_test": 51
+            },
+            {
+              "mae": 6.8413,
+              "rmse": 8.94,
+              "r2": 0.9212,
+              "fold": 5,
+              "n_train": 206,
+              "n_test": 51
+            }
+          ],
+          "failed": null,
+          "warnings_count": 0,
+          "warnings_sample": [],
+          "shap": null
+        },
+        "xgboost": {
+          "pooled_oof": {
+            "mae": 6.2774,
+            "rmse": 8.0477,
+            "r2": 0.9366
+          },
+          "per_fold": [
+            {
+              "mae": 6.9133,
+              "rmse": 9.0253,
+              "r2": 0.8789,
+              "fold": 1,
+              "n_train": 205,
+              "n_test": 52
+            },
+            {
+              "mae": 6.2871,
+              "rmse": 7.6687,
+              "r2": 0.9403,
+              "fold": 2,
+              "n_train": 205,
+              "n_test": 52
+            },
+            {
+              "mae": 5.8072,
+              "rmse": 7.1551,
+              "r2": 0.9547,
+              "fold": 3,
+              "n_train": 206,
+              "n_test": 51
+            },
+            {
+              "mae": 5.9281,
+              "rmse": 8.0489,
+              "r2": 0.9338,
+              "fold": 4,
+              "n_train": 206,
+              "n_test": 51
+            },
+            {
+              "mae": 6.4389,
+              "rmse": 8.2077,
+              "r2": 0.9336,
+              "fold": 5,
+              "n_train": 206,
+              "n_test": 51
+            }
+          ],
+          "failed": null,
+          "warnings_count": 0,
+          "warnings_sample": [],
+          "shap": {
+            "output_scale": "raw_predicted_value_kg_ha",
+            "classes": [],
+            "n_samples_explained": 257,
+            "top_features": [
+              {
+                "feature": "OC",
+                "mean_abs_shap": 19.29359
+              },
+              {
+                "feature": "pH",
+                "mean_abs_shap": 5.39389
+              },
+              {
+                "feature": "Zn",
+                "mean_abs_shap": 3.60714
+              },
+              {
+                "feature": "B",
+                "mean_abs_shap": 1.18864
+              },
+              {
+                "feature": "EC",
+                "mean_abs_shap": 1.14751
+              },
+              {
+                "feature": "Fe",
+                "mean_abs_shap": 1.1168
+              },
+              {
+                "feature": "S",
+                "mean_abs_shap": 0.94819
+              },
+              {
+                "feature": "Cu",
+                "mean_abs_shap": 0.60947
+              },
+              {
+                "feature": "Mn",
+                "mean_abs_shap": 0.51265
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "experiment": "exp1_agrinet_regression",
+      "task": "regression",
+      "target": "P",
+      "n_samples": 257,
+      "features": [
+        "pH",
+        "EC",
+        "OC",
+        "S",
+        "Zn",
+        "B",
+        "Fe",
+        "Mn",
+        "Cu"
+      ],
+      "oof_csv": "reports\\phase_c2\\oof_predictions\\exp1_agrinet_regression_P_oof.csv",
+      "models": {
+        "dummy_median": {
+          "pooled_oof": {
+            "mae": 5.2006,
+            "rmse": 5.7962,
+            "r2": -0.0533
+          },
+          "per_fold": [
+            {
+              "mae": 5.3596,
+              "rmse": 5.7826,
+              "r2": -0.0004,
+              "fold": 1,
+              "n_train": 205,
+              "n_test": 52
+            },
+            {
+              "mae": 5.0673,
+              "rmse": 5.7266,
+              "r2": -0.0159,
+              "fold": 2,
+              "n_train": 205,
+              "n_test": 52
+            },
+            {
+              "mae": 4.8842,
+              "rmse": 5.5873,
+              "r2": -0.1618,
+              "fold": 3,
+              "n_train": 206,
+              "n_test": 51
+            },
+            {
+              "mae": 5.4366,
+              "rmse": 6.0026,
+              "r2": -0.0276,
+              "fold": 4,
+              "n_train": 206,
+              "n_test": 51
+            },
+            {
+              "mae": 5.2548,
+              "rmse": 5.8753,
+              "r2": -0.1068,
+              "fold": 5,
+              "n_train": 206,
+              "n_test": 51
+            }
+          ],
+          "failed": null,
+          "warnings_count": 0,
+          "warnings_sample": [],
+          "shap": null
+        },
+        "ridge": {
+          "pooled_oof": {
+            "mae": 1.4824,
+            "rmse": 1.8509,
+            "r2": 0.8926
+          },
+          "per_fold": [
+            {
+              "mae": 1.5028,
+              "rmse": 1.965,
+              "r2": 0.8845,
+              "fold": 1,
+              "n_train": 205,
+              "n_test": 52
+            },
+            {
+              "mae": 1.4524,
+              "rmse": 1.7679,
+              "r2": 0.9032,
+              "fold": 2,
+              "n_train": 205,
+              "n_test": 52
+            },
+            {
+              "mae": 1.3399,
+              "rmse": 1.647,
+              "r2": 0.899,
+              "fold": 3,
+              "n_train": 206,
+              "n_test": 51
+            },
+            {
+              "mae": 1.6146,
+              "rmse": 2.0487,
+              "r2": 0.8803,
+              "fold": 4,
+              "n_train": 206,
+              "n_test": 51
+            },
+            {
+              "mae": 1.5027,
+              "rmse": 1.7972,
+              "r2": 0.8964,
+              "fold": 5,
+              "n_train": 206,
+              "n_test": 51
+            }
+          ],
+          "failed": null,
+          "warnings_count": 0,
+          "warnings_sample": [],
+          "shap": null
+        },
+        "random_forest": {
+          "pooled_oof": {
+            "mae": 1.155,
+            "rmse": 1.6225,
+            "r2": 0.9175
+          },
+          "per_fold": [
+            {
+              "mae": 1.1887,
+              "rmse": 1.4645,
+              "r2": 0.9358,
+              "fold": 1,
+              "n_train": 205,
+              "n_test": 52
+            },
+            {
+              "mae": 1.1114,
+              "rmse": 1.5101,
+              "r2": 0.9294,
+              "fold": 2,
+              "n_train": 205,
+              "n_test": 52
+            },
+            {
+              "mae": 0.9296,
+              "rmse": 1.2481,
+              "r2": 0.942,
+              "fold": 3,
+              "n_train": 206,
+              "n_test": 51
+            },
+            {
+              "mae": 1.265,
+              "rmse": 1.96,
+              "r2": 0.8904,
+              "fold": 4,
+              "n_train": 206,
+              "n_test": 51
+            },
+            {
+              "mae": 1.2803,
+              "rmse": 1.8315,
+              "r2": 0.8924,
+              "fold": 5,
+              "n_train": 206,
+              "n_test": 51
+            }
+          ],
+          "failed": null,
+          "warnings_count": 0,
+          "warnings_sample": [],
+          "shap": null
+        },
+        "xgboost": {
+          "pooled_oof": {
+            "mae": 1.165,
+            "rmse": 1.7022,
+            "r2": 0.9092
+          },
+          "per_fold": [
+            {
+              "mae": 1.1959,
+              "rmse": 1.5948,
+              "r2": 0.9239,
+              "fold": 1,
+              "n_train": 205,
+              "n_test": 52
+            },
+            {
+              "mae": 1.3032,
+              "rmse": 1.8804,
+              "r2": 0.8905,
+              "fold": 2,
+              "n_train": 205,
+              "n_test": 52
+            },
+            {
+              "mae": 0.9265,
+              "rmse": 1.2734,
+              "r2": 0.9397,
+              "fold": 3,
+              "n_train": 206,
+              "n_test": 51
+            },
+            {
+              "mae": 1.2093,
+              "rmse": 1.7178,
+              "r2": 0.9158,
+              "fold": 4,
+              "n_train": 206,
+              "n_test": 51
+            },
+            {
+              "mae": 1.1867,
+              "rmse": 1.957,
+              "r2": 0.8772,
+              "fold": 5,
+              "n_train": 206,
+              "n_test": 51
+            }
+          ],
+          "failed": null,
+          "warnings_count": 0,
+          "warnings_sample": [],
+          "shap": {
+            "output_scale": "raw_predicted_value_kg_ha",
+            "classes": [],
+            "n_samples_explained": 257,
+            "top_features": [
+              {
+                "feature": "Mn",
+                "mean_abs_shap": 2.62182
+              },
+              {
+                "feature": "Zn",
+                "mean_abs_shap": 1.14115
+              },
+              {
+                "feature": "Fe",
+                "mean_abs_shap": 0.84558
+              },
+              {
+                "feature": "OC",
+                "mean_abs_shap": 0.74833
+              },
+              {
+                "feature": "pH",
+                "mean_abs_shap": 0.71311
+              },
+              {
+                "feature": "Cu",
+                "mean_abs_shap": 0.50449
+              },
+              {
+                "feature": "B",
+                "mean_abs_shap": 0.1282
+              },
+              {
+                "feature": "S",
+                "mean_abs_shap": 0.12233
+              },
+              {
+                "feature": "EC",
+                "mean_abs_shap": 0.09827
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "experiment": "exp1_agrinet_regression",
+      "task": "regression",
+      "target": "K",
+      "n_samples": 257,
+      "features": [
+        "pH",
+        "EC",
+        "OC",
+        "S",
+        "Zn",
+        "B",
+        "Fe",
+        "Mn",
+        "Cu"
+      ],
+      "oof_csv": "reports\\phase_c2\\oof_predictions\\exp1_agrinet_regression_K_oof.csv",
+      "models": {
+        "dummy_median": {
+          "pooled_oof": {
+            "mae": 39.2198,
+            "rmse": 54.1011,
+            "r2": -0.0495
+          },
+          "per_fold": [
+            {
+              "mae": 30.0192,
+              "rmse": 36.6514,
+              "r2": -0.1638,
+              "fold": 1,
+              "n_train": 205,
+              "n_test": 52
+            },
+            {
+              "mae": 39.5577,
+              "rmse": 56.0571,
+              "r2": -0.1242,
+              "fold": 2,
+              "n_train": 205,
+              "n_test": 52
+            },
+            {
+              "mae": 40.7157,
+              "rmse": 56.9077,
+              "r2": -0.1343,
+              "fold": 3,
+              "n_train": 206,
+              "n_test": 51
+            },
+            {
+              "mae": 37.9608,
+              "rmse": 53.4573,
+              "r2": -0.0227,
+              "fold": 4,
+              "n_train": 206,
+              "n_test": 51
+            },
+            {
+              "mae": 48.0196,
+              "rmse": 63.8717,
+              "r2": -0.0902,
+              "fold": 5,
+              "n_train": 206,
+              "n_test": 51
+            }
+          ],
+          "failed": null,
+          "warnings_count": 0,
+          "warnings_sample": [],
+          "shap": null
+        },
+        "ridge": {
+          "pooled_oof": {
+            "mae": 10.2002,
+            "rmse": 12.707,
+            "r2": 0.9421
+          },
+          "per_fold": [
+            {
+              "mae": 11.8602,
+              "rmse": 14.4144,
+              "r2": 0.82,
+              "fold": 1,
+              "n_train": 205,
+              "n_test": 52
+            },
+            {
+              "mae": 9.4641,
+              "rmse": 11.8801,
+              "r2": 0.9495,
+              "fold": 2,
+              "n_train": 205,
+              "n_test": 52
+            },
+            {
+              "mae": 9.2707,
+              "rmse": 11.3653,
+              "r2": 0.9548,
+              "fold": 3,
+              "n_train": 206,
+              "n_test": 51
+            },
+            {
+              "mae": 9.6998,
+              "rmse": 12.4416,
+              "r2": 0.9446,
+              "fold": 4,
+              "n_train": 206,
+              "n_test": 51
+            },
+            {
+              "mae": 10.688,
+              "rmse": 13.1893,
+              "r2": 0.9535,
+              "fold": 5,
+              "n_train": 206,
+              "n_test": 51
+            }
+          ],
+          "failed": null,
+          "warnings_count": 0,
+          "warnings_sample": [],
+          "shap": null
+        },
+        "random_forest": {
+          "pooled_oof": {
+            "mae": 10.2673,
+            "rmse": 12.8481,
+            "r2": 0.9408
+          },
+          "per_fold": [
+            {
+              "mae": 10.1573,
+              "rmse": 13.5284,
+              "r2": 0.8414,
+              "fold": 1,
+              "n_train": 205,
+              "n_test": 52
+            },
+            {
+              "mae": 10.7495,
+              "rmse": 13.1133,
+              "r2": 0.9385,
+              "fold": 2,
+              "n_train": 205,
+              "n_test": 52
+            },
+            {
+              "mae": 11.0101,
+              "rmse": 12.9428,
+              "r2": 0.9413,
+              "fold": 3,
+              "n_train": 206,
+              "n_test": 51
+            },
+            {
+              "mae": 7.4763,
+              "rmse": 9.4637,
+              "r2": 0.9679,
+              "fold": 4,
+              "n_train": 206,
+              "n_test": 51
+            },
+            {
+              "mae": 11.936,
+              "rmse": 14.5886,
+              "r2": 0.9431,
+              "fold": 5,
+              "n_train": 206,
+              "n_test": 51
+            }
+          ],
+          "failed": null,
+          "warnings_count": 0,
+          "warnings_sample": [],
+          "shap": null
+        },
+        "xgboost": {
+          "pooled_oof": {
+            "mae": 10.7843,
+            "rmse": 13.6936,
+            "r2": 0.9328
+          },
+          "per_fold": [
+            {
+              "mae": 10.8548,
+              "rmse": 13.8317,
+              "r2": 0.8343,
+              "fold": 1,
+              "n_train": 205,
+              "n_test": 52
+            },
+            {
+              "mae": 10.6379,
+              "rmse": 13.222,
+              "r2": 0.9375,
+              "fold": 2,
+              "n_train": 205,
+              "n_test": 52
+            },
+            {
+              "mae": 11.3361,
+              "rmse": 13.8957,
+              "r2": 0.9324,
+              "fold": 3,
+              "n_train": 206,
+              "n_test": 51
+            },
+            {
+              "mae": 8.7092,
+              "rmse": 11.7417,
+              "r2": 0.9507,
+              "fold": 4,
+              "n_train": 206,
+              "n_test": 51
+            },
+            {
+              "mae": 12.3848,
+              "rmse": 15.513,
+              "r2": 0.9357,
+              "fold": 5,
+              "n_train": 206,
+              "n_test": 51
+            }
+          ],
+          "failed": null,
+          "warnings_count": 0,
+          "warnings_sample": [],
+          "shap": {
+            "output_scale": "raw_predicted_value_kg_ha",
+            "classes": [],
+            "n_samples_explained": 257,
+            "top_features": [
+              {
+                "feature": "EC",
+                "mean_abs_shap": 17.56798
+              },
+              {
+                "feature": "Fe",
+                "mean_abs_shap": 12.77063
+              },
+              {
+                "feature": "OC",
+                "mean_abs_shap": 7.392
+              },
+              {
+                "feature": "pH",
+                "mean_abs_shap": 5.14731
+              },
+              {
+                "feature": "B",
+                "mean_abs_shap": 3.35649
+              },
+              {
+                "feature": "Mn",
+                "mean_abs_shap": 2.36402
+              },
+              {
+                "feature": "Cu",
+                "mean_abs_shap": 1.87872
+              },
+              {
+                "feature": "Zn",
+                "mean_abs_shap": 1.06328
+              },
+              {
+                "feature": "S",
+                "mean_abs_shap": 0.91288
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "experiment": "exp2_agrinet_classification",
+      "task": "classification",
+      "target": "P_status_SHC",
+      "n_samples": 257,
+      "class_distribution": {
+        "Medium": 132,
+        "Low": 125
+      },
+      "features": [
+        "pH",
+        "EC",
+        "OC",
+        "S",
+        "Zn",
+        "B",
+        "Fe",
+        "Mn",
+        "Cu"
+      ],
+      "oof_csv": "reports\\phase_c2\\oof_predictions\\exp2_agrinet_classification_P_status_SHC_oof.csv",
+      "models": {
+        "dummy_most_frequent": {
+          "pooled_oof": {
+            "accuracy": 0.5136,
+            "macro_f1": 0.3393,
+            "balanced_accuracy": 0.5,
+            "confusion_matrix": [
+              [
+                0,
+                125
+              ],
+              [
+                0,
+                132
+              ]
+            ],
+            "labels": [
+              "Low",
+              "Medium"
+            ],
+            "per_class": {
+              "Low": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 125
+              },
+              "Medium": {
+                "precision": 0.5136,
+                "recall": 1.0,
+                "f1": 0.6787,
+                "support": 132
+              }
+            }
+          },
+          "per_fold": [
+            {
+              "accuracy": 0.5192,
+              "macro_f1": 0.3418,
+              "balanced_accuracy": 0.5,
+              "confusion_matrix": [
+                [
+                  0,
+                  25
+                ],
+                [
+                  0,
+                  27
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 25
+                },
+                "Medium": {
+                  "precision": 0.5192,
+                  "recall": 1.0,
+                  "f1": 0.6835,
+                  "support": 27
+                }
+              },
+              "fold": 1,
+              "n_train": 205,
+              "n_test": 52,
+              "missing_classes_in_test_fold": []
+            },
+            {
+              "accuracy": 0.5192,
+              "macro_f1": 0.3418,
+              "balanced_accuracy": 0.5,
+              "confusion_matrix": [
+                [
+                  0,
+                  25
+                ],
+                [
+                  0,
+                  27
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 25
+                },
+                "Medium": {
+                  "precision": 0.5192,
+                  "recall": 1.0,
+                  "f1": 0.6835,
+                  "support": 27
+                }
+              },
+              "fold": 2,
+              "n_train": 205,
+              "n_test": 52,
+              "missing_classes_in_test_fold": []
+            },
+            {
+              "accuracy": 0.5098,
+              "macro_f1": 0.3377,
+              "balanced_accuracy": 0.5,
+              "confusion_matrix": [
+                [
+                  0,
+                  25
+                ],
+                [
+                  0,
+                  26
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 25
+                },
+                "Medium": {
+                  "precision": 0.5098,
+                  "recall": 1.0,
+                  "f1": 0.6753,
+                  "support": 26
+                }
+              },
+              "fold": 3,
+              "n_train": 206,
+              "n_test": 51,
+              "missing_classes_in_test_fold": []
+            },
+            {
+              "accuracy": 0.5098,
+              "macro_f1": 0.3377,
+              "balanced_accuracy": 0.5,
+              "confusion_matrix": [
+                [
+                  0,
+                  25
+                ],
+                [
+                  0,
+                  26
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 25
+                },
+                "Medium": {
+                  "precision": 0.5098,
+                  "recall": 1.0,
+                  "f1": 0.6753,
+                  "support": 26
+                }
+              },
+              "fold": 4,
+              "n_train": 206,
+              "n_test": 51,
+              "missing_classes_in_test_fold": []
+            },
+            {
+              "accuracy": 0.5098,
+              "macro_f1": 0.3377,
+              "balanced_accuracy": 0.5,
+              "confusion_matrix": [
+                [
+                  0,
+                  25
+                ],
+                [
+                  0,
+                  26
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 25
+                },
+                "Medium": {
+                  "precision": 0.5098,
+                  "recall": 1.0,
+                  "f1": 0.6753,
+                  "support": 26
+                }
+              },
+              "fold": 5,
+              "n_train": 206,
+              "n_test": 51,
+              "missing_classes_in_test_fold": []
+            }
+          ],
+          "failed": null,
+          "warnings_count": 0,
+          "warnings_sample": [],
+          "shap": null
+        },
+        "logistic_regression": {
+          "pooled_oof": {
+            "accuracy": 0.9844,
+            "macro_f1": 0.9844,
+            "balanced_accuracy": 0.9848,
+            "confusion_matrix": [
+              [
+                125,
+                0
+              ],
+              [
+                4,
+                128
+              ]
+            ],
+            "labels": [
+              "Low",
+              "Medium"
+            ],
+            "per_class": {
+              "Low": {
+                "precision": 0.969,
+                "recall": 1.0,
+                "f1": 0.9843,
+                "support": 125
+              },
+              "Medium": {
+                "precision": 1.0,
+                "recall": 0.9697,
+                "f1": 0.9846,
+                "support": 132
+              }
+            }
+          },
+          "per_fold": [
+            {
+              "accuracy": 1.0,
+              "macro_f1": 1.0,
+              "balanced_accuracy": 1.0,
+              "confusion_matrix": [
+                [
+                  25,
+                  0
+                ],
+                [
+                  0,
+                  27
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 25
+                },
+                "Medium": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 27
+                }
+              },
+              "fold": 1,
+              "n_train": 205,
+              "n_test": 52,
+              "missing_classes_in_test_fold": []
+            },
+            {
+              "accuracy": 1.0,
+              "macro_f1": 1.0,
+              "balanced_accuracy": 1.0,
+              "confusion_matrix": [
+                [
+                  25,
+                  0
+                ],
+                [
+                  0,
+                  27
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 25
+                },
+                "Medium": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 27
+                }
+              },
+              "fold": 2,
+              "n_train": 205,
+              "n_test": 52,
+              "missing_classes_in_test_fold": []
+            },
+            {
+              "accuracy": 0.9608,
+              "macro_f1": 0.9608,
+              "balanced_accuracy": 0.9615,
+              "confusion_matrix": [
+                [
+                  25,
+                  0
+                ],
+                [
+                  2,
+                  24
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.9259,
+                  "recall": 1.0,
+                  "f1": 0.9615,
+                  "support": 25
+                },
+                "Medium": {
+                  "precision": 1.0,
+                  "recall": 0.9231,
+                  "f1": 0.96,
+                  "support": 26
+                }
+              },
+              "fold": 3,
+              "n_train": 206,
+              "n_test": 51,
+              "missing_classes_in_test_fold": []
+            },
+            {
+              "accuracy": 0.9804,
+              "macro_f1": 0.9804,
+              "balanced_accuracy": 0.9808,
+              "confusion_matrix": [
+                [
+                  25,
+                  0
+                ],
+                [
+                  1,
+                  25
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.9615,
+                  "recall": 1.0,
+                  "f1": 0.9804,
+                  "support": 25
+                },
+                "Medium": {
+                  "precision": 1.0,
+                  "recall": 0.9615,
+                  "f1": 0.9804,
+                  "support": 26
+                }
+              },
+              "fold": 4,
+              "n_train": 206,
+              "n_test": 51,
+              "missing_classes_in_test_fold": []
+            },
+            {
+              "accuracy": 0.9804,
+              "macro_f1": 0.9804,
+              "balanced_accuracy": 0.9808,
+              "confusion_matrix": [
+                [
+                  25,
+                  0
+                ],
+                [
+                  1,
+                  25
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.9615,
+                  "recall": 1.0,
+                  "f1": 0.9804,
+                  "support": 25
+                },
+                "Medium": {
+                  "precision": 1.0,
+                  "recall": 0.9615,
+                  "f1": 0.9804,
+                  "support": 26
+                }
+              },
+              "fold": 5,
+              "n_train": 206,
+              "n_test": 51,
+              "missing_classes_in_test_fold": []
+            }
+          ],
+          "failed": null,
+          "warnings_count": 0,
+          "warnings_sample": [],
+          "shap": null
+        },
+        "random_forest": {
+          "pooled_oof": {
+            "accuracy": 0.9844,
+            "macro_f1": 0.9844,
+            "balanced_accuracy": 0.9848,
+            "confusion_matrix": [
+              [
+                125,
+                0
+              ],
+              [
+                4,
+                128
+              ]
+            ],
+            "labels": [
+              "Low",
+              "Medium"
+            ],
+            "per_class": {
+              "Low": {
+                "precision": 0.969,
+                "recall": 1.0,
+                "f1": 0.9843,
+                "support": 125
+              },
+              "Medium": {
+                "precision": 1.0,
+                "recall": 0.9697,
+                "f1": 0.9846,
+                "support": 132
+              }
+            }
+          },
+          "per_fold": [
+            {
+              "accuracy": 1.0,
+              "macro_f1": 1.0,
+              "balanced_accuracy": 1.0,
+              "confusion_matrix": [
+                [
+                  25,
+                  0
+                ],
+                [
+                  0,
+                  27
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 25
+                },
+                "Medium": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 27
+                }
+              },
+              "fold": 1,
+              "n_train": 205,
+              "n_test": 52,
+              "missing_classes_in_test_fold": []
+            },
+            {
+              "accuracy": 1.0,
+              "macro_f1": 1.0,
+              "balanced_accuracy": 1.0,
+              "confusion_matrix": [
+                [
+                  25,
+                  0
+                ],
+                [
+                  0,
+                  27
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 25
+                },
+                "Medium": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 27
+                }
+              },
+              "fold": 2,
+              "n_train": 205,
+              "n_test": 52,
+              "missing_classes_in_test_fold": []
+            },
+            {
+              "accuracy": 0.9608,
+              "macro_f1": 0.9608,
+              "balanced_accuracy": 0.9615,
+              "confusion_matrix": [
+                [
+                  25,
+                  0
+                ],
+                [
+                  2,
+                  24
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.9259,
+                  "recall": 1.0,
+                  "f1": 0.9615,
+                  "support": 25
+                },
+                "Medium": {
+                  "precision": 1.0,
+                  "recall": 0.9231,
+                  "f1": 0.96,
+                  "support": 26
+                }
+              },
+              "fold": 3,
+              "n_train": 206,
+              "n_test": 51,
+              "missing_classes_in_test_fold": []
+            },
+            {
+              "accuracy": 0.9804,
+              "macro_f1": 0.9804,
+              "balanced_accuracy": 0.9808,
+              "confusion_matrix": [
+                [
+                  25,
+                  0
+                ],
+                [
+                  1,
+                  25
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.9615,
+                  "recall": 1.0,
+                  "f1": 0.9804,
+                  "support": 25
+                },
+                "Medium": {
+                  "precision": 1.0,
+                  "recall": 0.9615,
+                  "f1": 0.9804,
+                  "support": 26
+                }
+              },
+              "fold": 4,
+              "n_train": 206,
+              "n_test": 51,
+              "missing_classes_in_test_fold": []
+            },
+            {
+              "accuracy": 0.9804,
+              "macro_f1": 0.9804,
+              "balanced_accuracy": 0.9808,
+              "confusion_matrix": [
+                [
+                  25,
+                  0
+                ],
+                [
+                  1,
+                  25
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.9615,
+                  "recall": 1.0,
+                  "f1": 0.9804,
+                  "support": 25
+                },
+                "Medium": {
+                  "precision": 1.0,
+                  "recall": 0.9615,
+                  "f1": 0.9804,
+                  "support": 26
+                }
+              },
+              "fold": 5,
+              "n_train": 206,
+              "n_test": 51,
+              "missing_classes_in_test_fold": []
+            }
+          ],
+          "failed": null,
+          "warnings_count": 0,
+          "warnings_sample": [],
+          "shap": null
+        },
+        "xgboost": {
+          "pooled_oof": {
+            "accuracy": 0.9728,
+            "macro_f1": 0.9727,
+            "balanced_accuracy": 0.9728,
+            "confusion_matrix": [
+              [
+                122,
+                3
+              ],
+              [
+                4,
+                128
+              ]
+            ],
+            "labels": [
+              "Low",
+              "Medium"
+            ],
+            "per_class": {
+              "Low": {
+                "precision": 0.9683,
+                "recall": 0.976,
+                "f1": 0.9721,
+                "support": 125
+              },
+              "Medium": {
+                "precision": 0.9771,
+                "recall": 0.9697,
+                "f1": 0.9734,
+                "support": 132
+              }
+            }
+          },
+          "per_fold": [
+            {
+              "accuracy": 0.9808,
+              "macro_f1": 0.9807,
+              "balanced_accuracy": 0.98,
+              "confusion_matrix": [
+                [
+                  24,
+                  1
+                ],
+                [
+                  0,
+                  27
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 1.0,
+                  "recall": 0.96,
+                  "f1": 0.9796,
+                  "support": 25
+                },
+                "Medium": {
+                  "precision": 0.9643,
+                  "recall": 1.0,
+                  "f1": 0.9818,
+                  "support": 27
+                }
+              },
+              "fold": 1,
+              "n_train": 205,
+              "n_test": 52,
+              "missing_classes_in_test_fold": []
+            },
+            {
+              "accuracy": 0.9808,
+              "macro_f1": 0.9807,
+              "balanced_accuracy": 0.98,
+              "confusion_matrix": [
+                [
+                  24,
+                  1
+                ],
+                [
+                  0,
+                  27
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 1.0,
+                  "recall": 0.96,
+                  "f1": 0.9796,
+                  "support": 25
+                },
+                "Medium": {
+                  "precision": 0.9643,
+                  "recall": 1.0,
+                  "f1": 0.9818,
+                  "support": 27
+                }
+              },
+              "fold": 2,
+              "n_train": 205,
+              "n_test": 52,
+              "missing_classes_in_test_fold": []
+            },
+            {
+              "accuracy": 0.9412,
+              "macro_f1": 0.9412,
+              "balanced_accuracy": 0.9415,
+              "confusion_matrix": [
+                [
+                  24,
+                  1
+                ],
+                [
+                  2,
+                  24
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.9231,
+                  "recall": 0.96,
+                  "f1": 0.9412,
+                  "support": 25
+                },
+                "Medium": {
+                  "precision": 0.96,
+                  "recall": 0.9231,
+                  "f1": 0.9412,
+                  "support": 26
+                }
+              },
+              "fold": 3,
+              "n_train": 206,
+              "n_test": 51,
+              "missing_classes_in_test_fold": []
+            },
+            {
+              "accuracy": 0.9804,
+              "macro_f1": 0.9804,
+              "balanced_accuracy": 0.9808,
+              "confusion_matrix": [
+                [
+                  25,
+                  0
+                ],
+                [
+                  1,
+                  25
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.9615,
+                  "recall": 1.0,
+                  "f1": 0.9804,
+                  "support": 25
+                },
+                "Medium": {
+                  "precision": 1.0,
+                  "recall": 0.9615,
+                  "f1": 0.9804,
+                  "support": 26
+                }
+              },
+              "fold": 4,
+              "n_train": 206,
+              "n_test": 51,
+              "missing_classes_in_test_fold": []
+            },
+            {
+              "accuracy": 0.9804,
+              "macro_f1": 0.9804,
+              "balanced_accuracy": 0.9808,
+              "confusion_matrix": [
+                [
+                  25,
+                  0
+                ],
+                [
+                  1,
+                  25
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.9615,
+                  "recall": 1.0,
+                  "f1": 0.9804,
+                  "support": 25
+                },
+                "Medium": {
+                  "precision": 1.0,
+                  "recall": 0.9615,
+                  "f1": 0.9804,
+                  "support": 26
+                }
+              },
+              "fold": 5,
+              "n_train": 206,
+              "n_test": 51,
+              "missing_classes_in_test_fold": []
+            }
+          ],
+          "failed": null,
+          "warnings_count": 0,
+          "warnings_sample": [],
+          "shap": {
+            "output_scale": "log_odds_margin",
+            "classes": [
+              "Low",
+              "Medium"
+            ],
+            "n_samples_explained": 257,
+            "top_features": [
+              {
+                "feature": "Mn",
+                "mean_abs_shap": 2.12246
+              },
+              {
+                "feature": "OC",
+                "mean_abs_shap": 1.141
+              },
+              {
+                "feature": "Zn",
+                "mean_abs_shap": 0.6918
+              },
+              {
+                "feature": "Cu",
+                "mean_abs_shap": 0.56631
+              },
+              {
+                "feature": "B",
+                "mean_abs_shap": 0.34361
+              },
+              {
+                "feature": "pH",
+                "mean_abs_shap": 0.30811
+              },
+              {
+                "feature": "S",
+                "mean_abs_shap": 0.14571
+              },
+              {
+                "feature": "Fe",
+                "mean_abs_shap": 0.14443
+              },
+              {
+                "feature": "EC",
+                "mean_abs_shap": 0.05674
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "experiment": "exp2_agrinet_classification",
+      "task": "classification",
+      "target": "K_status_SHC",
+      "n_samples": 257,
+      "class_distribution": {
+        "Medium": 157,
+        "Low": 100
+      },
+      "features": [
+        "pH",
+        "EC",
+        "OC",
+        "S",
+        "Zn",
+        "B",
+        "Fe",
+        "Mn",
+        "Cu"
+      ],
+      "oof_csv": "reports\\phase_c2\\oof_predictions\\exp2_agrinet_classification_K_status_SHC_oof.csv",
+      "models": {
+        "dummy_most_frequent": {
+          "pooled_oof": {
+            "accuracy": 0.6109,
+            "macro_f1": 0.3792,
+            "balanced_accuracy": 0.5,
+            "confusion_matrix": [
+              [
+                0,
+                100
+              ],
+              [
+                0,
+                157
+              ]
+            ],
+            "labels": [
+              "Low",
+              "Medium"
+            ],
+            "per_class": {
+              "Low": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 100
+              },
+              "Medium": {
+                "precision": 0.6109,
+                "recall": 1.0,
+                "f1": 0.7585,
+                "support": 157
+              }
+            }
+          },
+          "per_fold": [
+            {
+              "accuracy": 0.6154,
+              "macro_f1": 0.381,
+              "balanced_accuracy": 0.5,
+              "confusion_matrix": [
+                [
+                  0,
+                  20
+                ],
+                [
+                  0,
+                  32
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 20
+                },
+                "Medium": {
+                  "precision": 0.6154,
+                  "recall": 1.0,
+                  "f1": 0.7619,
+                  "support": 32
+                }
+              },
+              "fold": 1,
+              "n_train": 205,
+              "n_test": 52,
+              "missing_classes_in_test_fold": []
+            },
+            {
+              "accuracy": 0.6154,
+              "macro_f1": 0.381,
+              "balanced_accuracy": 0.5,
+              "confusion_matrix": [
+                [
+                  0,
+                  20
+                ],
+                [
+                  0,
+                  32
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 20
+                },
+                "Medium": {
+                  "precision": 0.6154,
+                  "recall": 1.0,
+                  "f1": 0.7619,
+                  "support": 32
+                }
+              },
+              "fold": 2,
+              "n_train": 205,
+              "n_test": 52,
+              "missing_classes_in_test_fold": []
+            },
+            {
+              "accuracy": 0.6078,
+              "macro_f1": 0.378,
+              "balanced_accuracy": 0.5,
+              "confusion_matrix": [
+                [
+                  0,
+                  20
+                ],
+                [
+                  0,
+                  31
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 20
+                },
+                "Medium": {
+                  "precision": 0.6078,
+                  "recall": 1.0,
+                  "f1": 0.7561,
+                  "support": 31
+                }
+              },
+              "fold": 3,
+              "n_train": 206,
+              "n_test": 51,
+              "missing_classes_in_test_fold": []
+            },
+            {
+              "accuracy": 0.6078,
+              "macro_f1": 0.378,
+              "balanced_accuracy": 0.5,
+              "confusion_matrix": [
+                [
+                  0,
+                  20
+                ],
+                [
+                  0,
+                  31
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 20
+                },
+                "Medium": {
+                  "precision": 0.6078,
+                  "recall": 1.0,
+                  "f1": 0.7561,
+                  "support": 31
+                }
+              },
+              "fold": 4,
+              "n_train": 206,
+              "n_test": 51,
+              "missing_classes_in_test_fold": []
+            },
+            {
+              "accuracy": 0.6078,
+              "macro_f1": 0.378,
+              "balanced_accuracy": 0.5,
+              "confusion_matrix": [
+                [
+                  0,
+                  20
+                ],
+                [
+                  0,
+                  31
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 20
+                },
+                "Medium": {
+                  "precision": 0.6078,
+                  "recall": 1.0,
+                  "f1": 0.7561,
+                  "support": 31
+                }
+              },
+              "fold": 5,
+              "n_train": 206,
+              "n_test": 51,
+              "missing_classes_in_test_fold": []
+            }
+          ],
+          "failed": null,
+          "warnings_count": 0,
+          "warnings_sample": [],
+          "shap": null
+        },
+        "logistic_regression": {
+          "pooled_oof": {
+            "accuracy": 0.9494,
+            "macro_f1": 0.9461,
+            "balanced_accuracy": 0.9404,
+            "confusion_matrix": [
+              [
+                90,
+                10
+              ],
+              [
+                3,
+                154
+              ]
+            ],
+            "labels": [
+              "Low",
+              "Medium"
+            ],
+            "per_class": {
+              "Low": {
+                "precision": 0.9677,
+                "recall": 0.9,
+                "f1": 0.9326,
+                "support": 100
+              },
+              "Medium": {
+                "precision": 0.939,
+                "recall": 0.9809,
+                "f1": 0.9595,
+                "support": 157
+              }
+            }
+          },
+          "per_fold": [
+            {
+              "accuracy": 0.9615,
+              "macro_f1": 0.9585,
+              "balanced_accuracy": 0.95,
+              "confusion_matrix": [
+                [
+                  18,
+                  2
+                ],
+                [
+                  0,
+                  32
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 1.0,
+                  "recall": 0.9,
+                  "f1": 0.9474,
+                  "support": 20
+                },
+                "Medium": {
+                  "precision": 0.9412,
+                  "recall": 1.0,
+                  "f1": 0.9697,
+                  "support": 32
+                }
+              },
+              "fold": 1,
+              "n_train": 205,
+              "n_test": 52,
+              "missing_classes_in_test_fold": []
+            },
+            {
+              "accuracy": 0.9231,
+              "macro_f1": 0.915,
+              "balanced_accuracy": 0.9,
+              "confusion_matrix": [
+                [
+                  16,
+                  4
+                ],
+                [
+                  0,
+                  32
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 1.0,
+                  "recall": 0.8,
+                  "f1": 0.8889,
+                  "support": 20
+                },
+                "Medium": {
+                  "precision": 0.8889,
+                  "recall": 1.0,
+                  "f1": 0.9412,
+                  "support": 32
+                }
+              },
+              "fold": 2,
+              "n_train": 205,
+              "n_test": 52,
+              "missing_classes_in_test_fold": []
+            },
+            {
+              "accuracy": 0.9608,
+              "macro_f1": 0.9589,
+              "balanced_accuracy": 0.9589,
+              "confusion_matrix": [
+                [
+                  19,
+                  1
+                ],
+                [
+                  1,
+                  30
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.95,
+                  "recall": 0.95,
+                  "f1": 0.95,
+                  "support": 20
+                },
+                "Medium": {
+                  "precision": 0.9677,
+                  "recall": 0.9677,
+                  "f1": 0.9677,
+                  "support": 31
+                }
+              },
+              "fold": 3,
+              "n_train": 206,
+              "n_test": 51,
+              "missing_classes_in_test_fold": []
+            },
+            {
+              "accuracy": 0.9412,
+              "macro_f1": 0.9377,
+              "balanced_accuracy": 0.9339,
+              "confusion_matrix": [
+                [
+                  18,
+                  2
+                ],
+                [
+                  1,
+                  30
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.9474,
+                  "recall": 0.9,
+                  "f1": 0.9231,
+                  "support": 20
+                },
+                "Medium": {
+                  "precision": 0.9375,
+                  "recall": 0.9677,
+                  "f1": 0.9524,
+                  "support": 31
+                }
+              },
+              "fold": 4,
+              "n_train": 206,
+              "n_test": 51,
+              "missing_classes_in_test_fold": []
+            },
+            {
+              "accuracy": 0.9608,
+              "macro_f1": 0.9589,
+              "balanced_accuracy": 0.9589,
+              "confusion_matrix": [
+                [
+                  19,
+                  1
+                ],
+                [
+                  1,
+                  30
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.95,
+                  "recall": 0.95,
+                  "f1": 0.95,
+                  "support": 20
+                },
+                "Medium": {
+                  "precision": 0.9677,
+                  "recall": 0.9677,
+                  "f1": 0.9677,
+                  "support": 31
+                }
+              },
+              "fold": 5,
+              "n_train": 206,
+              "n_test": 51,
+              "missing_classes_in_test_fold": []
+            }
+          ],
+          "failed": null,
+          "warnings_count": 0,
+          "warnings_sample": [],
+          "shap": null
+        },
+        "random_forest": {
+          "pooled_oof": {
+            "accuracy": 0.9377,
+            "macro_f1": 0.9343,
+            "balanced_accuracy": 0.9327,
+            "confusion_matrix": [
+              [
+                91,
+                9
+              ],
+              [
+                7,
+                150
+              ]
+            ],
+            "labels": [
+              "Low",
+              "Medium"
+            ],
+            "per_class": {
+              "Low": {
+                "precision": 0.9286,
+                "recall": 0.91,
+                "f1": 0.9192,
+                "support": 100
+              },
+              "Medium": {
+                "precision": 0.9434,
+                "recall": 0.9554,
+                "f1": 0.9494,
+                "support": 157
+              }
+            }
+          },
+          "per_fold": [
+            {
+              "accuracy": 0.9423,
+              "macro_f1": 0.9385,
+              "balanced_accuracy": 0.9344,
+              "confusion_matrix": [
+                [
+                  18,
+                  2
+                ],
+                [
+                  1,
+                  31
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.9474,
+                  "recall": 0.9,
+                  "f1": 0.9231,
+                  "support": 20
+                },
+                "Medium": {
+                  "precision": 0.9394,
+                  "recall": 0.9688,
+                  "f1": 0.9538,
+                  "support": 32
+                }
+              },
+              "fold": 1,
+              "n_train": 205,
+              "n_test": 52,
+              "missing_classes_in_test_fold": []
+            },
+            {
+              "accuracy": 0.9231,
+              "macro_f1": 0.9171,
+              "balanced_accuracy": 0.9094,
+              "confusion_matrix": [
+                [
+                  17,
+                  3
+                ],
+                [
+                  1,
+                  31
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.9444,
+                  "recall": 0.85,
+                  "f1": 0.8947,
+                  "support": 20
+                },
+                "Medium": {
+                  "precision": 0.9118,
+                  "recall": 0.9688,
+                  "f1": 0.9394,
+                  "support": 32
+                }
+              },
+              "fold": 2,
+              "n_train": 205,
+              "n_test": 52,
+              "missing_classes_in_test_fold": []
+            },
+            {
+              "accuracy": 0.9804,
+              "macro_f1": 0.9792,
+              "balanced_accuracy": 0.975,
+              "confusion_matrix": [
+                [
+                  19,
+                  1
+                ],
+                [
+                  0,
+                  31
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 1.0,
+                  "recall": 0.95,
+                  "f1": 0.9744,
+                  "support": 20
+                },
+                "Medium": {
+                  "precision": 0.9688,
+                  "recall": 1.0,
+                  "f1": 0.9841,
+                  "support": 31
+                }
+              },
+              "fold": 3,
+              "n_train": 206,
+              "n_test": 51,
+              "missing_classes_in_test_fold": []
+            },
+            {
+              "accuracy": 0.9216,
+              "macro_f1": 0.9177,
+              "balanced_accuracy": 0.9177,
+              "confusion_matrix": [
+                [
+                  18,
+                  2
+                ],
+                [
+                  2,
+                  29
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.9,
+                  "recall": 0.9,
+                  "f1": 0.9,
+                  "support": 20
+                },
+                "Medium": {
+                  "precision": 0.9355,
+                  "recall": 0.9355,
+                  "f1": 0.9355,
+                  "support": 31
+                }
+              },
+              "fold": 4,
+              "n_train": 206,
+              "n_test": 51,
+              "missing_classes_in_test_fold": []
+            },
+            {
+              "accuracy": 0.9216,
+              "macro_f1": 0.919,
+              "balanced_accuracy": 0.9266,
+              "confusion_matrix": [
+                [
+                  19,
+                  1
+                ],
+                [
+                  3,
+                  28
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.8636,
+                  "recall": 0.95,
+                  "f1": 0.9048,
+                  "support": 20
+                },
+                "Medium": {
+                  "precision": 0.9655,
+                  "recall": 0.9032,
+                  "f1": 0.9333,
+                  "support": 31
+                }
+              },
+              "fold": 5,
+              "n_train": 206,
+              "n_test": 51,
+              "missing_classes_in_test_fold": []
+            }
+          ],
+          "failed": null,
+          "warnings_count": 0,
+          "warnings_sample": [],
+          "shap": null
+        },
+        "xgboost": {
+          "pooled_oof": {
+            "accuracy": 0.9261,
+            "macro_f1": 0.9215,
+            "balanced_accuracy": 0.9177,
+            "confusion_matrix": [
+              [
+                88,
+                12
+              ],
+              [
+                7,
+                150
+              ]
+            ],
+            "labels": [
+              "Low",
+              "Medium"
+            ],
+            "per_class": {
+              "Low": {
+                "precision": 0.9263,
+                "recall": 0.88,
+                "f1": 0.9026,
+                "support": 100
+              },
+              "Medium": {
+                "precision": 0.9259,
+                "recall": 0.9554,
+                "f1": 0.9404,
+                "support": 157
+              }
+            }
+          },
+          "per_fold": [
+            {
+              "accuracy": 0.9231,
+              "macro_f1": 0.9171,
+              "balanced_accuracy": 0.9094,
+              "confusion_matrix": [
+                [
+                  17,
+                  3
+                ],
+                [
+                  1,
+                  31
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.9444,
+                  "recall": 0.85,
+                  "f1": 0.8947,
+                  "support": 20
+                },
+                "Medium": {
+                  "precision": 0.9118,
+                  "recall": 0.9688,
+                  "f1": 0.9394,
+                  "support": 32
+                }
+              },
+              "fold": 1,
+              "n_train": 205,
+              "n_test": 52,
+              "missing_classes_in_test_fold": []
+            },
+            {
+              "accuracy": 0.9423,
+              "macro_f1": 0.9371,
+              "balanced_accuracy": 0.925,
+              "confusion_matrix": [
+                [
+                  17,
+                  3
+                ],
+                [
+                  0,
+                  32
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 1.0,
+                  "recall": 0.85,
+                  "f1": 0.9189,
+                  "support": 20
+                },
+                "Medium": {
+                  "precision": 0.9143,
+                  "recall": 1.0,
+                  "f1": 0.9552,
+                  "support": 32
+                }
+              },
+              "fold": 2,
+              "n_train": 205,
+              "n_test": 52,
+              "missing_classes_in_test_fold": []
+            },
+            {
+              "accuracy": 0.9608,
+              "macro_f1": 0.9581,
+              "balanced_accuracy": 0.95,
+              "confusion_matrix": [
+                [
+                  18,
+                  2
+                ],
+                [
+                  0,
+                  31
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 1.0,
+                  "recall": 0.9,
+                  "f1": 0.9474,
+                  "support": 20
+                },
+                "Medium": {
+                  "precision": 0.9394,
+                  "recall": 1.0,
+                  "f1": 0.9688,
+                  "support": 31
+                }
+              },
+              "fold": 3,
+              "n_train": 206,
+              "n_test": 51,
+              "missing_classes_in_test_fold": []
+            },
+            {
+              "accuracy": 0.8824,
+              "macro_f1": 0.8766,
+              "balanced_accuracy": 0.8766,
+              "confusion_matrix": [
+                [
+                  17,
+                  3
+                ],
+                [
+                  3,
+                  28
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.85,
+                  "recall": 0.85,
+                  "f1": 0.85,
+                  "support": 20
+                },
+                "Medium": {
+                  "precision": 0.9032,
+                  "recall": 0.9032,
+                  "f1": 0.9032,
+                  "support": 31
+                }
+              },
+              "fold": 4,
+              "n_train": 206,
+              "n_test": 51,
+              "missing_classes_in_test_fold": []
+            },
+            {
+              "accuracy": 0.9216,
+              "macro_f1": 0.919,
+              "balanced_accuracy": 0.9266,
+              "confusion_matrix": [
+                [
+                  19,
+                  1
+                ],
+                [
+                  3,
+                  28
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.8636,
+                  "recall": 0.95,
+                  "f1": 0.9048,
+                  "support": 20
+                },
+                "Medium": {
+                  "precision": 0.9655,
+                  "recall": 0.9032,
+                  "f1": 0.9333,
+                  "support": 31
+                }
+              },
+              "fold": 5,
+              "n_train": 206,
+              "n_test": 51,
+              "missing_classes_in_test_fold": []
+            }
+          ],
+          "failed": null,
+          "warnings_count": 0,
+          "warnings_sample": [],
+          "shap": {
+            "output_scale": "log_odds_margin",
+            "classes": [
+              "Low",
+              "Medium"
+            ],
+            "n_samples_explained": 257,
+            "top_features": [
+              {
+                "feature": "Fe",
+                "mean_abs_shap": 1.42586
+              },
+              {
+                "feature": "pH",
+                "mean_abs_shap": 1.42492
+              },
+              {
+                "feature": "B",
+                "mean_abs_shap": 0.99092
+              },
+              {
+                "feature": "OC",
+                "mean_abs_shap": 0.58181
+              },
+              {
+                "feature": "Mn",
+                "mean_abs_shap": 0.1497
+              },
+              {
+                "feature": "S",
+                "mean_abs_shap": 0.1415
+              },
+              {
+                "feature": "Cu",
+                "mean_abs_shap": 0.13218
+              },
+              {
+                "feature": "Zn",
+                "mean_abs_shap": 0.10666
+              },
+              {
+                "feature": "EC",
+                "mean_abs_shap": 0.04624
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "experiment": "exp3_pune_classification",
+      "task": "classification",
+      "target": "N_status",
+      "n_samples": 130,
+      "class_distribution": {
+        "Low": 73,
+        "Medium": 45,
+        "High": 12
+      },
+      "features": [
+        "pH",
+        "OC",
+        "S_cat",
+        "Zn_cat",
+        "B_cat",
+        "Fe_cat",
+        "Mn_cat",
+        "Cu_cat"
+      ],
+      "oof_csv": "reports\\phase_c2\\oof_predictions\\exp3_pune_classification_N_status_oof.csv",
+      "models": {
+        "dummy_most_frequent": {
+          "pooled_oof": {
+            "accuracy": 0.5615,
+            "macro_f1": 0.2397,
+            "balanced_accuracy": 0.3333,
+            "confusion_matrix": [
+              [
+                73,
+                0,
+                0
+              ],
+              [
+                45,
+                0,
+                0
+              ],
+              [
+                12,
+                0,
+                0
+              ]
+            ],
+            "labels": [
+              "Low",
+              "Medium",
+              "High"
+            ],
+            "per_class": {
+              "Low": {
+                "precision": 0.5615,
+                "recall": 1.0,
+                "f1": 0.7192,
+                "support": 73
+              },
+              "Medium": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 45
+              },
+              "High": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 12
+              }
+            }
+          },
+          "per_fold": [
+            {
+              "accuracy": 0.4634,
+              "macro_f1": 0.2111,
+              "balanced_accuracy": 0.3333,
+              "confusion_matrix": [
+                [
+                  19,
+                  0,
+                  0
+                ],
+                [
+                  14,
+                  0,
+                  0
+                ],
+                [
+                  8,
+                  0,
+                  0
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.4634,
+                  "recall": 1.0,
+                  "f1": 0.6333,
+                  "support": 19
+                },
+                "Medium": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 14
+                },
+                "High": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 8
+                }
+              },
+              "fold": 1,
+              "n_train": 89,
+              "n_test": 41,
+              "missing_classes_in_test_fold": [],
+              "test_regions": [
+                "Mawal"
+              ]
+            },
+            {
+              "accuracy": 0.3158,
+              "macro_f1": 0.16,
+              "balanced_accuracy": 0.5,
+              "confusion_matrix": [
+                [
+                  12,
+                  0,
+                  0
+                ],
+                [
+                  26,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.3158,
+                  "recall": 1.0,
+                  "f1": 0.48,
+                  "support": 12
+                },
+                "Medium": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 26
+                },
+                "High": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                }
+              },
+              "fold": 2,
+              "n_train": 92,
+              "n_test": 38,
+              "missing_classes_in_test_fold": [
+                "High"
+              ],
+              "test_regions": [
+                "Haveli"
+              ]
+            },
+            {
+              "accuracy": 0.8611,
+              "macro_f1": 0.3085,
+              "balanced_accuracy": 0.5,
+              "confusion_matrix": [
+                [
+                  31,
+                  0,
+                  0
+                ],
+                [
+                  5,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.8611,
+                  "recall": 1.0,
+                  "f1": 0.9254,
+                  "support": 31
+                },
+                "Medium": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 5
+                },
+                "High": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                }
+              },
+              "fold": 3,
+              "n_train": 94,
+              "n_test": 36,
+              "missing_classes_in_test_fold": [
+                "High"
+              ],
+              "test_regions": [
+                "Indapur"
+              ]
+            },
+            {
+              "accuracy": 1.0,
+              "macro_f1": 0.3333,
+              "balanced_accuracy": 1.0,
+              "confusion_matrix": [
+                [
+                  10,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 10
+                },
+                "Medium": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                },
+                "High": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                }
+              },
+              "fold": 4,
+              "n_train": 120,
+              "n_test": 10,
+              "missing_classes_in_test_fold": [
+                "Medium",
+                "High"
+              ],
+              "test_regions": [
+                "Bhor"
+              ]
+            },
+            {
+              "accuracy": 0.2,
+              "macro_f1": 0.1111,
+              "balanced_accuracy": 0.5,
+              "confusion_matrix": [
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  4,
+                  0,
+                  0
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.2,
+                  "recall": 1.0,
+                  "f1": 0.3333,
+                  "support": 1
+                },
+                "Medium": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                },
+                "High": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 4
+                }
+              },
+              "fold": 5,
+              "n_train": 125,
+              "n_test": 5,
+              "missing_classes_in_test_fold": [
+                "Medium"
+              ],
+              "test_regions": [
+                "Khed",
+                "Pune"
+              ]
+            }
+          ],
+          "failed": null,
+          "warnings_count": 0,
+          "warnings_sample": [],
+          "shap": null
+        },
+        "logistic_regression": {
+          "pooled_oof": {
+            "accuracy": 0.6154,
+            "macro_f1": 0.4799,
+            "balanced_accuracy": 0.6552,
+            "confusion_matrix": [
+              [
+                64,
+                8,
+                1
+              ],
+              [
+                10,
+                4,
+                31
+              ],
+              [
+                0,
+                0,
+                12
+              ]
+            ],
+            "labels": [
+              "Low",
+              "Medium",
+              "High"
+            ],
+            "per_class": {
+              "Low": {
+                "precision": 0.8649,
+                "recall": 0.8767,
+                "f1": 0.8707,
+                "support": 73
+              },
+              "Medium": {
+                "precision": 0.3333,
+                "recall": 0.0889,
+                "f1": 0.1404,
+                "support": 45
+              },
+              "High": {
+                "precision": 0.2727,
+                "recall": 1.0,
+                "f1": 0.4286,
+                "support": 12
+              }
+            }
+          },
+          "per_fold": [
+            {
+              "accuracy": 0.6341,
+              "macro_f1": 0.4982,
+              "balanced_accuracy": 0.6491,
+              "confusion_matrix": [
+                [
+                  18,
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  12
+                ],
+                [
+                  0,
+                  0,
+                  8
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.9,
+                  "recall": 0.9474,
+                  "f1": 0.9231,
+                  "support": 19
+                },
+                "Medium": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 14
+                },
+                "High": {
+                  "precision": 0.4,
+                  "recall": 1.0,
+                  "f1": 0.5714,
+                  "support": 8
+                }
+              },
+              "fold": 1,
+              "n_train": 89,
+              "n_test": 41,
+              "missing_classes_in_test_fold": [],
+              "test_regions": [
+                "Mawal"
+              ]
+            },
+            {
+              "accuracy": 0.2895,
+              "macro_f1": 0.2906,
+              "balanced_accuracy": 0.3686,
+              "confusion_matrix": [
+                [
+                  7,
+                  4,
+                  1
+                ],
+                [
+                  3,
+                  4,
+                  19
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.7,
+                  "recall": 0.5833,
+                  "f1": 0.6364,
+                  "support": 12
+                },
+                "Medium": {
+                  "precision": 0.5,
+                  "recall": 0.1538,
+                  "f1": 0.2353,
+                  "support": 26
+                },
+                "High": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                }
+              },
+              "fold": 2,
+              "n_train": 92,
+              "n_test": 38,
+              "missing_classes_in_test_fold": [
+                "High"
+              ],
+              "test_regions": [
+                "Haveli"
+              ]
+            },
+            {
+              "accuracy": 0.7778,
+              "macro_f1": 0.2917,
+              "balanced_accuracy": 0.4516,
+              "confusion_matrix": [
+                [
+                  28,
+                  3,
+                  0
+                ],
+                [
+                  5,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.8485,
+                  "recall": 0.9032,
+                  "f1": 0.875,
+                  "support": 31
+                },
+                "Medium": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 5
+                },
+                "High": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                }
+              },
+              "fold": 3,
+              "n_train": 94,
+              "n_test": 36,
+              "missing_classes_in_test_fold": [
+                "High"
+              ],
+              "test_regions": [
+                "Indapur"
+              ]
+            },
+            {
+              "accuracy": 1.0,
+              "macro_f1": 0.3333,
+              "balanced_accuracy": 1.0,
+              "confusion_matrix": [
+                [
+                  10,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 10
+                },
+                "Medium": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                },
+                "High": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                }
+              },
+              "fold": 4,
+              "n_train": 120,
+              "n_test": 10,
+              "missing_classes_in_test_fold": [
+                "Medium",
+                "High"
+              ],
+              "test_regions": [
+                "Bhor"
+              ]
+            },
+            {
+              "accuracy": 1.0,
+              "macro_f1": 0.6667,
+              "balanced_accuracy": 1.0,
+              "confusion_matrix": [
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  4
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 1
+                },
+                "Medium": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                },
+                "High": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 4
+                }
+              },
+              "fold": 5,
+              "n_train": 125,
+              "n_test": 5,
+              "missing_classes_in_test_fold": [
+                "Medium"
+              ],
+              "test_regions": [
+                "Khed",
+                "Pune"
+              ]
+            }
+          ],
+          "failed": null,
+          "warnings_count": 0,
+          "warnings_sample": [],
+          "shap": null
+        },
+        "random_forest": {
+          "pooled_oof": {
+            "accuracy": 0.5462,
+            "macro_f1": 0.4794,
+            "balanced_accuracy": 0.6084,
+            "confusion_matrix": [
+              [
+                57,
+                16,
+                0
+              ],
+              [
+                31,
+                2,
+                12
+              ],
+              [
+                0,
+                0,
+                12
+              ]
+            ],
+            "labels": [
+              "Low",
+              "Medium",
+              "High"
+            ],
+            "per_class": {
+              "Low": {
+                "precision": 0.6477,
+                "recall": 0.7808,
+                "f1": 0.7081,
+                "support": 73
+              },
+              "Medium": {
+                "precision": 0.1111,
+                "recall": 0.0444,
+                "f1": 0.0635,
+                "support": 45
+              },
+              "High": {
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6667,
+                "support": 12
+              }
+            }
+          },
+          "per_fold": [
+            {
+              "accuracy": 0.6341,
+              "macro_f1": 0.5537,
+              "balanced_accuracy": 0.6491,
+              "confusion_matrix": [
+                [
+                  18,
+                  1,
+                  0
+                ],
+                [
+                  13,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  0,
+                  8
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.5806,
+                  "recall": 0.9474,
+                  "f1": 0.72,
+                  "support": 19
+                },
+                "Medium": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 14
+                },
+                "High": {
+                  "precision": 0.8889,
+                  "recall": 1.0,
+                  "f1": 0.9412,
+                  "support": 8
+                }
+              },
+              "fold": 1,
+              "n_train": 89,
+              "n_test": 41,
+              "missing_classes_in_test_fold": [],
+              "test_regions": [
+                "Mawal"
+              ]
+            },
+            {
+              "accuracy": 0.1579,
+              "macro_f1": 0.1271,
+              "balanced_accuracy": 0.2276,
+              "confusion_matrix": [
+                [
+                  5,
+                  7,
+                  0
+                ],
+                [
+                  14,
+                  1,
+                  11
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.2632,
+                  "recall": 0.4167,
+                  "f1": 0.3226,
+                  "support": 12
+                },
+                "Medium": {
+                  "precision": 0.125,
+                  "recall": 0.0385,
+                  "f1": 0.0588,
+                  "support": 26
+                },
+                "High": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                }
+              },
+              "fold": 2,
+              "n_train": 92,
+              "n_test": 38,
+              "missing_classes_in_test_fold": [
+                "High"
+              ],
+              "test_regions": [
+                "Haveli"
+              ]
+            },
+            {
+              "accuracy": 0.6944,
+              "macro_f1": 0.3225,
+              "balanced_accuracy": 0.4871,
+              "confusion_matrix": [
+                [
+                  24,
+                  7,
+                  0
+                ],
+                [
+                  4,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.8571,
+                  "recall": 0.7742,
+                  "f1": 0.8136,
+                  "support": 31
+                },
+                "Medium": {
+                  "precision": 0.125,
+                  "recall": 0.2,
+                  "f1": 0.1538,
+                  "support": 5
+                },
+                "High": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                }
+              },
+              "fold": 3,
+              "n_train": 94,
+              "n_test": 36,
+              "missing_classes_in_test_fold": [
+                "High"
+              ],
+              "test_regions": [
+                "Indapur"
+              ]
+            },
+            {
+              "accuracy": 0.9,
+              "macro_f1": 0.3158,
+              "balanced_accuracy": 0.9,
+              "confusion_matrix": [
+                [
+                  9,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 1.0,
+                  "recall": 0.9,
+                  "f1": 0.9474,
+                  "support": 10
+                },
+                "Medium": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                },
+                "High": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                }
+              },
+              "fold": 4,
+              "n_train": 120,
+              "n_test": 10,
+              "missing_classes_in_test_fold": [
+                "Medium",
+                "High"
+              ],
+              "test_regions": [
+                "Bhor"
+              ]
+            },
+            {
+              "accuracy": 1.0,
+              "macro_f1": 0.6667,
+              "balanced_accuracy": 1.0,
+              "confusion_matrix": [
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  4
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 1
+                },
+                "Medium": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                },
+                "High": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 4
+                }
+              },
+              "fold": 5,
+              "n_train": 125,
+              "n_test": 5,
+              "missing_classes_in_test_fold": [
+                "Medium"
+              ],
+              "test_regions": [
+                "Khed",
+                "Pune"
+              ]
+            }
+          ],
+          "failed": null,
+          "warnings_count": 0,
+          "warnings_sample": [],
+          "shap": null
+        },
+        "xgboost": {
+          "pooled_oof": {
+            "accuracy": 0.5,
+            "macro_f1": 0.4204,
+            "balanced_accuracy": 0.4706,
+            "confusion_matrix": [
+              [
+                54,
+                19,
+                0
+              ],
+              [
+                30,
+                4,
+                11
+              ],
+              [
+                1,
+                4,
+                7
+              ]
+            ],
+            "labels": [
+              "Low",
+              "Medium",
+              "High"
+            ],
+            "per_class": {
+              "Low": {
+                "precision": 0.6353,
+                "recall": 0.7397,
+                "f1": 0.6835,
+                "support": 73
+              },
+              "Medium": {
+                "precision": 0.1481,
+                "recall": 0.0889,
+                "f1": 0.1111,
+                "support": 45
+              },
+              "High": {
+                "precision": 0.3889,
+                "recall": 0.5833,
+                "f1": 0.4667,
+                "support": 12
+              }
+            }
+          },
+          "per_fold": [
+            {
+              "accuracy": 0.5366,
+              "macro_f1": 0.453,
+              "balanced_accuracy": 0.4825,
+              "confusion_matrix": [
+                [
+                  18,
+                  1,
+                  0
+                ],
+                [
+                  14,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  3,
+                  4
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.5455,
+                  "recall": 0.9474,
+                  "f1": 0.6923,
+                  "support": 19
+                },
+                "Medium": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 14
+                },
+                "High": {
+                  "precision": 1.0,
+                  "recall": 0.5,
+                  "f1": 0.6667,
+                  "support": 8
+                }
+              },
+              "fold": 1,
+              "n_train": 89,
+              "n_test": 41,
+              "missing_classes_in_test_fold": [],
+              "test_regions": [
+                "Mawal"
+              ]
+            },
+            {
+              "accuracy": 0.1579,
+              "macro_f1": 0.129,
+              "balanced_accuracy": 0.2051,
+              "confusion_matrix": [
+                [
+                  4,
+                  8,
+                  0
+                ],
+                [
+                  13,
+                  2,
+                  11
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.2353,
+                  "recall": 0.3333,
+                  "f1": 0.2759,
+                  "support": 12
+                },
+                "Medium": {
+                  "precision": 0.2,
+                  "recall": 0.0769,
+                  "f1": 0.1111,
+                  "support": 26
+                },
+                "High": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                }
+              },
+              "fold": 2,
+              "n_train": 92,
+              "n_test": 38,
+              "missing_classes_in_test_fold": [
+                "High"
+              ],
+              "test_regions": [
+                "Haveli"
+              ]
+            },
+            {
+              "accuracy": 0.6389,
+              "macro_f1": 0.333,
+              "balanced_accuracy": 0.5387,
+              "confusion_matrix": [
+                [
+                  21,
+                  10,
+                  0
+                ],
+                [
+                  3,
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.875,
+                  "recall": 0.6774,
+                  "f1": 0.7636,
+                  "support": 31
+                },
+                "Medium": {
+                  "precision": 0.1667,
+                  "recall": 0.4,
+                  "f1": 0.2353,
+                  "support": 5
+                },
+                "High": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                }
+              },
+              "fold": 3,
+              "n_train": 94,
+              "n_test": 36,
+              "missing_classes_in_test_fold": [
+                "High"
+              ],
+              "test_regions": [
+                "Indapur"
+              ]
+            },
+            {
+              "accuracy": 1.0,
+              "macro_f1": 0.3333,
+              "balanced_accuracy": 1.0,
+              "confusion_matrix": [
+                [
+                  10,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 10
+                },
+                "Medium": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                },
+                "High": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                }
+              },
+              "fold": 4,
+              "n_train": 120,
+              "n_test": 10,
+              "missing_classes_in_test_fold": [
+                "Medium",
+                "High"
+              ],
+              "test_regions": [
+                "Bhor"
+              ]
+            },
+            {
+              "accuracy": 0.8,
+              "macro_f1": 0.619,
+              "balanced_accuracy": 0.875,
+              "confusion_matrix": [
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  3
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 1
+                },
+                "Medium": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                },
+                "High": {
+                  "precision": 1.0,
+                  "recall": 0.75,
+                  "f1": 0.8571,
+                  "support": 4
+                }
+              },
+              "fold": 5,
+              "n_train": 125,
+              "n_test": 5,
+              "missing_classes_in_test_fold": [
+                "Medium"
+              ],
+              "test_regions": [
+                "Khed",
+                "Pune"
+              ]
+            }
+          ],
+          "failed": null,
+          "warnings_count": 0,
+          "warnings_sample": [],
+          "shap": {
+            "output_scale": "log_odds_margin",
+            "classes": [
+              "Low",
+              "Medium",
+              "High"
+            ],
+            "n_samples_explained": 130,
+            "top_features": [
+              {
+                "feature": "OC",
+                "mean_abs_shap": 1.12383
+              },
+              {
+                "feature": "Mn_cat",
+                "mean_abs_shap": 0.49374
+              },
+              {
+                "feature": "pH",
+                "mean_abs_shap": 0.41693
+              },
+              {
+                "feature": "Fe_cat",
+                "mean_abs_shap": 0.20511
+              },
+              {
+                "feature": "S_cat",
+                "mean_abs_shap": 0.19659
+              },
+              {
+                "feature": "B_cat",
+                "mean_abs_shap": 0.13712
+              },
+              {
+                "feature": "Cu_cat",
+                "mean_abs_shap": 0.09394
+              },
+              {
+                "feature": "Zn_cat",
+                "mean_abs_shap": 0.06728
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "experiment": "exp3_pune_classification",
+      "task": "classification",
+      "target": "P_status",
+      "n_samples": 130,
+      "class_distribution": {
+        "Medium": 62,
+        "Low": 60,
+        "High": 8
+      },
+      "features": [
+        "pH",
+        "OC",
+        "S_cat",
+        "Zn_cat",
+        "B_cat",
+        "Fe_cat",
+        "Mn_cat",
+        "Cu_cat"
+      ],
+      "oof_csv": "reports\\phase_c2\\oof_predictions\\exp3_pune_classification_P_status_oof.csv",
+      "models": {
+        "dummy_most_frequent": {
+          "pooled_oof": {
+            "accuracy": 0.3846,
+            "macro_f1": 0.2546,
+            "balanced_accuracy": 0.2751,
+            "confusion_matrix": [
+              [
+                35,
+                25,
+                0
+              ],
+              [
+                47,
+                15,
+                0
+              ],
+              [
+                2,
+                6,
+                0
+              ]
+            ],
+            "labels": [
+              "Low",
+              "Medium",
+              "High"
+            ],
+            "per_class": {
+              "Low": {
+                "precision": 0.4167,
+                "recall": 0.5833,
+                "f1": 0.4861,
+                "support": 60
+              },
+              "Medium": {
+                "precision": 0.3261,
+                "recall": 0.2419,
+                "f1": 0.2778,
+                "support": 62
+              },
+              "High": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 8
+              }
+            }
+          },
+          "per_fold": [
+            {
+              "accuracy": 0.3415,
+              "macro_f1": 0.1697,
+              "balanced_accuracy": 0.3333,
+              "confusion_matrix": [
+                [
+                  0,
+                  21,
+                  0
+                ],
+                [
+                  0,
+                  14,
+                  0
+                ],
+                [
+                  0,
+                  6,
+                  0
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 21
+                },
+                "Medium": {
+                  "precision": 0.3415,
+                  "recall": 1.0,
+                  "f1": 0.5091,
+                  "support": 14
+                },
+                "High": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 6
+                }
+              },
+              "fold": 1,
+              "n_train": 89,
+              "n_test": 41,
+              "missing_classes_in_test_fold": [],
+              "test_regions": [
+                "Mawal"
+              ]
+            },
+            {
+              "accuracy": 0.4737,
+              "macro_f1": 0.2143,
+              "balanced_accuracy": 0.5,
+              "confusion_matrix": [
+                [
+                  18,
+                  0,
+                  0
+                ],
+                [
+                  20,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.4737,
+                  "recall": 1.0,
+                  "f1": 0.6429,
+                  "support": 18
+                },
+                "Medium": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 20
+                },
+                "High": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                }
+              },
+              "fold": 2,
+              "n_train": 92,
+              "n_test": 38,
+              "missing_classes_in_test_fold": [
+                "High"
+              ],
+              "test_regions": [
+                "Haveli"
+              ]
+            },
+            {
+              "accuracy": 0.4722,
+              "macro_f1": 0.2138,
+              "balanced_accuracy": 0.5,
+              "confusion_matrix": [
+                [
+                  17,
+                  0,
+                  0
+                ],
+                [
+                  19,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.4722,
+                  "recall": 1.0,
+                  "f1": 0.6415,
+                  "support": 17
+                },
+                "Medium": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 19
+                },
+                "High": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                }
+              },
+              "fold": 3,
+              "n_train": 94,
+              "n_test": 36,
+              "missing_classes_in_test_fold": [
+                "High"
+              ],
+              "test_regions": [
+                "Indapur"
+              ]
+            },
+            {
+              "accuracy": 0.0,
+              "macro_f1": 0.0,
+              "balanced_accuracy": 0.0,
+              "confusion_matrix": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  8,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  0
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                },
+                "Medium": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 8
+                },
+                "High": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 2
+                }
+              },
+              "fold": 4,
+              "n_train": 120,
+              "n_test": 10,
+              "missing_classes_in_test_fold": [
+                "Low"
+              ],
+              "test_regions": [
+                "Bhor"
+              ]
+            },
+            {
+              "accuracy": 0.2,
+              "macro_f1": 0.1111,
+              "balanced_accuracy": 0.5,
+              "confusion_matrix": [
+                [
+                  0,
+                  4,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 4
+                },
+                "Medium": {
+                  "precision": 0.2,
+                  "recall": 1.0,
+                  "f1": 0.3333,
+                  "support": 1
+                },
+                "High": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                }
+              },
+              "fold": 5,
+              "n_train": 125,
+              "n_test": 5,
+              "missing_classes_in_test_fold": [
+                "High"
+              ],
+              "test_regions": [
+                "Khed",
+                "Pune"
+              ]
+            }
+          ],
+          "failed": null,
+          "warnings_count": 0,
+          "warnings_sample": [],
+          "shap": null
+        },
+        "logistic_regression": {
+          "pooled_oof": {
+            "accuracy": 0.5154,
+            "macro_f1": 0.4558,
+            "balanced_accuracy": 0.5102,
+            "confusion_matrix": [
+              [
+                27,
+                26,
+                7
+              ],
+              [
+                17,
+                36,
+                9
+              ],
+              [
+                0,
+                4,
+                4
+              ]
+            ],
+            "labels": [
+              "Low",
+              "Medium",
+              "High"
+            ],
+            "per_class": {
+              "Low": {
+                "precision": 0.6136,
+                "recall": 0.45,
+                "f1": 0.5192,
+                "support": 60
+              },
+              "Medium": {
+                "precision": 0.5455,
+                "recall": 0.5806,
+                "f1": 0.5625,
+                "support": 62
+              },
+              "High": {
+                "precision": 0.2,
+                "recall": 0.5,
+                "f1": 0.2857,
+                "support": 8
+              }
+            }
+          },
+          "per_fold": [
+            {
+              "accuracy": 0.6829,
+              "macro_f1": 0.6361,
+              "balanced_accuracy": 0.6349,
+              "confusion_matrix": [
+                [
+                  20,
+                  1,
+                  0
+                ],
+                [
+                  9,
+                  4,
+                  1
+                ],
+                [
+                  0,
+                  2,
+                  4
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.6897,
+                  "recall": 0.9524,
+                  "f1": 0.8,
+                  "support": 21
+                },
+                "Medium": {
+                  "precision": 0.5714,
+                  "recall": 0.2857,
+                  "f1": 0.381,
+                  "support": 14
+                },
+                "High": {
+                  "precision": 0.8,
+                  "recall": 0.6667,
+                  "f1": 0.7273,
+                  "support": 6
+                }
+              },
+              "fold": 1,
+              "n_train": 89,
+              "n_test": 41,
+              "missing_classes_in_test_fold": [],
+              "test_regions": [
+                "Mawal"
+              ]
+            },
+            {
+              "accuracy": 0.3158,
+              "macro_f1": 0.186,
+              "balanced_accuracy": 0.3,
+              "confusion_matrix": [
+                [
+                  0,
+                  11,
+                  7
+                ],
+                [
+                  1,
+                  12,
+                  7
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 18
+                },
+                "Medium": {
+                  "precision": 0.5217,
+                  "recall": 0.6,
+                  "f1": 0.5581,
+                  "support": 20
+                },
+                "High": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                }
+              },
+              "fold": 2,
+              "n_train": 92,
+              "n_test": 38,
+              "missing_classes_in_test_fold": [
+                "High"
+              ],
+              "test_regions": [
+                "Haveli"
+              ]
+            },
+            {
+              "accuracy": 0.4444,
+              "macro_f1": 0.2653,
+              "balanced_accuracy": 0.4303,
+              "confusion_matrix": [
+                [
+                  3,
+                  14,
+                  0
+                ],
+                [
+                  6,
+                  13,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.3333,
+                  "recall": 0.1765,
+                  "f1": 0.2308,
+                  "support": 17
+                },
+                "Medium": {
+                  "precision": 0.4815,
+                  "recall": 0.6842,
+                  "f1": 0.5652,
+                  "support": 19
+                },
+                "High": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                }
+              },
+              "fold": 3,
+              "n_train": 94,
+              "n_test": 36,
+              "missing_classes_in_test_fold": [
+                "High"
+              ],
+              "test_regions": [
+                "Indapur"
+              ]
+            },
+            {
+              "accuracy": 0.7,
+              "macro_f1": 0.2745,
+              "balanced_accuracy": 0.4375,
+              "confusion_matrix": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  7,
+                  1
+                ],
+                [
+                  0,
+                  2,
+                  0
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                },
+                "Medium": {
+                  "precision": 0.7778,
+                  "recall": 0.875,
+                  "f1": 0.8235,
+                  "support": 8
+                },
+                "High": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 2
+                }
+              },
+              "fold": 4,
+              "n_train": 120,
+              "n_test": 10,
+              "missing_classes_in_test_fold": [
+                "Low"
+              ],
+              "test_regions": [
+                "Bhor"
+              ]
+            },
+            {
+              "accuracy": 0.8,
+              "macro_f1": 0.2963,
+              "balanced_accuracy": 0.5,
+              "confusion_matrix": [
+                [
+                  4,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.8,
+                  "recall": 1.0,
+                  "f1": 0.8889,
+                  "support": 4
+                },
+                "Medium": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 1
+                },
+                "High": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                }
+              },
+              "fold": 5,
+              "n_train": 125,
+              "n_test": 5,
+              "missing_classes_in_test_fold": [
+                "High"
+              ],
+              "test_regions": [
+                "Khed",
+                "Pune"
+              ]
+            }
+          ],
+          "failed": null,
+          "warnings_count": 0,
+          "warnings_sample": [],
+          "shap": null
+        },
+        "random_forest": {
+          "pooled_oof": {
+            "accuracy": 0.5,
+            "macro_f1": 0.3999,
+            "balanced_accuracy": 0.3911,
+            "confusion_matrix": [
+              [
+                30,
+                30,
+                0
+              ],
+              [
+                25,
+                34,
+                3
+              ],
+              [
+                0,
+                7,
+                1
+              ]
+            ],
+            "labels": [
+              "Low",
+              "Medium",
+              "High"
+            ],
+            "per_class": {
+              "Low": {
+                "precision": 0.5455,
+                "recall": 0.5,
+                "f1": 0.5217,
+                "support": 60
+              },
+              "Medium": {
+                "precision": 0.4789,
+                "recall": 0.5484,
+                "f1": 0.5113,
+                "support": 62
+              },
+              "High": {
+                "precision": 0.25,
+                "recall": 0.125,
+                "f1": 0.1667,
+                "support": 8
+              }
+            }
+          },
+          "per_fold": [
+            {
+              "accuracy": 0.4146,
+              "macro_f1": 0.3683,
+              "balanced_accuracy": 0.3651,
+              "confusion_matrix": [
+                [
+                  9,
+                  12,
+                  0
+                ],
+                [
+                  5,
+                  7,
+                  2
+                ],
+                [
+                  0,
+                  5,
+                  1
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.6429,
+                  "recall": 0.4286,
+                  "f1": 0.5143,
+                  "support": 21
+                },
+                "Medium": {
+                  "precision": 0.2917,
+                  "recall": 0.5,
+                  "f1": 0.3684,
+                  "support": 14
+                },
+                "High": {
+                  "precision": 0.3333,
+                  "recall": 0.1667,
+                  "f1": 0.2222,
+                  "support": 6
+                }
+              },
+              "fold": 1,
+              "n_train": 89,
+              "n_test": 41,
+              "missing_classes_in_test_fold": [],
+              "test_regions": [
+                "Mawal"
+              ]
+            },
+            {
+              "accuracy": 0.5263,
+              "macro_f1": 0.2299,
+              "balanced_accuracy": 0.5,
+              "confusion_matrix": [
+                [
+                  0,
+                  18,
+                  0
+                ],
+                [
+                  0,
+                  20,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 18
+                },
+                "Medium": {
+                  "precision": 0.5263,
+                  "recall": 1.0,
+                  "f1": 0.6897,
+                  "support": 20
+                },
+                "High": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                }
+              },
+              "fold": 2,
+              "n_train": 92,
+              "n_test": 38,
+              "missing_classes_in_test_fold": [
+                "High"
+              ],
+              "test_regions": [
+                "Haveli"
+              ]
+            },
+            {
+              "accuracy": 0.4722,
+              "macro_f1": 0.2138,
+              "balanced_accuracy": 0.5,
+              "confusion_matrix": [
+                [
+                  17,
+                  0,
+                  0
+                ],
+                [
+                  19,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.4722,
+                  "recall": 1.0,
+                  "f1": 0.6415,
+                  "support": 17
+                },
+                "Medium": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 19
+                },
+                "High": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                }
+              },
+              "fold": 3,
+              "n_train": 94,
+              "n_test": 36,
+              "missing_classes_in_test_fold": [
+                "High"
+              ],
+              "test_regions": [
+                "Indapur"
+              ]
+            },
+            {
+              "accuracy": 0.7,
+              "macro_f1": 0.2745,
+              "balanced_accuracy": 0.4375,
+              "confusion_matrix": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  7,
+                  1
+                ],
+                [
+                  0,
+                  2,
+                  0
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                },
+                "Medium": {
+                  "precision": 0.7778,
+                  "recall": 0.875,
+                  "f1": 0.8235,
+                  "support": 8
+                },
+                "High": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 2
+                }
+              },
+              "fold": 4,
+              "n_train": 120,
+              "n_test": 10,
+              "missing_classes_in_test_fold": [
+                "Low"
+              ],
+              "test_regions": [
+                "Bhor"
+              ]
+            },
+            {
+              "accuracy": 0.8,
+              "macro_f1": 0.2963,
+              "balanced_accuracy": 0.5,
+              "confusion_matrix": [
+                [
+                  4,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.8,
+                  "recall": 1.0,
+                  "f1": 0.8889,
+                  "support": 4
+                },
+                "Medium": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 1
+                },
+                "High": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                }
+              },
+              "fold": 5,
+              "n_train": 125,
+              "n_test": 5,
+              "missing_classes_in_test_fold": [
+                "High"
+              ],
+              "test_regions": [
+                "Khed",
+                "Pune"
+              ]
+            }
+          ],
+          "failed": null,
+          "warnings_count": 0,
+          "warnings_sample": [],
+          "shap": null
+        },
+        "xgboost": {
+          "pooled_oof": {
+            "accuracy": 0.4615,
+            "macro_f1": 0.3119,
+            "balanced_accuracy": 0.3265,
+            "confusion_matrix": [
+              [
+                22,
+                38,
+                0
+              ],
+              [
+                24,
+                38,
+                0
+              ],
+              [
+                0,
+                8,
+                0
+              ]
+            ],
+            "labels": [
+              "Low",
+              "Medium",
+              "High"
+            ],
+            "per_class": {
+              "Low": {
+                "precision": 0.4783,
+                "recall": 0.3667,
+                "f1": 0.4151,
+                "support": 60
+              },
+              "Medium": {
+                "precision": 0.4524,
+                "recall": 0.6129,
+                "f1": 0.5205,
+                "support": 62
+              },
+              "High": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 8
+              }
+            }
+          },
+          "per_fold": [
+            {
+              "accuracy": 0.3659,
+              "macro_f1": 0.256,
+              "balanced_accuracy": 0.3175,
+              "confusion_matrix": [
+                [
+                  5,
+                  16,
+                  0
+                ],
+                [
+                  4,
+                  10,
+                  0
+                ],
+                [
+                  0,
+                  6,
+                  0
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.5556,
+                  "recall": 0.2381,
+                  "f1": 0.3333,
+                  "support": 21
+                },
+                "Medium": {
+                  "precision": 0.3125,
+                  "recall": 0.7143,
+                  "f1": 0.4348,
+                  "support": 14
+                },
+                "High": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 6
+                }
+              },
+              "fold": 1,
+              "n_train": 89,
+              "n_test": 41,
+              "missing_classes_in_test_fold": [],
+              "test_regions": [
+                "Mawal"
+              ]
+            },
+            {
+              "accuracy": 0.5263,
+              "macro_f1": 0.2299,
+              "balanced_accuracy": 0.5,
+              "confusion_matrix": [
+                [
+                  0,
+                  18,
+                  0
+                ],
+                [
+                  0,
+                  20,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 18
+                },
+                "Medium": {
+                  "precision": 0.5263,
+                  "recall": 1.0,
+                  "f1": 0.6897,
+                  "support": 20
+                },
+                "High": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                }
+              },
+              "fold": 2,
+              "n_train": 92,
+              "n_test": 38,
+              "missing_classes_in_test_fold": [
+                "High"
+              ],
+              "test_regions": [
+                "Haveli"
+              ]
+            },
+            {
+              "accuracy": 0.3889,
+              "macro_f1": 0.1867,
+              "balanced_accuracy": 0.4118,
+              "confusion_matrix": [
+                [
+                  14,
+                  3,
+                  0
+                ],
+                [
+                  19,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.4242,
+                  "recall": 0.8235,
+                  "f1": 0.56,
+                  "support": 17
+                },
+                "Medium": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 19
+                },
+                "High": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                }
+              },
+              "fold": 3,
+              "n_train": 94,
+              "n_test": 36,
+              "missing_classes_in_test_fold": [
+                "High"
+              ],
+              "test_regions": [
+                "Indapur"
+              ]
+            },
+            {
+              "accuracy": 0.8,
+              "macro_f1": 0.2963,
+              "balanced_accuracy": 0.5,
+              "confusion_matrix": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  2,
+                  0
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                },
+                "Medium": {
+                  "precision": 0.8,
+                  "recall": 1.0,
+                  "f1": 0.8889,
+                  "support": 8
+                },
+                "High": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 2
+                }
+              },
+              "fold": 4,
+              "n_train": 120,
+              "n_test": 10,
+              "missing_classes_in_test_fold": [
+                "Low"
+              ],
+              "test_regions": [
+                "Bhor"
+              ]
+            },
+            {
+              "accuracy": 0.6,
+              "macro_f1": 0.25,
+              "balanced_accuracy": 0.375,
+              "confusion_matrix": [
+                [
+                  3,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.75,
+                  "recall": 0.75,
+                  "f1": 0.75,
+                  "support": 4
+                },
+                "Medium": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 1
+                },
+                "High": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                }
+              },
+              "fold": 5,
+              "n_train": 125,
+              "n_test": 5,
+              "missing_classes_in_test_fold": [
+                "High"
+              ],
+              "test_regions": [
+                "Khed",
+                "Pune"
+              ]
+            }
+          ],
+          "failed": null,
+          "warnings_count": 0,
+          "warnings_sample": [],
+          "shap": {
+            "output_scale": "log_odds_margin",
+            "classes": [
+              "Low",
+              "Medium",
+              "High"
+            ],
+            "n_samples_explained": 130,
+            "top_features": [
+              {
+                "feature": "Cu_cat",
+                "mean_abs_shap": 0.53813
+              },
+              {
+                "feature": "pH",
+                "mean_abs_shap": 0.44655
+              },
+              {
+                "feature": "OC",
+                "mean_abs_shap": 0.31013
+              },
+              {
+                "feature": "B_cat",
+                "mean_abs_shap": 0.13615
+              },
+              {
+                "feature": "Zn_cat",
+                "mean_abs_shap": 0.11799
+              },
+              {
+                "feature": "Mn_cat",
+                "mean_abs_shap": 0.11492
+              },
+              {
+                "feature": "Fe_cat",
+                "mean_abs_shap": 0.10342
+              },
+              {
+                "feature": "S_cat",
+                "mean_abs_shap": 0.07023
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "experiment": "exp3_pune_classification",
+      "task": "classification",
+      "target": "K_status",
+      "n_samples": 130,
+      "class_distribution": {
+        "High": 74,
+        "Medium": 46,
+        "Low": 10
+      },
+      "features": [
+        "pH",
+        "OC",
+        "S_cat",
+        "Zn_cat",
+        "B_cat",
+        "Fe_cat",
+        "Mn_cat",
+        "Cu_cat"
+      ],
+      "oof_csv": "reports\\phase_c2\\oof_predictions\\exp3_pune_classification_K_status_oof.csv",
+      "models": {
+        "dummy_most_frequent": {
+          "pooled_oof": {
+            "accuracy": 0.5692,
+            "macro_f1": 0.2418,
+            "balanced_accuracy": 0.3333,
+            "confusion_matrix": [
+              [
+                0,
+                0,
+                10
+              ],
+              [
+                0,
+                0,
+                46
+              ],
+              [
+                0,
+                0,
+                74
+              ]
+            ],
+            "labels": [
+              "Low",
+              "Medium",
+              "High"
+            ],
+            "per_class": {
+              "Low": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 10
+              },
+              "Medium": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 46
+              },
+              "High": {
+                "precision": 0.5692,
+                "recall": 1.0,
+                "f1": 0.7255,
+                "support": 74
+              }
+            }
+          },
+          "per_fold": [
+            {
+              "accuracy": 0.5122,
+              "macro_f1": 0.2258,
+              "balanced_accuracy": 0.3333,
+              "confusion_matrix": [
+                [
+                  0,
+                  0,
+                  3
+                ],
+                [
+                  0,
+                  0,
+                  17
+                ],
+                [
+                  0,
+                  0,
+                  21
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 3
+                },
+                "Medium": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 17
+                },
+                "High": {
+                  "precision": 0.5122,
+                  "recall": 1.0,
+                  "f1": 0.6774,
+                  "support": 21
+                }
+              },
+              "fold": 1,
+              "n_train": 89,
+              "n_test": 41,
+              "missing_classes_in_test_fold": [],
+              "test_regions": [
+                "Mawal"
+              ]
+            },
+            {
+              "accuracy": 0.4737,
+              "macro_f1": 0.2143,
+              "balanced_accuracy": 0.3333,
+              "confusion_matrix": [
+                [
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  0,
+                  19
+                ],
+                [
+                  0,
+                  0,
+                  18
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 1
+                },
+                "Medium": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 19
+                },
+                "High": {
+                  "precision": 0.4737,
+                  "recall": 1.0,
+                  "f1": 0.6429,
+                  "support": 18
+                }
+              },
+              "fold": 2,
+              "n_train": 92,
+              "n_test": 38,
+              "missing_classes_in_test_fold": [],
+              "test_regions": [
+                "Haveli"
+              ]
+            },
+            {
+              "accuracy": 0.8611,
+              "macro_f1": 0.3085,
+              "balanced_accuracy": 0.5,
+              "confusion_matrix": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  5
+                ],
+                [
+                  0,
+                  0,
+                  31
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                },
+                "Medium": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 5
+                },
+                "High": {
+                  "precision": 0.8611,
+                  "recall": 1.0,
+                  "f1": 0.9254,
+                  "support": 31
+                }
+              },
+              "fold": 3,
+              "n_train": 94,
+              "n_test": 36,
+              "missing_classes_in_test_fold": [
+                "Low"
+              ],
+              "test_regions": [
+                "Indapur"
+              ]
+            },
+            {
+              "accuracy": 0.0,
+              "macro_f1": 0.0,
+              "balanced_accuracy": 0.0,
+              "confusion_matrix": [
+                [
+                  0,
+                  0,
+                  6
+                ],
+                [
+                  0,
+                  0,
+                  4
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 6
+                },
+                "Medium": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 4
+                },
+                "High": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                }
+              },
+              "fold": 4,
+              "n_train": 120,
+              "n_test": 10,
+              "missing_classes_in_test_fold": [
+                "High"
+              ],
+              "test_regions": [
+                "Bhor"
+              ]
+            },
+            {
+              "accuracy": 0.8,
+              "macro_f1": 0.2963,
+              "balanced_accuracy": 0.5,
+              "confusion_matrix": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  0,
+                  4
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                },
+                "Medium": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 1
+                },
+                "High": {
+                  "precision": 0.8,
+                  "recall": 1.0,
+                  "f1": 0.8889,
+                  "support": 4
+                }
+              },
+              "fold": 5,
+              "n_train": 125,
+              "n_test": 5,
+              "missing_classes_in_test_fold": [
+                "Low"
+              ],
+              "test_regions": [
+                "Khed",
+                "Pune"
+              ]
+            }
+          ],
+          "failed": null,
+          "warnings_count": 0,
+          "warnings_sample": [],
+          "shap": null
+        },
+        "logistic_regression": {
+          "pooled_oof": {
+            "accuracy": 0.3154,
+            "macro_f1": 0.278,
+            "balanced_accuracy": 0.3123,
+            "confusion_matrix": [
+              [
+                3,
+                1,
+                6
+              ],
+              [
+                13,
+                15,
+                18
+              ],
+              [
+                21,
+                30,
+                23
+              ]
+            ],
+            "labels": [
+              "Low",
+              "Medium",
+              "High"
+            ],
+            "per_class": {
+              "Low": {
+                "precision": 0.0811,
+                "recall": 0.3,
+                "f1": 0.1277,
+                "support": 10
+              },
+              "Medium": {
+                "precision": 0.3261,
+                "recall": 0.3261,
+                "f1": 0.3261,
+                "support": 46
+              },
+              "High": {
+                "precision": 0.4894,
+                "recall": 0.3108,
+                "f1": 0.3802,
+                "support": 74
+              }
+            }
+          },
+          "per_fold": [
+            {
+              "accuracy": 0.4634,
+              "macro_f1": 0.3156,
+              "balanced_accuracy": 0.4921,
+              "confusion_matrix": [
+                [
+                  2,
+                  0,
+                  1
+                ],
+                [
+                  6,
+                  0,
+                  11
+                ],
+                [
+                  4,
+                  0,
+                  17
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.1667,
+                  "recall": 0.6667,
+                  "f1": 0.2667,
+                  "support": 3
+                },
+                "Medium": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 17
+                },
+                "High": {
+                  "precision": 0.5862,
+                  "recall": 0.8095,
+                  "f1": 0.68,
+                  "support": 21
+                }
+              },
+              "fold": 1,
+              "n_train": 89,
+              "n_test": 41,
+              "missing_classes_in_test_fold": [],
+              "test_regions": [
+                "Mawal"
+              ]
+            },
+            {
+              "accuracy": 0.3421,
+              "macro_f1": 0.2439,
+              "balanced_accuracy": 0.23,
+              "confusion_matrix": [
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  6,
+                  11,
+                  2
+                ],
+                [
+                  7,
+                  9,
+                  2
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 1
+                },
+                "Medium": {
+                  "precision": 0.5238,
+                  "recall": 0.5789,
+                  "f1": 0.55,
+                  "support": 19
+                },
+                "High": {
+                  "precision": 0.5,
+                  "recall": 0.1111,
+                  "f1": 0.1818,
+                  "support": 18
+                }
+              },
+              "fold": 2,
+              "n_train": 92,
+              "n_test": 38,
+              "missing_classes_in_test_fold": [],
+              "test_regions": [
+                "Haveli"
+              ]
+            },
+            {
+              "accuracy": 0.1111,
+              "macro_f1": 0.0889,
+              "balanced_accuracy": 0.4,
+              "confusion_matrix": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  4,
+                  0
+                ],
+                [
+                  10,
+                  21,
+                  0
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                },
+                "Medium": {
+                  "precision": 0.16,
+                  "recall": 0.8,
+                  "f1": 0.2667,
+                  "support": 5
+                },
+                "High": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 31
+                }
+              },
+              "fold": 3,
+              "n_train": 94,
+              "n_test": 36,
+              "missing_classes_in_test_fold": [
+                "Low"
+              ],
+              "test_regions": [
+                "Indapur"
+              ]
+            },
+            {
+              "accuracy": 0.1,
+              "macro_f1": 0.0952,
+              "balanced_accuracy": 0.0833,
+              "confusion_matrix": [
+                [
+                  1,
+                  0,
+                  5
+                ],
+                [
+                  0,
+                  0,
+                  4
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 1.0,
+                  "recall": 0.1667,
+                  "f1": 0.2857,
+                  "support": 6
+                },
+                "Medium": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 4
+                },
+                "High": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                }
+              },
+              "fold": 4,
+              "n_train": 120,
+              "n_test": 10,
+              "missing_classes_in_test_fold": [
+                "High"
+              ],
+              "test_regions": [
+                "Bhor"
+              ]
+            },
+            {
+              "accuracy": 0.8,
+              "macro_f1": 0.2963,
+              "balanced_accuracy": 0.5,
+              "confusion_matrix": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  0,
+                  4
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                },
+                "Medium": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 1
+                },
+                "High": {
+                  "precision": 0.8,
+                  "recall": 1.0,
+                  "f1": 0.8889,
+                  "support": 4
+                }
+              },
+              "fold": 5,
+              "n_train": 125,
+              "n_test": 5,
+              "missing_classes_in_test_fold": [
+                "Low"
+              ],
+              "test_regions": [
+                "Khed",
+                "Pune"
+              ]
+            }
+          ],
+          "failed": null,
+          "warnings_count": 0,
+          "warnings_sample": [],
+          "shap": null
+        },
+        "random_forest": {
+          "pooled_oof": {
+            "accuracy": 0.5,
+            "macro_f1": 0.3951,
+            "balanced_accuracy": 0.4025,
+            "confusion_matrix": [
+              [
+                2,
+                6,
+                2
+              ],
+              [
+                6,
+                19,
+                21
+              ],
+              [
+                9,
+                21,
+                44
+              ]
+            ],
+            "labels": [
+              "Low",
+              "Medium",
+              "High"
+            ],
+            "per_class": {
+              "Low": {
+                "precision": 0.1176,
+                "recall": 0.2,
+                "f1": 0.1481,
+                "support": 10
+              },
+              "Medium": {
+                "precision": 0.413,
+                "recall": 0.413,
+                "f1": 0.413,
+                "support": 46
+              },
+              "High": {
+                "precision": 0.6567,
+                "recall": 0.5946,
+                "f1": 0.6241,
+                "support": 74
+              }
+            }
+          },
+          "per_fold": [
+            {
+              "accuracy": 0.4634,
+              "macro_f1": 0.3462,
+              "balanced_accuracy": 0.4958,
+              "confusion_matrix": [
+                [
+                  2,
+                  0,
+                  1
+                ],
+                [
+                  6,
+                  1,
+                  10
+                ],
+                [
+                  4,
+                  1,
+                  16
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.1667,
+                  "recall": 0.6667,
+                  "f1": 0.2667,
+                  "support": 3
+                },
+                "Medium": {
+                  "precision": 0.5,
+                  "recall": 0.0588,
+                  "f1": 0.1053,
+                  "support": 17
+                },
+                "High": {
+                  "precision": 0.5926,
+                  "recall": 0.7619,
+                  "f1": 0.6667,
+                  "support": 21
+                }
+              },
+              "fold": 1,
+              "n_train": 89,
+              "n_test": 41,
+              "missing_classes_in_test_fold": [],
+              "test_regions": [
+                "Mawal"
+              ]
+            },
+            {
+              "accuracy": 0.5789,
+              "macro_f1": 0.3932,
+              "balanced_accuracy": 0.3947,
+              "confusion_matrix": [
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  13,
+                  6
+                ],
+                [
+                  1,
+                  8,
+                  9
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 1
+                },
+                "Medium": {
+                  "precision": 0.5909,
+                  "recall": 0.6842,
+                  "f1": 0.6341,
+                  "support": 19
+                },
+                "High": {
+                  "precision": 0.6,
+                  "recall": 0.5,
+                  "f1": 0.5455,
+                  "support": 18
+                }
+              },
+              "fold": 2,
+              "n_train": 92,
+              "n_test": 38,
+              "missing_classes_in_test_fold": [],
+              "test_regions": [
+                "Haveli"
+              ]
+            },
+            {
+              "accuracy": 0.4722,
+              "macro_f1": 0.2743,
+              "balanced_accuracy": 0.4419,
+              "confusion_matrix": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  2,
+                  3
+                ],
+                [
+                  4,
+                  12,
+                  15
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                },
+                "Medium": {
+                  "precision": 0.1429,
+                  "recall": 0.4,
+                  "f1": 0.2105,
+                  "support": 5
+                },
+                "High": {
+                  "precision": 0.8333,
+                  "recall": 0.4839,
+                  "f1": 0.6122,
+                  "support": 31
+                }
+              },
+              "fold": 3,
+              "n_train": 94,
+              "n_test": 36,
+              "missing_classes_in_test_fold": [
+                "Low"
+              ],
+              "test_regions": [
+                "Indapur"
+              ]
+            },
+            {
+              "accuracy": 0.3,
+              "macro_f1": 0.1667,
+              "balanced_accuracy": 0.375,
+              "confusion_matrix": [
+                [
+                  0,
+                  5,
+                  1
+                ],
+                [
+                  0,
+                  3,
+                  1
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 6
+                },
+                "Medium": {
+                  "precision": 0.375,
+                  "recall": 0.75,
+                  "f1": 0.5,
+                  "support": 4
+                },
+                "High": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                }
+              },
+              "fold": 4,
+              "n_train": 120,
+              "n_test": 10,
+              "missing_classes_in_test_fold": [
+                "High"
+              ],
+              "test_regions": [
+                "Bhor"
+              ]
+            },
+            {
+              "accuracy": 0.8,
+              "macro_f1": 0.2963,
+              "balanced_accuracy": 0.5,
+              "confusion_matrix": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  0,
+                  4
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                },
+                "Medium": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 1
+                },
+                "High": {
+                  "precision": 0.8,
+                  "recall": 1.0,
+                  "f1": 0.8889,
+                  "support": 4
+                }
+              },
+              "fold": 5,
+              "n_train": 125,
+              "n_test": 5,
+              "missing_classes_in_test_fold": [
+                "Low"
+              ],
+              "test_regions": [
+                "Khed",
+                "Pune"
+              ]
+            }
+          ],
+          "failed": null,
+          "warnings_count": 0,
+          "warnings_sample": [],
+          "shap": null
+        },
+        "xgboost": {
+          "pooled_oof": {
+            "accuracy": 0.5462,
+            "macro_f1": 0.4372,
+            "balanced_accuracy": 0.4433,
+            "confusion_matrix": [
+              [
+                2,
+                4,
+                4
+              ],
+              [
+                5,
+                24,
+                17
+              ],
+              [
+                6,
+                23,
+                45
+              ]
+            ],
+            "labels": [
+              "Low",
+              "Medium",
+              "High"
+            ],
+            "per_class": {
+              "Low": {
+                "precision": 0.1538,
+                "recall": 0.2,
+                "f1": 0.1739,
+                "support": 10
+              },
+              "Medium": {
+                "precision": 0.4706,
+                "recall": 0.5217,
+                "f1": 0.4948,
+                "support": 46
+              },
+              "High": {
+                "precision": 0.6818,
+                "recall": 0.6081,
+                "f1": 0.6429,
+                "support": 74
+              }
+            }
+          },
+          "per_fold": [
+            {
+              "accuracy": 0.439,
+              "macro_f1": 0.4005,
+              "balanced_accuracy": 0.4949,
+              "confusion_matrix": [
+                [
+                  2,
+                  0,
+                  1
+                ],
+                [
+                  4,
+                  5,
+                  8
+                ],
+                [
+                  4,
+                  6,
+                  11
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.2,
+                  "recall": 0.6667,
+                  "f1": 0.3077,
+                  "support": 3
+                },
+                "Medium": {
+                  "precision": 0.4545,
+                  "recall": 0.2941,
+                  "f1": 0.3571,
+                  "support": 17
+                },
+                "High": {
+                  "precision": 0.55,
+                  "recall": 0.5238,
+                  "f1": 0.5366,
+                  "support": 21
+                }
+              },
+              "fold": 1,
+              "n_train": 89,
+              "n_test": 41,
+              "missing_classes_in_test_fold": [],
+              "test_regions": [
+                "Mawal"
+              ]
+            },
+            {
+              "accuracy": 0.7368,
+              "macro_f1": 0.502,
+              "balanced_accuracy": 0.5068,
+              "confusion_matrix": [
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  12,
+                  6
+                ],
+                [
+                  0,
+                  2,
+                  16
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 1
+                },
+                "Medium": {
+                  "precision": 0.8,
+                  "recall": 0.6316,
+                  "f1": 0.7059,
+                  "support": 19
+                },
+                "High": {
+                  "precision": 0.7273,
+                  "recall": 0.8889,
+                  "f1": 0.8,
+                  "support": 18
+                }
+              },
+              "fold": 2,
+              "n_train": 92,
+              "n_test": 38,
+              "missing_classes_in_test_fold": [],
+              "test_regions": [
+                "Haveli"
+              ]
+            },
+            {
+              "accuracy": 0.4722,
+              "macro_f1": 0.2855,
+              "balanced_accuracy": 0.5258,
+              "confusion_matrix": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  3,
+                  2
+                ],
+                [
+                  2,
+                  15,
+                  14
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                },
+                "Medium": {
+                  "precision": 0.1667,
+                  "recall": 0.6,
+                  "f1": 0.2609,
+                  "support": 5
+                },
+                "High": {
+                  "precision": 0.875,
+                  "recall": 0.4516,
+                  "f1": 0.5957,
+                  "support": 31
+                }
+              },
+              "fold": 3,
+              "n_train": 94,
+              "n_test": 36,
+              "missing_classes_in_test_fold": [
+                "Low"
+              ],
+              "test_regions": [
+                "Indapur"
+              ]
+            },
+            {
+              "accuracy": 0.4,
+              "macro_f1": 0.2424,
+              "balanced_accuracy": 0.5,
+              "confusion_matrix": [
+                [
+                  0,
+                  3,
+                  3
+                ],
+                [
+                  0,
+                  4,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 6
+                },
+                "Medium": {
+                  "precision": 0.5714,
+                  "recall": 1.0,
+                  "f1": 0.7273,
+                  "support": 4
+                },
+                "High": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                }
+              },
+              "fold": 4,
+              "n_train": 120,
+              "n_test": 10,
+              "missing_classes_in_test_fold": [
+                "High"
+              ],
+              "test_regions": [
+                "Bhor"
+              ]
+            },
+            {
+              "accuracy": 0.8,
+              "macro_f1": 0.2963,
+              "balanced_accuracy": 0.5,
+              "confusion_matrix": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  0,
+                  4
+                ]
+              ],
+              "labels": [
+                "Low",
+                "Medium",
+                "High"
+              ],
+              "per_class": {
+                "Low": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0
+                },
+                "Medium": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 1
+                },
+                "High": {
+                  "precision": 0.8,
+                  "recall": 1.0,
+                  "f1": 0.8889,
+                  "support": 4
+                }
+              },
+              "fold": 5,
+              "n_train": 125,
+              "n_test": 5,
+              "missing_classes_in_test_fold": [
+                "Low"
+              ],
+              "test_regions": [
+                "Khed",
+                "Pune"
+              ]
+            }
+          ],
+          "failed": null,
+          "warnings_count": 0,
+          "warnings_sample": [],
+          "shap": {
+            "output_scale": "log_odds_margin",
+            "classes": [
+              "Low",
+              "Medium",
+              "High"
+            ],
+            "n_samples_explained": 130,
+            "top_features": [
+              {
+                "feature": "pH",
+                "mean_abs_shap": 0.68602
+              },
+              {
+                "feature": "OC",
+                "mean_abs_shap": 0.37664
+              },
+              {
+                "feature": "Cu_cat",
+                "mean_abs_shap": 0.15403
+              },
+              {
+                "feature": "Zn_cat",
+                "mean_abs_shap": 0.14342
+              },
+              {
+                "feature": "Fe_cat",
+                "mean_abs_shap": 0.13991
+              },
+              {
+                "feature": "B_cat",
+                "mean_abs_shap": 0.12974
+              },
+              {
+                "feature": "Mn_cat",
+                "mean_abs_shap": 0.12147
+              },
+              {
+                "feature": "S_cat",
+                "mean_abs_shap": 0.08258
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "experiment": "exp4_pune_nitrogen_regression",
+      "task": "regression",
+      "target": "N_kg_ha",
+      "n_samples": 130,
+      "features": [
+        "pH",
+        "OC",
+        "S_cat",
+        "Zn_cat",
+        "B_cat",
+        "Fe_cat",
+        "Mn_cat",
+        "Cu_cat"
+      ],
+      "oof_csv": "reports\\phase_c2\\oof_predictions\\exp4_pune_nitrogen_regression_N_kg_ha_oof.csv",
+      "models": {
+        "dummy_median": {
+          "pooled_oof": {
+            "mae": 166.6528,
+            "rmse": 221.8632,
+            "r2": -0.2185
+          },
+          "per_fold": [
+            {
+              "mae": 195.8195,
+              "rmse": 247.1209,
+              "r2": -0.2817,
+              "fold": 1,
+              "n_train": 89,
+              "n_test": 41,
+              "test_regions": [
+                "Mawal"
+              ]
+            },
+            {
+              "mae": 118.9676,
+              "rmse": 135.9336,
+              "r2": -1.8557,
+              "fold": 2,
+              "n_train": 92,
+              "n_test": 38,
+              "test_regions": [
+                "Haveli"
+              ]
+            },
+            {
+              "mae": 142.1389,
+              "rmse": 162.6987,
+              "r2": -2.9147,
+              "fold": 3,
+              "n_train": 94,
+              "n_test": 36,
+              "test_regions": [
+                "Indapur"
+              ]
+            },
+            {
+              "mae": 131.65,
+              "rmse": 144.3433,
+              "r2": -4.9473,
+              "fold": 4,
+              "n_train": 120,
+              "n_test": 10,
+              "test_regions": [
+                "Bhor"
+              ]
+            },
+            {
+              "mae": 536.4,
+              "rmse": 637.4552,
+              "r2": -1.268,
+              "fold": 5,
+              "n_train": 125,
+              "n_test": 5,
+              "test_regions": [
+                "Khed",
+                "Pune"
+              ]
+            }
+          ],
+          "failed": null,
+          "warnings_count": 0,
+          "warnings_sample": [],
+          "shap": null
+        },
+        "ridge": {
+          "pooled_oof": {
+            "mae": 183.4594,
+            "rmse": 236.6098,
+            "r2": -0.3859
+          },
+          "per_fold": [
+            {
+              "mae": 200.0911,
+              "rmse": 258.8589,
+              "r2": -0.4063,
+              "fold": 1,
+              "n_train": 89,
+              "n_test": 41,
+              "test_regions": [
+                "Mawal"
+              ]
+            },
+            {
+              "mae": 187.4539,
+              "rmse": 258.885,
+              "r2": -9.3579,
+              "fold": 2,
+              "n_train": 92,
+              "n_test": 38,
+              "test_regions": [
+                "Haveli"
+              ]
+            },
+            {
+              "mae": 155.0227,
+              "rmse": 174.897,
+              "r2": -3.5238,
+              "fold": 3,
+              "n_train": 94,
+              "n_test": 36,
+              "test_regions": [
+                "Indapur"
+              ]
+            },
+            {
+              "mae": 149.9651,
+              "rmse": 167.6844,
+              "r2": -7.0263,
+              "fold": 4,
+              "n_train": 120,
+              "n_test": 10,
+              "test_regions": [
+                "Bhor"
+              ]
+            },
+            {
+              "mae": 288.4544,
+              "rmse": 346.8215,
+              "r2": 0.3286,
+              "fold": 5,
+              "n_train": 125,
+              "n_test": 5,
+              "test_regions": [
+                "Khed",
+                "Pune"
+              ]
+            }
+          ],
+          "failed": null,
+          "warnings_count": 0,
+          "warnings_sample": [],
+          "shap": null
+        },
+        "random_forest": {
+          "pooled_oof": {
+            "mae": 193.5121,
+            "rmse": 277.4463,
+            "r2": -0.9055
+          },
+          "per_fold": [
+            {
+              "mae": 259.8452,
+              "rmse": 361.7013,
+              "r2": -1.7457,
+              "fold": 1,
+              "n_train": 89,
+              "n_test": 41,
+              "test_regions": [
+                "Mawal"
+              ]
+            },
+            {
+              "mae": 226.8804,
+              "rmse": 280.208,
+              "r2": -11.1344,
+              "fold": 2,
+              "n_train": 92,
+              "n_test": 38,
+              "test_regions": [
+                "Haveli"
+              ]
+            },
+            {
+              "mae": 115.4439,
+              "rmse": 138.3184,
+              "r2": -1.8294,
+              "fold": 3,
+              "n_train": 94,
+              "n_test": 36,
+              "test_regions": [
+                "Indapur"
+              ]
+            },
+            {
+              "mae": 45.8553,
+              "rmse": 48.6226,
+              "r2": 0.3252,
+              "fold": 4,
+              "n_train": 120,
+              "n_test": 10,
+              "test_regions": [
+                "Bhor"
+              ]
+            },
+            {
+              "mae": 253.3867,
+              "rmse": 435.196,
+              "r2": -0.0571,
+              "fold": 5,
+              "n_train": 125,
+              "n_test": 5,
+              "test_regions": [
+                "Khed",
+                "Pune"
+              ]
+            }
+          ],
+          "failed": null,
+          "warnings_count": 0,
+          "warnings_sample": [],
+          "shap": null
+        },
+        "xgboost": {
+          "pooled_oof": {
+            "mae": 180.5259,
+            "rmse": 277.7423,
+            "r2": -0.9096
+          },
+          "per_fold": [
+            {
+              "mae": 259.6076,
+              "rmse": 387.0389,
+              "r2": -2.1439,
+              "fold": 1,
+              "n_train": 89,
+              "n_test": 41,
+              "test_regions": [
+                "Mawal"
+              ]
+            },
+            {
+              "mae": 199.4509,
+              "rmse": 251.5071,
+              "r2": -8.7759,
+              "fold": 2,
+              "n_train": 92,
+              "n_test": 38,
+              "test_regions": [
+                "Haveli"
+              ]
+            },
+            {
+              "mae": 102.5784,
+              "rmse": 122.372,
+              "r2": -1.2146,
+              "fold": 3,
+              "n_train": 94,
+              "n_test": 36,
+              "test_regions": [
+                "Indapur"
+              ]
+            },
+            {
+              "mae": 32.4669,
+              "rmse": 38.0076,
+              "r2": 0.5876,
+              "fold": 4,
+              "n_train": 120,
+              "n_test": 10,
+              "test_regions": [
+                "Bhor"
+              ]
+            },
+            {
+              "mae": 245.5678,
+              "rmse": 431.1084,
+              "r2": -0.0373,
+              "fold": 5,
+              "n_train": 125,
+              "n_test": 5,
+              "test_regions": [
+                "Khed",
+                "Pune"
+              ]
+            }
+          ],
+          "failed": null,
+          "warnings_count": 0,
+          "warnings_sample": [],
+          "shap": {
+            "output_scale": "raw_predicted_value_kg_ha",
+            "classes": [],
+            "n_samples_explained": 130,
+            "top_features": [
+              {
+                "feature": "OC",
+                "mean_abs_shap": 101.57726
+              },
+              {
+                "feature": "Mn_cat",
+                "mean_abs_shap": 58.8989
+              },
+              {
+                "feature": "pH",
+                "mean_abs_shap": 35.86371
+              },
+              {
+                "feature": "Fe_cat",
+                "mean_abs_shap": 22.69753
+              },
+              {
+                "feature": "B_cat",
+                "mean_abs_shap": 16.35702
+              },
+              {
+                "feature": "S_cat",
+                "mean_abs_shap": 12.76072
+              },
+              {
+                "feature": "Cu_cat",
+                "mean_abs_shap": 8.88834
+              },
+              {
+                "feature": "Zn_cat",
+                "mean_abs_shap": 2.40096
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

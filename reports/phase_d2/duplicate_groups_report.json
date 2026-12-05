@@ -1,0 +1,2455 @@
+{
+  "raw_valid_images": 1355,
+  "raw_non_image_or_corrupted_skipped": [
+    {
+      "path": "alluvial_soil/.gitkeep",
+      "reason": "non_image_extension:"
+    },
+    {
+      "path": "black_soil/.gitkeep",
+      "reason": "non_image_extension:"
+    },
+    {
+      "path": "clay_soil/.gitkeep",
+      "reason": "non_image_extension:"
+    },
+    {
+      "path": "laterite_soil/.gitkeep",
+      "reason": "non_image_extension:"
+    },
+    {
+      "path": "red_soil/.gitkeep",
+      "reason": "non_image_extension:"
+    },
+    {
+      "path": "sandy_soil/.gitkeep",
+      "reason": "non_image_extension:"
+    }
+  ],
+  "original_class_counts": {
+    "alluvial_soil": 342,
+    "black_soil": 355,
+    "clay_soil": 119,
+    "laterite_soil": 214,
+    "red_soil": 265,
+    "sandy_soil": 60
+  },
+  "total_duplicate_groups": 101,
+  "conflicting_label_groups_excluded": 5,
+  "conflicting_groups": [
+    {
+      "group_id": 198,
+      "size": 2,
+      "labels": [
+        "alluvial_soil",
+        "clay_soil"
+      ],
+      "has_label_conflict": true,
+      "resolution": "EXCLUDED_CONFLICTING_LABELS",
+      "member_paths": [
+        "clay_soil/clay_0089.jpg",
+        "alluvial_soil/alluvial_soil_0220.jpg"
+      ],
+      "member_md5s": [
+        "8984584f35638621f0d418c3a615c378",
+        "e268f8151ee5f19b5abffab382873ad0"
+      ],
+      "member_dhashes": [
+        "0x58b494466a496d4d",
+        "0x58b494466a496d4d"
+      ]
+    },
+    {
+      "group_id": 200,
+      "size": 2,
+      "labels": [
+        "alluvial_soil",
+        "clay_soil"
+      ],
+      "has_label_conflict": true,
+      "resolution": "EXCLUDED_CONFLICTING_LABELS",
+      "member_paths": [
+        "clay_soil/clay_0100.jpg",
+        "alluvial_soil/alluvial_soil_0222.jpg"
+      ],
+      "member_md5s": [
+        "04c87ef1f62542e72c0b61ba80cf609c",
+        "bbd1a4b2915958da4c378c7edff9394c"
+      ],
+      "member_dhashes": [
+        "0x45a41bf671b5c52b",
+        "0x45a41bf2f1b5c52b"
+      ]
+    },
+    {
+      "group_id": 212,
+      "size": 2,
+      "labels": [
+        "alluvial_soil",
+        "clay_soil"
+      ],
+      "has_label_conflict": true,
+      "resolution": "EXCLUDED_CONFLICTING_LABELS",
+      "member_paths": [
+        "clay_soil/clay_0004.jpg",
+        "alluvial_soil/alluvial_soil_0235.jpg"
+      ],
+      "member_md5s": [
+        "6a3cc3b9bf4a83cfa99c49fbca2c8fb2",
+        "ed744a5b3f8cb2bdf01e26108db0d533"
+      ],
+      "member_dhashes": [
+        "0xdb1c14a0243a8cd7",
+        "0xdb1c14a0243a8cd7"
+      ]
+    },
+    {
+      "group_id": 214,
+      "size": 2,
+      "labels": [
+        "alluvial_soil",
+        "clay_soil"
+      ],
+      "has_label_conflict": true,
+      "resolution": "EXCLUDED_CONFLICTING_LABELS",
+      "member_paths": [
+        "clay_soil/clay_0005.jpg",
+        "alluvial_soil/alluvial_soil_0237.jpg"
+      ],
+      "member_md5s": [
+        "88a9334b3dae6ff5daa35fe42999500d",
+        "d342841a3780acbf6d8e3c217d9d3775"
+      ],
+      "member_dhashes": [
+        "0x6c67d3dae498b293",
+        "0x6c67d3dae498b293"
+      ]
+    },
+    {
+      "group_id": 221,
+      "size": 2,
+      "labels": [
+        "alluvial_soil",
+        "clay_soil"
+      ],
+      "has_label_conflict": true,
+      "resolution": "EXCLUDED_CONFLICTING_LABELS",
+      "member_paths": [
+        "clay_soil/clay_0112.jpg",
+        "alluvial_soil/alluvial_soil_0244.jpg"
+      ],
+      "member_md5s": [
+        "037f59d530819a2126e4ae0ce7ec624f",
+        "2e0af491722b91f14cac68524cfd812b"
+      ],
+      "member_dhashes": [
+        "0x9a74cf9a5a78749c",
+        "0x9a74cf9a5a78749c"
+      ]
+    }
+  ],
+  "removed_exact_md5": 0,
+  "removed_near_dhash": 140,
+  "clean_representatives_total": 1205,
+  "final_class_counts": {
+    "alluvial_soil": 237,
+    "black_soil": 351,
+    "clay_soil": 101,
+    "laterite_soil": 211,
+    "red_soil": 249,
+    "sandy_soil": 56
+  },
+  "split_counts": {
+    "train": {
+      "alluvial_soil": 166,
+      "black_soil": 245,
+      "clay_soil": 71,
+      "laterite_soil": 148,
+      "red_soil": 174,
+      "sandy_soil": 39
+    },
+    "val": {
+      "alluvial_soil": 35,
+      "black_soil": 53,
+      "clay_soil": 15,
+      "laterite_soil": 32,
+      "red_soil": 37,
+      "sandy_soil": 9
+    },
+    "test": {
+      "alluvial_soil": 36,
+      "black_soil": 53,
+      "clay_soil": 15,
+      "laterite_soil": 31,
+      "red_soil": 38,
+      "sandy_soil": 8
+    }
+  },
+  "integrity_verification": {
+    "corrupted_clean_images": 0,
+    "cross_split_md5_leaks": 0,
+    "cross_split_dhash_leaks": 0,
+    "within_split_md5_dups": 0,
+    "within_split_dhash_dups": 0
+  },
+  "duplicate_groups": [
+    {
+      "group_id": 18,
+      "size": 3,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0018.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0018.jpg",
+        "alluvial_soil/alluvial_soil_0212.jpg",
+        "alluvial_soil/alluvial_soil_0218.jpg"
+      ],
+      "member_md5s": [
+        "710e8ec4a45c27b52e82761d2f4cc2de",
+        "195fe541b67c20f88335474dd681cbdc",
+        "2ca75ee61466c3fe996b4cd845da26af"
+      ],
+      "member_dhashes": [
+        "0x56cb0b4ee62a7b99",
+        "0x56cb0b4ee62a7b99",
+        "0x56cb0b4ee62a7b99"
+      ]
+    },
+    {
+      "group_id": 33,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0033.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0033.jpg",
+        "alluvial_soil/alluvial_soil_0042.jpg"
+      ],
+      "member_md5s": [
+        "cc2afa2fef17eca2531b2f311379beb4",
+        "6ecf341c74159cd36f8e95af1a45fbe8"
+      ],
+      "member_dhashes": [
+        "0xf4e4e6e3d5c8eede",
+        "0xf4e4e6e3d5c8eede"
+      ]
+    },
+    {
+      "group_id": 46,
+      "size": 3,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0047.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0047.jpg",
+        "alluvial_soil/alluvial_soil_0211.jpg",
+        "alluvial_soil/alluvial_soil_0229.jpg"
+      ],
+      "member_md5s": [
+        "87786ef1b25a9a2d1f17d7795dd21667",
+        "5b2786f6f43bc38254754e64ef56791a",
+        "6def30f858102ce163a520c49a94f429"
+      ],
+      "member_dhashes": [
+        "0xccce1e182c6a6365",
+        "0xccce1e182c6a6365",
+        "0xccce1e182c6a6365"
+      ]
+    },
+    {
+      "group_id": 56,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0057.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0057.jpg",
+        "alluvial_soil/alluvial_soil_0334.jpg"
+      ],
+      "member_md5s": [
+        "e0fcaff9804516ede5579f938c1f3681",
+        "2a9610047d47fce06e9ece83c2b5c7cc"
+      ],
+      "member_dhashes": [
+        "0x9126641410b4d0d9",
+        "0x9126641410b4d0d9"
+      ]
+    },
+    {
+      "group_id": 64,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0065.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0065.jpg",
+        "alluvial_soil/alluvial_soil_0066.jpg"
+      ],
+      "member_md5s": [
+        "0dc59fc33bd68d9b44a80d32201a3063",
+        "d68204f0dd107893cef39d96ac48dc4a"
+      ],
+      "member_dhashes": [
+        "0x1838feffffffbfff",
+        "0x1838feffffffbfff"
+      ]
+    },
+    {
+      "group_id": 69,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0335.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0335.jpg",
+        "alluvial_soil/alluvial_soil_0071.jpg"
+      ],
+      "member_md5s": [
+        "a3226e20650e43c9277d6ed6b750f927",
+        "f4e3d78deb4ba181ef3c77fd6c64abd6"
+      ],
+      "member_dhashes": [
+        "0xd9b8f8eaac9ce8a8",
+        "0xd9b8f8eaac9ce8a8"
+      ]
+    },
+    {
+      "group_id": 74,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0337.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0337.jpg",
+        "alluvial_soil/alluvial_soil_0076.jpg"
+      ],
+      "member_md5s": [
+        "a29743c6b4a1ec0c90acb7e702ce5b1d",
+        "d422d6eccc42a3e6eb10be2b0d320f78"
+      ],
+      "member_dhashes": [
+        "0x70d8eaedcd6ea667",
+        "0x70d8eaedcd6ea667"
+      ]
+    },
+    {
+      "group_id": 78,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0080.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0080.jpg",
+        "alluvial_soil/alluvial_soil_0339.jpg"
+      ],
+      "member_md5s": [
+        "eb125678dd7e7cf445fd3d8c378bf6ee",
+        "77d9c87c2ef99de4da4adb32313c79d6"
+      ],
+      "member_dhashes": [
+        "0xd46ef0cde1896ff2",
+        "0xd46ef0cde1896f72"
+      ]
+    },
+    {
+      "group_id": 99,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0101.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0101.jpg",
+        "alluvial_soil/alluvial_soil_0341.jpg"
+      ],
+      "member_md5s": [
+        "e8a5385271f956086710e47ded76ae59",
+        "e9e27a44ddacb0c1bfc9e1686ce00a84"
+      ],
+      "member_dhashes": [
+        "0x14281808da6a6e4",
+        "0x14281818da6a6e4"
+      ]
+    },
+    {
+      "group_id": 102,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0104.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0104.jpg",
+        "alluvial_soil/alluvial_soil_0342.jpg"
+      ],
+      "member_md5s": [
+        "2cd391dcee3cd6791a707a71bd581787",
+        "639330bdcf6f12315d6cb4ee4d845db7"
+      ],
+      "member_dhashes": [
+        "0xf0f0f8f0e8e8aae8",
+        "0xf0f0f8f0e8e8aae8"
+      ]
+    },
+    {
+      "group_id": 104,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0106.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0106.jpg",
+        "alluvial_soil/alluvial_soil_0318.jpg"
+      ],
+      "member_md5s": [
+        "97354ca8a2164351381c6511e08d3329",
+        "68075e5e2d7daf648fac8653ae66f1f5"
+      ],
+      "member_dhashes": [
+        "0x7d8f43669a31351",
+        "0x7d8f43669a31351"
+      ]
+    },
+    {
+      "group_id": 105,
+      "size": 4,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0107.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0107.jpg",
+        "alluvial_soil/alluvial_soil_0108.jpg",
+        "alluvial_soil/alluvial_soil_0316.jpg",
+        "alluvial_soil/alluvial_soil_0317.jpg"
+      ],
+      "member_md5s": [
+        "a35c0947ff55aaa0c1f44704f3e85f03",
+        "6353bd2ecef26c37313a55d931d0d04f",
+        "67adf3928788ebc62887a5c171aa3b38",
+        "8be607483754462c93089dd07bbd0db2"
+      ],
+      "member_dhashes": [
+        "0x7d0e03669a71351",
+        "0x7d0e03669a71351",
+        "0x7d0e03669a71351",
+        "0x7d0e03669a71351"
+      ]
+    },
+    {
+      "group_id": 106,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0109.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0109.jpg",
+        "alluvial_soil/alluvial_soil_0314.jpg"
+      ],
+      "member_md5s": [
+        "e0794f9aa7919059c2381c92c54cf220",
+        "51a1f021d00f4977ecdf2a69d5e307c5"
+      ],
+      "member_dhashes": [
+        "0x7d0e43669a71351",
+        "0x7d0e43669a71351"
+      ]
+    },
+    {
+      "group_id": 107,
+      "size": 5,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0110.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0110.jpg",
+        "alluvial_soil/alluvial_soil_0113.jpg",
+        "alluvial_soil/alluvial_soil_0267.jpg",
+        "alluvial_soil/alluvial_soil_0311.jpg",
+        "alluvial_soil/alluvial_soil_0315.jpg"
+      ],
+      "member_md5s": [
+        "0d00e6d841e1c964365d9ca87e7f749f",
+        "a06d2fc1a0c07ae58e68b365fbd2064b",
+        "b16a8f1a3f5c0dfb9ebc19c488954396",
+        "3577ccca0989655c9c122df6600e90dc",
+        "18ae76860bfac6f911ab2598022db781"
+      ],
+      "member_dhashes": [
+        "0x6d0e43669a71151",
+        "0x6d0e43669a71151",
+        "0x6d0e43669a71151",
+        "0x6d0e43669a71351",
+        "0x6d0e43669a71151"
+      ]
+    },
+    {
+      "group_id": 108,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0111.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0111.jpg",
+        "alluvial_soil/alluvial_soil_0313.jpg"
+      ],
+      "member_md5s": [
+        "7ab4adb3fe0ac794d7328002d73911f7",
+        "67ea91e6efcc55c37e78320b4eb81c68"
+      ],
+      "member_dhashes": [
+        "0x26d0e43369a79151",
+        "0x26d0e43369a79151"
+      ]
+    },
+    {
+      "group_id": 110,
+      "size": 7,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0114.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0114.jpg",
+        "alluvial_soil/alluvial_soil_0124.jpg",
+        "alluvial_soil/alluvial_soil_0126.jpg",
+        "alluvial_soil/alluvial_soil_0308.jpg",
+        "alluvial_soil/alluvial_soil_0310.jpg",
+        "alluvial_soil/alluvial_soil_0319.jpg",
+        "alluvial_soil/alluvial_soil_0321.jpg"
+      ],
+      "member_md5s": [
+        "2c7887174c9f810cc4c9c55061546c92",
+        "e7d3f7a9577036b08871186ab16e9627",
+        "c239352e756d2a58f4afd03b3f588198",
+        "cf3b603feceb1bccdae81d242c20243e",
+        "d193bb0975410541ee1ddd0637c7c27f",
+        "56cedcaa9346945755b5b25fbf6a7560",
+        "fbae27d16db6317b234d17ac24ffc731"
+      ],
+      "member_dhashes": [
+        "0x568141cce6a68e66",
+        "0x568141cce6a68e66",
+        "0x568141cce6a68e66",
+        "0x568141cce6a68e66",
+        "0x568141cce6a68e66",
+        "0x568141cce6a68e66",
+        "0x568141cce6a68e66"
+      ]
+    },
+    {
+      "group_id": 111,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0115.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0115.jpg",
+        "alluvial_soil/alluvial_soil_0328.jpg"
+      ],
+      "member_md5s": [
+        "f79f4a211dd1551313724a85985581f4",
+        "302320a7b7423e8ab662781f11f5cd0c"
+      ],
+      "member_dhashes": [
+        "0x26d0e43769a79151",
+        "0x26d0e43769a79151"
+      ]
+    },
+    {
+      "group_id": 112,
+      "size": 3,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0116.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0116.jpg",
+        "alluvial_soil/alluvial_soil_0123.jpg",
+        "alluvial_soil/alluvial_soil_0327.jpg"
+      ],
+      "member_md5s": [
+        "810fb5f5a0b61aedab79a0219099c155",
+        "75f949b922acc6c2601db6d60e48b913",
+        "496163c7c9677074533aac8092b096d5"
+      ],
+      "member_dhashes": [
+        "0x20d0e635e9879151",
+        "0x20d0e635e9879151",
+        "0x20d0e635e9879151"
+      ]
+    },
+    {
+      "group_id": 113,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0117.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0117.jpg",
+        "alluvial_soil/alluvial_soil_0326.jpg"
+      ],
+      "member_md5s": [
+        "bb89590e410327557f88211027eb0afc",
+        "9eaabb84907dd4a571d8e69132a2ab13"
+      ],
+      "member_dhashes": [
+        "0xf0e63148879353",
+        "0xf0e63148879353"
+      ]
+    },
+    {
+      "group_id": 114,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0118.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0118.jpg",
+        "alluvial_soil/alluvial_soil_0325.jpg"
+      ],
+      "member_md5s": [
+        "38a9312379e043ca2c57fffa0e784fee",
+        "4daabda1d8b657a1798e4dd466ffb287"
+      ],
+      "member_dhashes": [
+        "0x22d0e63269a79151",
+        "0x22d0e63269a79151"
+      ]
+    },
+    {
+      "group_id": 115,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0119.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0119.jpg",
+        "alluvial_soil/alluvial_soil_0323.jpg"
+      ],
+      "member_md5s": [
+        "07681a56c12c72d967c08a95e0189d83",
+        "bab9031a74545b70db776b96e03b6eab"
+      ],
+      "member_dhashes": [
+        "0x26d0f43669a79351",
+        "0x26d0f43669a79351"
+      ]
+    },
+    {
+      "group_id": 117,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0121.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0121.jpg",
+        "alluvial_soil/alluvial_soil_0122.jpg"
+      ],
+      "member_md5s": [
+        "cb99eb40face042800cfd6028951ce5e",
+        "4eb0fa6a18252c5b033b16d36854f868"
+      ],
+      "member_dhashes": [
+        "0x568141cce6868e66",
+        "0x568141cce6868e66"
+      ]
+    },
+    {
+      "group_id": 118,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0125.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0125.jpg",
+        "alluvial_soil/alluvial_soil_0320.jpg"
+      ],
+      "member_md5s": [
+        "c4eab08275ecbf8c439224c29c7a8e1b",
+        "629b1f2b76c90d8081a37fd2c94ca16c"
+      ],
+      "member_dhashes": [
+        "0x5ea1c9cce4860666",
+        "0x5ea1c9cce4860666"
+      ]
+    },
+    {
+      "group_id": 119,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0127.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0127.jpg",
+        "alluvial_soil/alluvial_soil_0295.jpg"
+      ],
+      "member_md5s": [
+        "6066ea5b8849bbc0872de76f4583d3d4",
+        "3ab37254855f841b60726cc164460995"
+      ],
+      "member_dhashes": [
+        "0x26d0f43769a79351",
+        "0x26d0f43769a79351"
+      ]
+    },
+    {
+      "group_id": 120,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0128.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0128.jpg",
+        "alluvial_soil/alluvial_soil_0296.jpg"
+      ],
+      "member_md5s": [
+        "91f1b4c3fc364fed68d67e2d210ab7c2",
+        "45c13a99e0ee1940ef0c42b1516123d5"
+      ],
+      "member_dhashes": [
+        "0xf0e63569879151",
+        "0xf0e63569879151"
+      ]
+    },
+    {
+      "group_id": 121,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0129.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0129.jpg",
+        "alluvial_soil/alluvial_soil_0307.jpg"
+      ],
+      "member_md5s": [
+        "8fea38c67d42d8f0d7e9d40a8ac3c331",
+        "3b46aeaf1625ecd744e86ba4ffe0c6a4"
+      ],
+      "member_dhashes": [
+        "0x1b3323d2d9c84cd6",
+        "0x1b3323d2d9c84cd6"
+      ]
+    },
+    {
+      "group_id": 122,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0130.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0130.jpg",
+        "alluvial_soil/alluvial_soil_0306.jpg"
+      ],
+      "member_md5s": [
+        "8e57bb4b1f3eef5023bf1e649e3c7fad",
+        "cd2e99eda29259bd81008064fc37f307"
+      ],
+      "member_dhashes": [
+        "0x333322d2d9cc4ed6",
+        "0x333322d2d9cc4ed6"
+      ]
+    },
+    {
+      "group_id": 123,
+      "size": 4,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0131.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0131.jpg",
+        "alluvial_soil/alluvial_soil_0133.jpg",
+        "alluvial_soil/alluvial_soil_0298.jpg",
+        "alluvial_soil/alluvial_soil_0304.jpg"
+      ],
+      "member_md5s": [
+        "dc0e79bf6209b85068b29331c3e2a984",
+        "22127124bf6c54427501371082644d5b",
+        "9b12097f2ab43d0a83f5ae3850112bf5",
+        "cb9e46cb92eff817ab9321363aa9a7cf"
+      ],
+      "member_dhashes": [
+        "0x333362d1d9cc4c97",
+        "0x333362d1d9cc4c97",
+        "0x333362d1d9cc4c97",
+        "0x333362d1d9cc4c87"
+      ]
+    },
+    {
+      "group_id": 124,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0132.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0132.jpg",
+        "alluvial_soil/alluvial_soil_0303.jpg"
+      ],
+      "member_md5s": [
+        "00bdc9b03bd9eb4549a6c49a0349772a",
+        "c14cc747b5748ae56bb48240e53f9353"
+      ],
+      "member_dhashes": [
+        "0xb0e473ca079373",
+        "0xb0e473ca079373"
+      ]
+    },
+    {
+      "group_id": 125,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0134.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0134.jpg",
+        "alluvial_soil/alluvial_soil_0305.jpg"
+      ],
+      "member_md5s": [
+        "075466f701cfe919d842805b40437adf",
+        "04bed607582eb0d2aec314d3b99649d4"
+      ],
+      "member_dhashes": [
+        "0x333322d2d9cc4e86",
+        "0x333322d2d9cc4e86"
+      ]
+    },
+    {
+      "group_id": 126,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0135.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0135.jpg",
+        "alluvial_soil/alluvial_soil_0302.jpg"
+      ],
+      "member_md5s": [
+        "dcf90b295e15efd7fdaf415d74e94d7b",
+        "a4defa725436ac470c1416b89e52fba3"
+      ],
+      "member_dhashes": [
+        "0x333362d0d9cc4c97",
+        "0x333362d0d9cc4c97"
+      ]
+    },
+    {
+      "group_id": 127,
+      "size": 3,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0136.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0136.jpg",
+        "alluvial_soil/alluvial_soil_0265.jpg",
+        "alluvial_soil/alluvial_soil_0299.jpg"
+      ],
+      "member_md5s": [
+        "8c204c6341506af31700913bbaa55386",
+        "24e6a62b0406d3cd36cf64b671c3114a",
+        "fa176b519946066478468c810afedec5"
+      ],
+      "member_dhashes": [
+        "0x5ea1c9cce6860666",
+        "0x5ea1c9cce6860666",
+        "0x5ea1c9cce6860666"
+      ]
+    },
+    {
+      "group_id": 128,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0137.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0137.jpg",
+        "alluvial_soil/alluvial_soil_0300.jpg"
+      ],
+      "member_md5s": [
+        "e07b6ccef52a641cc2c8418f1e978249",
+        "6286f7b9de24facdbe3d4165c0897df9"
+      ],
+      "member_dhashes": [
+        "0x333322d0d9cc4e86",
+        "0x333322d0d9cc4e86"
+      ]
+    },
+    {
+      "group_id": 129,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0138.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0138.jpg",
+        "alluvial_soil/alluvial_soil_0297.jpg"
+      ],
+      "member_md5s": [
+        "ce2d6304eeeb2108544d8d4c2ca1a708",
+        "70385dcaa1fedaad8a552bd26e653b2d"
+      ],
+      "member_dhashes": [
+        "0x333362d1d9cc4483",
+        "0x333362d1d9cc4483"
+      ]
+    },
+    {
+      "group_id": 130,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0139.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0139.jpg",
+        "alluvial_soil/alluvial_soil_0294.jpg"
+      ],
+      "member_md5s": [
+        "35a7ad41d8f309385178a2e37eed8592",
+        "30fc4fa0597482cf60a735be9c8526dd"
+      ],
+      "member_dhashes": [
+        "0xb33262d1d9cc4493",
+        "0xb33262d1d9cc4493"
+      ]
+    },
+    {
+      "group_id": 132,
+      "size": 3,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0141.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0141.jpg",
+        "alluvial_soil/alluvial_soil_0292.jpg",
+        "alluvial_soil/alluvial_soil_0293.jpg"
+      ],
+      "member_md5s": [
+        "2ae6a9489e2cf8c8f6e99e8db370c135",
+        "f7677504bf844fdec4423b7f68f9ebc1",
+        "fd4d88696eecf9292ea2ab34d90f9816"
+      ],
+      "member_dhashes": [
+        "0x333266d1d8cc4493",
+        "0x333266d1d8cc4493",
+        "0x333266d1d8cc4493"
+      ]
+    },
+    {
+      "group_id": 133,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0142.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0142.jpg",
+        "alluvial_soil/alluvial_soil_0291.jpg"
+      ],
+      "member_md5s": [
+        "6cd37b71c7931ff4bfa05c0ac92cb42e",
+        "d8d6cbb2e97e3df53971b00263e0f833"
+      ],
+      "member_dhashes": [
+        "0x333264d1d8cc479b",
+        "0x333264d1d8cc479b"
+      ]
+    },
+    {
+      "group_id": 134,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0143.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0143.jpg",
+        "alluvial_soil/alluvial_soil_0290.jpg"
+      ],
+      "member_md5s": [
+        "eeb6aab2c27e99d5cfbc2ed3d100ea4e",
+        "0ab945aeea76db73a41c3686708d263d"
+      ],
+      "member_dhashes": [
+        "0x333264d1d8cc469b",
+        "0x333264d1d8cc469b"
+      ]
+    },
+    {
+      "group_id": 135,
+      "size": 4,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0144.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0144.jpg",
+        "alluvial_soil/alluvial_soil_0145.jpg",
+        "alluvial_soil/alluvial_soil_0288.jpg",
+        "alluvial_soil/alluvial_soil_0289.jpg"
+      ],
+      "member_md5s": [
+        "b8f6c71d34f1d809451b8a0778e06453",
+        "e0e789eebd05231a27bfa8ebd9be8365",
+        "07f43c6c1db388ab7ae1c60c4638b92f",
+        "399a263d82621930210413d32a5d4edc"
+      ],
+      "member_dhashes": [
+        "0x333266d1d8cc4693",
+        "0x333266d1d8cc4693",
+        "0x333266d1d8cc4693",
+        "0x333266d1d8cc4693"
+      ]
+    },
+    {
+      "group_id": 137,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0147.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0147.jpg",
+        "alluvial_soil/alluvial_soil_0286.jpg"
+      ],
+      "member_md5s": [
+        "ebfa30336cd6148951b779c3412928af",
+        "7a25397b9b8b6f4b5ca0c1f2346b707e"
+      ],
+      "member_dhashes": [
+        "0x376665d1d8cc479a",
+        "0x376665d1d8cc479a"
+      ]
+    },
+    {
+      "group_id": 138,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0148.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0148.jpg",
+        "alluvial_soil/alluvial_soil_0285.jpg"
+      ],
+      "member_md5s": [
+        "93b70b87646ca5b83d9e97ef7cdb3508",
+        "88a0adb24ef46fd5e9a557ec234ebac6"
+      ],
+      "member_dhashes": [
+        "0x2438548912688819",
+        "0x2438548912688819"
+      ]
+    },
+    {
+      "group_id": 139,
+      "size": 6,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0149.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0149.jpg",
+        "alluvial_soil/alluvial_soil_0150.jpg",
+        "alluvial_soil/alluvial_soil_0156.jpg",
+        "alluvial_soil/alluvial_soil_0275.jpg",
+        "alluvial_soil/alluvial_soil_0283.jpg",
+        "alluvial_soil/alluvial_soil_0284.jpg"
+      ],
+      "member_md5s": [
+        "31f6c7478a405d65273863bb6ddb15aa",
+        "a1edac5afad8211eb76a08c37cbbc268",
+        "780afd4861c5632eb45695a7c573d5e1",
+        "7b4d60d0f2bc7e49ec3c1a4e6b6daef6",
+        "dca8fe9d035c1b23d0dff8371166c52a",
+        "00b7b7a717dd0e300c1da3fc811e177d"
+      ],
+      "member_dhashes": [
+        "0x53c548952688819",
+        "0x53c548952688819",
+        "0x538548952688819",
+        "0x53c54c95268a819",
+        "0x53c548952688819",
+        "0x53c548952688819"
+      ]
+    },
+    {
+      "group_id": 140,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0151.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0151.jpg",
+        "alluvial_soil/alluvial_soil_0282.jpg"
+      ],
+      "member_md5s": [
+        "d35b845cc4f762f2b0df3e7873724114",
+        "3abc71b6fbfaa8478fee4cfd9334aa2b"
+      ],
+      "member_dhashes": [
+        "0x528548912688819",
+        "0x528548912688819"
+      ]
+    },
+    {
+      "group_id": 142,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0153.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0153.jpg",
+        "alluvial_soil/alluvial_soil_0281.jpg"
+      ],
+      "member_md5s": [
+        "4ae086e7c778ea99a246eb2c9cda0ec2",
+        "125185dc903bf5f4c555bf10e7513459"
+      ],
+      "member_dhashes": [
+        "0x376665d1d8cc57da",
+        "0x376665d1d8cc47da"
+      ]
+    },
+    {
+      "group_id": 143,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0154.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0154.jpg",
+        "alluvial_soil/alluvial_soil_0279.jpg"
+      ],
+      "member_md5s": [
+        "88cd3bebebd39e642b8d4beace56ce2b",
+        "99f26013bfe888446d8e6eea2b4c11b6"
+      ],
+      "member_dhashes": [
+        "0x53c54895268a819",
+        "0x52c54895268a819"
+      ]
+    },
+    {
+      "group_id": 144,
+      "size": 4,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0155.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0155.jpg",
+        "alluvial_soil/alluvial_soil_0157.jpg",
+        "alluvial_soil/alluvial_soil_0276.jpg",
+        "alluvial_soil/alluvial_soil_0278.jpg"
+      ],
+      "member_md5s": [
+        "e126e006d887ffe69e39c7c1a0226327",
+        "24f9166a827a774dd4b399a5f0f8b15a",
+        "6f551d1c38844dbab7c838e30483d793",
+        "dbecce06afbce4c3dd9be26e0cf7a13b"
+      ],
+      "member_dhashes": [
+        "0x52c548d1268a819",
+        "0x52c548d1268a819",
+        "0x52c548d1268a819",
+        "0x52c548d1268a819"
+      ]
+    },
+    {
+      "group_id": 147,
+      "size": 4,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0160.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0160.jpg",
+        "alluvial_soil/alluvial_soil_0161.jpg",
+        "alluvial_soil/alluvial_soil_0272.jpg",
+        "alluvial_soil/alluvial_soil_0273.jpg"
+      ],
+      "member_md5s": [
+        "9aad8a2f7d58914a1f3d9bbd34133c10",
+        "823e43f7f25a33f4e25b0f4788175c59",
+        "25b124509b9b94d44d5da1b0fa34e3c2",
+        "36a2108392c065167f1fc85785561dc2"
+      ],
+      "member_dhashes": [
+        "0x52c54cc1268a819",
+        "0x52c54cd4268a819",
+        "0x52c54cc4268a819",
+        "0x52c54cd4268a819"
+      ]
+    },
+    {
+      "group_id": 148,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0162.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0162.jpg",
+        "alluvial_soil/alluvial_soil_0271.jpg"
+      ],
+      "member_md5s": [
+        "7a43827d983e2aaa9e6928bec1840e21",
+        "d3cc4af4572b87354fdfc74fc8e66c88"
+      ],
+      "member_dhashes": [
+        "0xf8c4ccda1a30b4ec",
+        "0xf8c4ccda1a30b4ec"
+      ]
+    },
+    {
+      "group_id": 149,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0163.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0163.jpg",
+        "alluvial_soil/alluvial_soil_0270.jpg"
+      ],
+      "member_md5s": [
+        "0a69ef6373f2ca3f014c93dab57fddf7",
+        "3881bec4476d0e12fffe2b388fe0102c"
+      ],
+      "member_dhashes": [
+        "0x5681c9cce4860666",
+        "0x5681c1cce4860666"
+      ]
+    },
+    {
+      "group_id": 150,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0164.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0164.jpg",
+        "alluvial_soil/alluvial_soil_0269.jpg"
+      ],
+      "member_md5s": [
+        "7eebc55a1bee8b58097af0935ee19e15",
+        "23966f881bb769009230aacd16142bfe"
+      ],
+      "member_dhashes": [
+        "0xf8e4ccde1a30b4ec",
+        "0xf8e4ccde1a30b4ec"
+      ]
+    },
+    {
+      "group_id": 151,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0165.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0165.jpg",
+        "alluvial_soil/alluvial_soil_0268.jpg"
+      ],
+      "member_md5s": [
+        "433b7c7708a55da130565e34b7ad17f9",
+        "79253a81634791261983716319c6cd51"
+      ],
+      "member_dhashes": [
+        "0xf844ccde1a30b4ec",
+        "0xf844ccde1a30b4ec"
+      ]
+    },
+    {
+      "group_id": 154,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0168.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0168.jpg",
+        "alluvial_soil/alluvial_soil_0264.jpg"
+      ],
+      "member_md5s": [
+        "9699f18c699fb9302978a6acbaefcf32",
+        "edcc04a86e21694c02d2fba0c6351335"
+      ],
+      "member_dhashes": [
+        "0xf8e4ccce1a30b4ec",
+        "0xf8e4ccce1a30b4ec"
+      ]
+    },
+    {
+      "group_id": 155,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0169.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0169.jpg",
+        "alluvial_soil/alluvial_soil_0263.jpg"
+      ],
+      "member_md5s": [
+        "242b322905da042ac95fdbf1842ea36d",
+        "850063a893765db32f03711c799280a5"
+      ],
+      "member_dhashes": [
+        "0xfdb1c90db2d155b4",
+        "0xfdb1c90db2d155b4"
+      ]
+    },
+    {
+      "group_id": 156,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0170.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0170.jpg",
+        "alluvial_soil/alluvial_soil_0251.jpg"
+      ],
+      "member_md5s": [
+        "3142ec3d0c21651a67dc1da61a2c456d",
+        "5979947ed31b499fcf778e2a1805f982"
+      ],
+      "member_dhashes": [
+        "0xf9c4ccda3a30b4ec",
+        "0xf9c4ccda3a30b4ec"
+      ]
+    },
+    {
+      "group_id": 157,
+      "size": 8,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0171.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0171.jpg",
+        "alluvial_soil/alluvial_soil_0175.jpg",
+        "alluvial_soil/alluvial_soil_0176.jpg",
+        "alluvial_soil/alluvial_soil_0177.jpg",
+        "alluvial_soil/alluvial_soil_0255.jpg",
+        "alluvial_soil/alluvial_soil_0256.jpg",
+        "alluvial_soil/alluvial_soil_0258.jpg",
+        "alluvial_soil/alluvial_soil_0259.jpg"
+      ],
+      "member_md5s": [
+        "c4d91fc7b396f6d3988a7add7001dfa0",
+        "09ee2827d75dc63a3ff2dfea3651f8cf",
+        "a39b69df1d22a6cb3b9532b90dea97b3",
+        "49cd8aaf2af1175f5aff4c4071f425f7",
+        "a3e5661f1720c11046a000d9ef602220",
+        "c715e561e52a79166d705f0879dbc693",
+        "a9fcd5acffc78acf75993dd7749d8d6a",
+        "43d85396c43d676704f6b704037c91db"
+      ],
+      "member_dhashes": [
+        "0x934965a32e5a68c8",
+        "0x134965a32e5a68c8",
+        "0x134965a32e5a68c8",
+        "0x134965a32e5a68c8",
+        "0x134965a32e5a68c8",
+        "0x134965a32e5a68c8",
+        "0x134965a32e5a68c8",
+        "0x934965a32e5a68c8"
+      ]
+    },
+    {
+      "group_id": 158,
+      "size": 8,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0172.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0172.jpg",
+        "alluvial_soil/alluvial_soil_0173.jpg",
+        "alluvial_soil/alluvial_soil_0178.jpg",
+        "alluvial_soil/alluvial_soil_0252.jpg",
+        "alluvial_soil/alluvial_soil_0254.jpg",
+        "alluvial_soil/alluvial_soil_0257.jpg",
+        "alluvial_soil/alluvial_soil_0261.jpg",
+        "alluvial_soil/alluvial_soil_0262.jpg"
+      ],
+      "member_md5s": [
+        "68de26d018e2e5ce964a13ee20735527",
+        "b09c1fa29291fa4a3ab09ff376d7d926",
+        "145ff186dc418301e6938e2b9dcf6900",
+        "b4cb0a93379339d54651a9a5fd32ac6e",
+        "141576f2c98aadf25d04a4905b179f9d",
+        "40287a7e0dab72149834bd26512b2ad7",
+        "250a5611ffd97d99fb2d94fc5316f903",
+        "b25c7388c190c9ce4d0efc9b21640508"
+      ],
+      "member_dhashes": [
+        "0xfd31c90db2d155b4",
+        "0xfd31c90db2d155b4",
+        "0xfd31c90db2f155b4",
+        "0xfd31c90db2d155b4",
+        "0xfd31c90db2f155b4",
+        "0xfd31c90db2d155b4",
+        "0xfd31c90db2d155b4",
+        "0xfd31c90db2d155b4"
+      ]
+    },
+    {
+      "group_id": 159,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0174.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0174.jpg",
+        "alluvial_soil/alluvial_soil_0260.jpg"
+      ],
+      "member_md5s": [
+        "5d872346f6bc7cca89d2c04c6c2b5297",
+        "5a726e9001241de6ef30012d21a1a58b"
+      ],
+      "member_dhashes": [
+        "0xfdb1c90db2f155b4",
+        "0xfdb1c90db2f155b4"
+      ]
+    },
+    {
+      "group_id": 160,
+      "size": 3,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0179.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0179.jpg",
+        "alluvial_soil/alluvial_soil_0250.jpg",
+        "alluvial_soil/alluvial_soil_0253.jpg"
+      ],
+      "member_md5s": [
+        "fdf793fbc4e357d3703c821f6b5cd1dd",
+        "84aeefbbe10e541bd8e5b51f4391d610",
+        "07556321e435fd4de521b26b32b1461e"
+      ],
+      "member_dhashes": [
+        "0x134965a32e5868c8",
+        "0x134965a32e5868c8",
+        "0x134965a32e5868c8"
+      ]
+    },
+    {
+      "group_id": 197,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0330.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0330.jpg",
+        "alluvial_soil/alluvial_soil_0219.jpg"
+      ],
+      "member_md5s": [
+        "81a4d898317ccda8f7d50e481d466b1d",
+        "b6679fdc6338e6d373cf3d92f09dbe37"
+      ],
+      "member_dhashes": [
+        "0xf0ffbf6fcfdd5575",
+        "0xf0ffbf6fcfdd5575"
+      ]
+    },
+    {
+      "group_id": 198,
+      "size": 2,
+      "labels": [
+        "alluvial_soil",
+        "clay_soil"
+      ],
+      "has_label_conflict": true,
+      "resolution": "EXCLUDED_CONFLICTING_LABELS",
+      "member_paths": [
+        "clay_soil/clay_0089.jpg",
+        "alluvial_soil/alluvial_soil_0220.jpg"
+      ],
+      "member_md5s": [
+        "8984584f35638621f0d418c3a615c378",
+        "e268f8151ee5f19b5abffab382873ad0"
+      ],
+      "member_dhashes": [
+        "0x58b494466a496d4d",
+        "0x58b494466a496d4d"
+      ]
+    },
+    {
+      "group_id": 200,
+      "size": 2,
+      "labels": [
+        "alluvial_soil",
+        "clay_soil"
+      ],
+      "has_label_conflict": true,
+      "resolution": "EXCLUDED_CONFLICTING_LABELS",
+      "member_paths": [
+        "clay_soil/clay_0100.jpg",
+        "alluvial_soil/alluvial_soil_0222.jpg"
+      ],
+      "member_md5s": [
+        "04c87ef1f62542e72c0b61ba80cf609c",
+        "bbd1a4b2915958da4c378c7edff9394c"
+      ],
+      "member_dhashes": [
+        "0x45a41bf671b5c52b",
+        "0x45a41bf2f1b5c52b"
+      ]
+    },
+    {
+      "group_id": 212,
+      "size": 2,
+      "labels": [
+        "alluvial_soil",
+        "clay_soil"
+      ],
+      "has_label_conflict": true,
+      "resolution": "EXCLUDED_CONFLICTING_LABELS",
+      "member_paths": [
+        "clay_soil/clay_0004.jpg",
+        "alluvial_soil/alluvial_soil_0235.jpg"
+      ],
+      "member_md5s": [
+        "6a3cc3b9bf4a83cfa99c49fbca2c8fb2",
+        "ed744a5b3f8cb2bdf01e26108db0d533"
+      ],
+      "member_dhashes": [
+        "0xdb1c14a0243a8cd7",
+        "0xdb1c14a0243a8cd7"
+      ]
+    },
+    {
+      "group_id": 214,
+      "size": 2,
+      "labels": [
+        "alluvial_soil",
+        "clay_soil"
+      ],
+      "has_label_conflict": true,
+      "resolution": "EXCLUDED_CONFLICTING_LABELS",
+      "member_paths": [
+        "clay_soil/clay_0005.jpg",
+        "alluvial_soil/alluvial_soil_0237.jpg"
+      ],
+      "member_md5s": [
+        "88a9334b3dae6ff5daa35fe42999500d",
+        "d342841a3780acbf6d8e3c217d9d3775"
+      ],
+      "member_dhashes": [
+        "0x6c67d3dae498b293",
+        "0x6c67d3dae498b293"
+      ]
+    },
+    {
+      "group_id": 221,
+      "size": 2,
+      "labels": [
+        "alluvial_soil",
+        "clay_soil"
+      ],
+      "has_label_conflict": true,
+      "resolution": "EXCLUDED_CONFLICTING_LABELS",
+      "member_paths": [
+        "clay_soil/clay_0112.jpg",
+        "alluvial_soil/alluvial_soil_0244.jpg"
+      ],
+      "member_md5s": [
+        "037f59d530819a2126e4ae0ce7ec624f",
+        "2e0af491722b91f14cac68524cfd812b"
+      ],
+      "member_dhashes": [
+        "0x9a74cf9a5a78749c",
+        "0x9a74cf9a5a78749c"
+      ]
+    },
+    {
+      "group_id": 239,
+      "size": 2,
+      "labels": [
+        "alluvial_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:alluvial_soil/alluvial_soil_0332.jpg",
+      "member_paths": [
+        "alluvial_soil/alluvial_soil_0332.jpg",
+        "alluvial_soil/alluvial_soil_0333.jpg"
+      ],
+      "member_md5s": [
+        "4f7eb5d2da32b7eeec023ed3aa988079",
+        "a288284cd16f27661a23a5bfbd5f226b"
+      ],
+      "member_dhashes": [
+        "0x60fc3cfd4e0ccc85",
+        "0x60fc3cfd4e0ccc85"
+      ]
+    },
+    {
+      "group_id": 267,
+      "size": 2,
+      "labels": [
+        "black_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:black_soil/black_soil_0025.jpg",
+      "member_paths": [
+        "black_soil/black_soil_0025.jpg",
+        "black_soil/black_soil_0235.jpg"
+      ],
+      "member_md5s": [
+        "42cf82103f32017e533a2f032855d4d6",
+        "de4e948ba6e9d82b3b1e11a3ba4029fb"
+      ],
+      "member_dhashes": [
+        "0x82cc74f074b0d0e0",
+        "0x82cc74f074b0d0e0"
+      ]
+    },
+    {
+      "group_id": 344,
+      "size": 2,
+      "labels": [
+        "black_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:black_soil/black_soil_0222.jpg",
+      "member_paths": [
+        "black_soil/black_soil_0222.jpg",
+        "black_soil/black_soil_0102.jpg"
+      ],
+      "member_md5s": [
+        "dc0116cc1789a78f78259befed1434f6",
+        "83dd75677ce1dd6d7e5ec57d40b6e974"
+      ],
+      "member_dhashes": [
+        "0xe0f0e4c959686eee",
+        "0xf0f0e4c959686eee"
+      ]
+    },
+    {
+      "group_id": 370,
+      "size": 2,
+      "labels": [
+        "black_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:black_soil/black_soil_0128.jpg",
+      "member_paths": [
+        "black_soil/black_soil_0128.jpg",
+        "black_soil/black_soil_0218.jpg"
+      ],
+      "member_md5s": [
+        "dd19778b748a60712f8d959cf41663b6",
+        "2f13125c771ee44f78e82e521bead92a"
+      ],
+      "member_dhashes": [
+        "0xea39c4c8d8589956",
+        "0xea39c4c8d8589956"
+      ]
+    },
+    {
+      "group_id": 385,
+      "size": 2,
+      "labels": [
+        "black_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:black_soil/black_soil_0182.jpg",
+      "member_paths": [
+        "black_soil/black_soil_0182.jpg",
+        "black_soil/black_soil_0143.jpg"
+      ],
+      "member_md5s": [
+        "bcc9867bf955f160f0a5867475667e84",
+        "f21f115b2b0008509d77bc3db5855943"
+      ],
+      "member_dhashes": [
+        "0x6d269292dbada492",
+        "0x6d269292dbada492"
+      ]
+    },
+    {
+      "group_id": 596,
+      "size": 2,
+      "labels": [
+        "clay_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:clay_soil/clay_0003.jpg",
+      "member_paths": [
+        "clay_soil/clay_0003.jpg",
+        "clay_soil/clay_0057.jpg"
+      ],
+      "member_md5s": [
+        "edb5ee8831d88401c659595d1ac415f9",
+        "7f3ebcab07e28d1a14b6836cafb8eff0"
+      ],
+      "member_dhashes": [
+        "0x2535b181c2c3cdcc",
+        "0x2535b181c2c3cdcc"
+      ]
+    },
+    {
+      "group_id": 600,
+      "size": 2,
+      "labels": [
+        "clay_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:clay_soil/clay_0097.jpg",
+      "member_paths": [
+        "clay_soil/clay_0097.jpg",
+        "clay_soil/clay_0009.jpg"
+      ],
+      "member_md5s": [
+        "98f6536790600c1231567abc68472fa6",
+        "39d179391b0f8344331d77fd0ae0bacd"
+      ],
+      "member_dhashes": [
+        "0xab4893c96c74b2e5",
+        "0xab4893c96c74b2e5"
+      ]
+    },
+    {
+      "group_id": 615,
+      "size": 3,
+      "labels": [
+        "clay_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:clay_soil/clay_0093.jpg",
+      "member_paths": [
+        "clay_soil/clay_0093.jpg",
+        "clay_soil/clay_0034.jpg",
+        "clay_soil/clay_0024.jpg"
+      ],
+      "member_md5s": [
+        "02c5e469af868dd5660c60424be42284",
+        "cb97b97196015966d2c61fc98d1eebbc",
+        "c8a7797d2c52d5aed7d70ed4373d8bb5"
+      ],
+      "member_dhashes": [
+        "0xf0f8d8b8cacab0e2",
+        "0xf0f8d8b8cacab0e2",
+        "0xf0f8d8b8cacab0e2"
+      ]
+    },
+    {
+      "group_id": 646,
+      "size": 2,
+      "labels": [
+        "clay_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:clay_soil/clay_0056.jpg",
+      "member_paths": [
+        "clay_soil/clay_0056.jpg",
+        "clay_soil/clay_0110.jpg"
+      ],
+      "member_md5s": [
+        "d005f04fb76dcf78f68ba39528549499",
+        "871de09d815209775707968dcd1ad68d"
+      ],
+      "member_dhashes": [
+        "0x5c5a5a66b4ecc8c9",
+        "0x5c5a5a66b4ecc8c9"
+      ]
+    },
+    {
+      "group_id": 648,
+      "size": 2,
+      "labels": [
+        "clay_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:clay_soil/clay_0059.jpg",
+      "member_paths": [
+        "clay_soil/clay_0059.jpg",
+        "clay_soil/clay_0107.jpg"
+      ],
+      "member_md5s": [
+        "cbab876288b3381d2ac8db0709a64255",
+        "49363b99f25518aae1a67c4146380259"
+      ],
+      "member_dhashes": [
+        "0xd2e5b9a5e2eab09c",
+        "0xd2e5b9a5e2eab09c"
+      ]
+    },
+    {
+      "group_id": 677,
+      "size": 3,
+      "labels": [
+        "clay_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:clay_soil/clay_0115.jpg",
+      "member_paths": [
+        "clay_soil/clay_0115.jpg",
+        "clay_soil/clay_0088.jpg",
+        "clay_soil/clay_0117.jpg"
+      ],
+      "member_md5s": [
+        "bc21894054c4fc5ac4a5eaac58096ba0",
+        "c35b07736638f3578bf784fd6ad7111c",
+        "d4c24593d45c50d525c30e32ec975909"
+      ],
+      "member_dhashes": [
+        "0x262c4a09242ca696",
+        "0x262c4a08242ca696",
+        "0x262c4a08242ca696"
+      ]
+    },
+    {
+      "group_id": 678,
+      "size": 2,
+      "labels": [
+        "clay_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:clay_soil/clay_0090.jpg",
+      "member_paths": [
+        "clay_soil/clay_0090.jpg",
+        "clay_soil/clay_0102.jpg"
+      ],
+      "member_md5s": [
+        "248e6d0a4db51654f79fca354fd0649c",
+        "5c67e7fea887f28fd489c88671ed435d"
+      ],
+      "member_dhashes": [
+        "0xb868682ca9a52434",
+        "0xb868682ca9a52434"
+      ]
+    },
+    {
+      "group_id": 682,
+      "size": 2,
+      "labels": [
+        "clay_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:clay_soil/clay_0095.jpg",
+      "member_paths": [
+        "clay_soil/clay_0095.jpg",
+        "clay_soil/clay_0109.jpg"
+      ],
+      "member_md5s": [
+        "365e2df2e7a8bdfe3bef4560fd85f29d",
+        "f223087dcb3517e30824966a59548ab4"
+      ],
+      "member_dhashes": [
+        "0xeecb6d33abadce5a",
+        "0xeecb6d33abadce5a"
+      ]
+    },
+    {
+      "group_id": 684,
+      "size": 2,
+      "labels": [
+        "clay_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:clay_soil/clay_0098.jpg",
+      "member_paths": [
+        "clay_soil/clay_0098.jpg",
+        "clay_soil/clay_0105.jpg"
+      ],
+      "member_md5s": [
+        "eb8bc41943abdd0c08d975da4f57c7b9",
+        "d6bc31fe93dadc700c0c8838d438784e"
+      ],
+      "member_dhashes": [
+        "0xaaf2329694b6ee8e",
+        "0xaaf2329694b6ee8e"
+      ]
+    },
+    {
+      "group_id": 686,
+      "size": 2,
+      "labels": [
+        "clay_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:clay_soil/clay_0101.jpg",
+      "member_paths": [
+        "clay_soil/clay_0101.jpg",
+        "clay_soil/clay_0106.jpg"
+      ],
+      "member_md5s": [
+        "019cdbf85826dd11fbb88cc8e9d7faef",
+        "23b4fc9559051fb5fd3bfc17653126d5"
+      ],
+      "member_dhashes": [
+        "0x1ab9f5a469eeee99",
+        "0xab9f5a46deeee99"
+      ]
+    },
+    {
+      "group_id": 694,
+      "size": 2,
+      "labels": [
+        "clay_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:clay_soil/clay_0118.jpg",
+      "member_paths": [
+        "clay_soil/clay_0118.jpg",
+        "clay_soil/clay_0119.jpg"
+      ],
+      "member_md5s": [
+        "a0cfdff482316d86e316ccc25d9de021",
+        "b106abe7fb1aa8f4d12afa04ab1d695e"
+      ],
+      "member_dhashes": [
+        "0x4a5a302c5d6d4167",
+        "0x4a5a302c5d6d4167"
+      ]
+    },
+    {
+      "group_id": 736,
+      "size": 2,
+      "labels": [
+        "laterite_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:laterite_soil/laterite_soil_0154.jpg",
+      "member_paths": [
+        "laterite_soil/laterite_soil_0154.jpg",
+        "laterite_soil/laterite_soil_0042.jpg"
+      ],
+      "member_md5s": [
+        "df74c1245334ac121a411526e9620bc6",
+        "8110b1e143e0d27401249463620de236"
+      ],
+      "member_dhashes": [
+        "0x12c1a8d0f0fc6400",
+        "0x92c1a8d0f0fc6400"
+      ]
+    },
+    {
+      "group_id": 759,
+      "size": 2,
+      "labels": [
+        "laterite_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:laterite_soil/laterite_soil_0065.jpg",
+      "member_paths": [
+        "laterite_soil/laterite_soil_0065.jpg",
+        "laterite_soil/laterite_soil_0155.jpg"
+      ],
+      "member_md5s": [
+        "2478a35b4fdf5b6c4b02f7b49089c36e",
+        "574feed5d94e0c3c82bfbffeb253dbd4"
+      ],
+      "member_dhashes": [
+        "0x19a36ec489ced29a",
+        "0x19a36ec489ced29a"
+      ]
+    },
+    {
+      "group_id": 768,
+      "size": 2,
+      "labels": [
+        "laterite_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:laterite_soil/laterite_soil_0074.jpg",
+      "member_paths": [
+        "laterite_soil/laterite_soil_0074.jpg",
+        "laterite_soil/laterite_soil_0084.jpg"
+      ],
+      "member_md5s": [
+        "f52c05743ff75aa541a58c1eb893183d",
+        "c143f5b096cba65392a1ff2fc456bee8"
+      ],
+      "member_dhashes": [
+        "0x1c9a4512a02ba9e0",
+        "0x1c9a4512a02ba9e0"
+      ]
+    },
+    {
+      "group_id": 929,
+      "size": 2,
+      "labels": [
+        "red_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:red_soil/red_soil_0024.jpg",
+      "member_paths": [
+        "red_soil/red_soil_0024.jpg",
+        "red_soil/red_soil_0117.jpg"
+      ],
+      "member_md5s": [
+        "7bb5487b97f62593c790b337a8cb63dd",
+        "521db7629eba06b7de2a5145d83f4b29"
+      ],
+      "member_dhashes": [
+        "0x5b1d2a4b67535448",
+        "0x5b1d2a4b67535448"
+      ]
+    },
+    {
+      "group_id": 949,
+      "size": 4,
+      "labels": [
+        "red_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:red_soil/red_soil_0044.jpg",
+      "member_paths": [
+        "red_soil/red_soil_0044.jpg",
+        "red_soil/red_soil_0047.jpg",
+        "red_soil/red_soil_0222.jpg",
+        "red_soil/red_soil_0173.jpg"
+      ],
+      "member_md5s": [
+        "bb91908222d6c64db9b7a30fce36d275",
+        "540872871faebb99802a849f36e57b11",
+        "402647d990949250e413eda8caa5a3a9",
+        "9457ca4dc9ef38802a8b691eaa176f09"
+      ],
+      "member_dhashes": [
+        "0x6071e416161a8d8d",
+        "0x6071e416161a8d8d",
+        "0x6071e41616128d8d",
+        "0x6071e416161a8d8d"
+      ]
+    },
+    {
+      "group_id": 963,
+      "size": 2,
+      "labels": [
+        "red_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:red_soil/red_soil_0059.jpg",
+      "member_paths": [
+        "red_soil/red_soil_0059.jpg",
+        "red_soil/red_soil_0094.jpg"
+      ],
+      "member_md5s": [
+        "ce3d010caa0d25b46653e7af1a6fc644",
+        "a631f188c4aa35110e8b35623cd801e7"
+      ],
+      "member_dhashes": [
+        "0x99385295b97a60d0",
+        "0x99387295b97a60d0"
+      ]
+    },
+    {
+      "group_id": 977,
+      "size": 2,
+      "labels": [
+        "red_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:red_soil/red_soil_0073.jpg",
+      "member_paths": [
+        "red_soil/red_soil_0073.jpg",
+        "red_soil/red_soil_0161.jpg"
+      ],
+      "member_md5s": [
+        "3e6803cc2a93c50ef11faa7bdbfa54ed",
+        "aa868fc3e3633aa38ec991ed3cd26f4a"
+      ],
+      "member_dhashes": [
+        "0xd8d0d8fab6e0b48c",
+        "0xd8d0d8fab6e0b48c"
+      ]
+    },
+    {
+      "group_id": 995,
+      "size": 2,
+      "labels": [
+        "red_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:red_soil/red_soil_0096.jpg",
+      "member_paths": [
+        "red_soil/red_soil_0096.jpg",
+        "red_soil/red_soil_0091.jpg"
+      ],
+      "member_md5s": [
+        "db07f3446b4acfe7c8716a84959e9bcd",
+        "78c173bec5d20b5c1f5056161a5198f9"
+      ],
+      "member_dhashes": [
+        "0x5a4817cd64b0b919",
+        "0x5a4817cd64b0b919"
+      ]
+    },
+    {
+      "group_id": 1016,
+      "size": 2,
+      "labels": [
+        "red_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:red_soil/red_soil_0114.jpg",
+      "member_paths": [
+        "red_soil/red_soil_0114.jpg",
+        "red_soil/red_soil_0191.jpg"
+      ],
+      "member_md5s": [
+        "faf0fdeef4e648507d1edee66af140db",
+        "4887eaef5774b8cd47787aa610ac0bcb"
+      ],
+      "member_dhashes": [
+        "0x880aa8101010",
+        "0x880aa8101010"
+      ]
+    },
+    {
+      "group_id": 1019,
+      "size": 2,
+      "labels": [
+        "red_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:red_soil/red_soil_0118.jpg",
+      "member_paths": [
+        "red_soil/red_soil_0118.jpg",
+        "red_soil/red_soil_0262.jpg"
+      ],
+      "member_md5s": [
+        "7c4d7115330570851fb5dbc2d81a2912",
+        "427faf358005e87da59788b175bf2152"
+      ],
+      "member_dhashes": [
+        "0xf3e0f9b980c44144",
+        "0xf3e0f9b980c44144"
+      ]
+    },
+    {
+      "group_id": 1024,
+      "size": 2,
+      "labels": [
+        "red_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:red_soil/red_soil_0123.jpg",
+      "member_paths": [
+        "red_soil/red_soil_0123.jpg",
+        "red_soil/red_soil_0209.jpg"
+      ],
+      "member_md5s": [
+        "fcd68a990d6ae3011b714edd8da217ba",
+        "b0a2c90913f71e5a604371f30c0d7f9c"
+      ],
+      "member_dhashes": [
+        "0xf8f0feb4f1647cfc",
+        "0xf0f0feb4f1647cfc"
+      ]
+    },
+    {
+      "group_id": 1043,
+      "size": 2,
+      "labels": [
+        "red_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:red_soil/red_soil_0142.jpg",
+      "member_paths": [
+        "red_soil/red_soil_0142.jpg",
+        "red_soil/red_soil_0250.jpg"
+      ],
+      "member_md5s": [
+        "18d50d7a8b462306c79c39da7aefb0fb",
+        "d0a36b9bd53ee9d027d0c72696f73279"
+      ],
+      "member_dhashes": [
+        "0x99385295997a60d0",
+        "0x99385295997a60d0"
+      ]
+    },
+    {
+      "group_id": 1044,
+      "size": 2,
+      "labels": [
+        "red_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:red_soil/red_soil_0143.jpg",
+      "member_paths": [
+        "red_soil/red_soil_0143.jpg",
+        "red_soil/red_soil_0260.jpg"
+      ],
+      "member_md5s": [
+        "85c8b1c322fa5f5173ead5d56738b4ee",
+        "98351221a2d4088127a0b539ea7e1444"
+      ],
+      "member_dhashes": [
+        "0x8d0c0a9b900626ac",
+        "0x8d0c0a9b900626ac"
+      ]
+    },
+    {
+      "group_id": 1051,
+      "size": 2,
+      "labels": [
+        "red_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:red_soil/red_soil_0150.jpg",
+      "member_paths": [
+        "red_soil/red_soil_0150.jpg",
+        "red_soil/red_soil_0159.jpg"
+      ],
+      "member_md5s": [
+        "d8c3bfb628f34f39be2d56e1fa613a0d",
+        "1d0f80bdae0207412921b5d9dd1ddca9"
+      ],
+      "member_dhashes": [
+        "0x1004042e48599a99",
+        "0x1004042e48599a99"
+      ]
+    },
+    {
+      "group_id": 1079,
+      "size": 2,
+      "labels": [
+        "red_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:red_soil/red_soil_0223.jpg",
+      "member_paths": [
+        "red_soil/red_soil_0223.jpg",
+        "red_soil/red_soil_0181.jpg"
+      ],
+      "member_md5s": [
+        "f574ed47bae3704bb3a3fbbc2e3f4edb",
+        "33663e2dab55c58ff6bc63de63a0a37e"
+      ],
+      "member_dhashes": [
+        "0xe45464e49490c9c4",
+        "0xe45464e49490c9c4"
+      ]
+    },
+    {
+      "group_id": 1110,
+      "size": 2,
+      "labels": [
+        "red_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:red_soil/red_soil_0225.jpg",
+      "member_paths": [
+        "red_soil/red_soil_0225.jpg",
+        "red_soil/red_soil_0214.jpg"
+      ],
+      "member_md5s": [
+        "7cdec822a03e63718a13c4c88157f3a4",
+        "e4cbc1e0cd427df97ba60f165219def0"
+      ],
+      "member_dhashes": [
+        "0xe478efd0f864d2b0",
+        "0xe478efd0f864d2b0"
+      ]
+    },
+    {
+      "group_id": 1115,
+      "size": 2,
+      "labels": [
+        "red_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:red_soil/red_soil_0263.jpg",
+      "member_paths": [
+        "red_soil/red_soil_0263.jpg",
+        "red_soil/red_soil_0219.jpg"
+      ],
+      "member_md5s": [
+        "b267999fbb252f58200c8e06fd73bb4e",
+        "592e49ada75a5d246e8864db19644d37"
+      ],
+      "member_dhashes": [
+        "0x78bc34246cb6c69e",
+        "0x78bc34246cb6c69a"
+      ]
+    },
+    {
+      "group_id": 1157,
+      "size": 2,
+      "labels": [
+        "sandy_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:sandy_soil/sandy_002.jpg",
+      "member_paths": [
+        "sandy_soil/sandy_002.jpg",
+        "sandy_soil/sandy_0013.jpg"
+      ],
+      "member_md5s": [
+        "104194fe9bfeea474231470bd29bc158",
+        "eb2a6164fb26987527c743b222bc906b"
+      ],
+      "member_dhashes": [
+        "0xe0e0e090b0685886",
+        "0xe0e0e090b0685886"
+      ]
+    },
+    {
+      "group_id": 1159,
+      "size": 2,
+      "labels": [
+        "sandy_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:sandy_soil/sandy_004.jpg",
+      "member_paths": [
+        "sandy_soil/sandy_004.jpg",
+        "sandy_soil/sandy_0015.jpg"
+      ],
+      "member_md5s": [
+        "f5bf75f0294b87311e3e78bb5a45d0b1",
+        "ecafa65628a03b85564c31f1ee185785"
+      ],
+      "member_dhashes": [
+        "0xe293c38983d9e624",
+        "0xe293c38983d9e624"
+      ]
+    },
+    {
+      "group_id": 1160,
+      "size": 2,
+      "labels": [
+        "sandy_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:sandy_soil/sandy_005.jpg",
+      "member_paths": [
+        "sandy_soil/sandy_005.jpg",
+        "sandy_soil/sandy_0016.jpg"
+      ],
+      "member_md5s": [
+        "ac6870e66d51ab2fc773934b3bf88649",
+        "4a6312474e9aae204382384d8b91fb00"
+      ],
+      "member_dhashes": [
+        "0xcc6970740080f8b7",
+        "0xcc6970740080f8b7"
+      ]
+    },
+    {
+      "group_id": 1163,
+      "size": 2,
+      "labels": [
+        "sandy_soil"
+      ],
+      "has_label_conflict": false,
+      "resolution": "KEPT_REPRESENTATIVE:sandy_soil/sandy_010.jpg",
+      "member_paths": [
+        "sandy_soil/sandy_010.jpg",
+        "sandy_soil/sandy_0019.jpg"
+      ],
+      "member_md5s": [
+        "9ba8cbd4f6f273458740526ae7104b82",
+        "94943ac61a0a6105852cf89194f59d8a"
+      ],
+      "member_dhashes": [
+        "0xf3739333331b3160",
+        "0xf3739333331b3160"
+      ]
+    }
+  ]
+}

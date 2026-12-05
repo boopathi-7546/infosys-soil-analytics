@@ -1,0 +1,1264 @@
+{
+  "seeds": [
+    42,
+    123,
+    2024,
+    3407,
+    7777
+  ],
+  "runs": [
+    {
+      "loss_type": "weighted_ce",
+      "seed": 42,
+      "best_epoch": 6,
+      "epochs_run": 13,
+      "training_duration_seconds": 103.84,
+      "test_accuracy": 0.9171,
+      "balanced_accuracy": 0.8921,
+      "macro_f1": 0.8877,
+      "weighted_f1": 0.9191,
+      "red_to_laterite_errors": 5,
+      "per_class": {
+        "alluvial_soil": {
+          "precision": 0.9429,
+          "recall": 0.9167,
+          "f1": 0.9296,
+          "support": 36
+        },
+        "black_soil": {
+          "precision": 1.0,
+          "recall": 0.9811,
+          "f1": 0.9905,
+          "support": 53
+        },
+        "clay_soil": {
+          "precision": 0.875,
+          "recall": 0.9333,
+          "f1": 0.9032,
+          "support": 15
+        },
+        "laterite_soil": {
+          "precision": 0.7568,
+          "recall": 0.9032,
+          "f1": 0.8235,
+          "support": 31
+        },
+        "red_soil": {
+          "precision": 1.0,
+          "recall": 0.8684,
+          "f1": 0.9296,
+          "support": 38
+        },
+        "sandy_soil": {
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1": 0.75,
+          "support": 8
+        }
+      },
+      "confusion_matrix": [
+        [
+          33,
+          0,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          52,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          14,
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          28,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          5,
+          33,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          6
+        ]
+      ],
+      "checkpoint_path": "models\\experiments\\phase_d2\\multiseed\\weighted_ce_seed_42.pth",
+      "checkpoint_sha256": "9b6b71a141b98e2ec2e7237bbf02a5ad965037b95ad74d77c572887ae1fe7b47"
+    },
+    {
+      "loss_type": "weighted_focal",
+      "seed": 42,
+      "best_epoch": 8,
+      "epochs_run": 15,
+      "training_duration_seconds": 118.4,
+      "test_accuracy": 0.9227,
+      "balanced_accuracy": 0.8985,
+      "macro_f1": 0.8814,
+      "weighted_f1": 0.9255,
+      "red_to_laterite_errors": 3,
+      "per_class": {
+        "alluvial_soil": {
+          "precision": 1.0,
+          "recall": 0.8889,
+          "f1": 0.9412,
+          "support": 36
+        },
+        "black_soil": {
+          "precision": 1.0,
+          "recall": 0.9623,
+          "f1": 0.9808,
+          "support": 53
+        },
+        "clay_soil": {
+          "precision": 0.8235,
+          "recall": 0.9333,
+          "f1": 0.875,
+          "support": 15
+        },
+        "laterite_soil": {
+          "precision": 0.8286,
+          "recall": 0.9355,
+          "f1": 0.8788,
+          "support": 31
+        },
+        "red_soil": {
+          "precision": 0.9722,
+          "recall": 0.9211,
+          "f1": 0.9459,
+          "support": 38
+        },
+        "sandy_soil": {
+          "precision": 0.6,
+          "recall": 0.75,
+          "f1": 0.6667,
+          "support": 8
+        }
+      },
+      "confusion_matrix": [
+        [
+          32,
+          0,
+          1,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          51,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          14,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          29,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          35,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          6
+        ]
+      ],
+      "checkpoint_path": "models\\experiments\\phase_d2\\multiseed\\weighted_focal_seed_42.pth",
+      "checkpoint_sha256": "52179a20dfbf69d82f51ef4a489f5785c4ebd2098f93458ca53c0cf42155b5fe"
+    },
+    {
+      "loss_type": "weighted_ce",
+      "seed": 123,
+      "best_epoch": 6,
+      "epochs_run": 13,
+      "training_duration_seconds": 102.23,
+      "test_accuracy": 0.8785,
+      "balanced_accuracy": 0.8667,
+      "macro_f1": 0.8441,
+      "weighted_f1": 0.8813,
+      "red_to_laterite_errors": 7,
+      "per_class": {
+        "alluvial_soil": {
+          "precision": 0.9643,
+          "recall": 0.75,
+          "f1": 0.8438,
+          "support": 36
+        },
+        "black_soil": {
+          "precision": 1.0,
+          "recall": 0.9811,
+          "f1": 0.9905,
+          "support": 53
+        },
+        "clay_soil": {
+          "precision": 0.8824,
+          "recall": 1.0,
+          "f1": 0.9375,
+          "support": 15
+        },
+        "laterite_soil": {
+          "precision": 0.7179,
+          "recall": 0.9032,
+          "f1": 0.8,
+          "support": 31
+        },
+        "red_soil": {
+          "precision": 0.9118,
+          "recall": 0.8158,
+          "f1": 0.8611,
+          "support": 38
+        },
+        "sandy_soil": {
+          "precision": 0.5455,
+          "recall": 0.75,
+          "f1": 0.6316,
+          "support": 8
+        }
+      },
+      "confusion_matrix": [
+        [
+          27,
+          0,
+          1,
+          4,
+          0,
+          4
+        ],
+        [
+          0,
+          52,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          15,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          28,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          7,
+          31,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          6
+        ]
+      ],
+      "checkpoint_path": "models\\experiments\\phase_d2\\multiseed\\weighted_ce_seed_123.pth",
+      "checkpoint_sha256": "294ef932ba2e15c3eab92aa72611e21767a3724f29a5ac8ca065c53a0bf3c14c"
+    },
+    {
+      "loss_type": "weighted_focal",
+      "seed": 123,
+      "best_epoch": 6,
+      "epochs_run": 13,
+      "training_duration_seconds": 102.52,
+      "test_accuracy": 0.9061,
+      "balanced_accuracy": 0.8834,
+      "macro_f1": 0.8686,
+      "weighted_f1": 0.9077,
+      "red_to_laterite_errors": 4,
+      "per_class": {
+        "alluvial_soil": {
+          "precision": 0.9667,
+          "recall": 0.8056,
+          "f1": 0.8788,
+          "support": 36
+        },
+        "black_soil": {
+          "precision": 1.0,
+          "recall": 0.9811,
+          "f1": 0.9905,
+          "support": 53
+        },
+        "clay_soil": {
+          "precision": 0.875,
+          "recall": 0.9333,
+          "f1": 0.9032,
+          "support": 15
+        },
+        "laterite_soil": {
+          "precision": 0.8056,
+          "recall": 0.9355,
+          "f1": 0.8657,
+          "support": 31
+        },
+        "red_soil": {
+          "precision": 0.9189,
+          "recall": 0.8947,
+          "f1": 0.9067,
+          "support": 38
+        },
+        "sandy_soil": {
+          "precision": 0.6,
+          "recall": 0.75,
+          "f1": 0.6667,
+          "support": 8
+        }
+      },
+      "confusion_matrix": [
+        [
+          29,
+          0,
+          1,
+          3,
+          0,
+          3
+        ],
+        [
+          0,
+          52,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          14,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          29,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          34,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          6
+        ]
+      ],
+      "checkpoint_path": "models\\experiments\\phase_d2\\multiseed\\weighted_focal_seed_123.pth",
+      "checkpoint_sha256": "2c87b29f63c6222b9525be462486678cf1fc4fdc94a23bc5b53c15c6eafdd9ad"
+    },
+    {
+      "loss_type": "weighted_ce",
+      "seed": 2024,
+      "best_epoch": 3,
+      "epochs_run": 10,
+      "training_duration_seconds": 78.55,
+      "test_accuracy": 0.8564,
+      "balanced_accuracy": 0.8153,
+      "macro_f1": 0.809,
+      "weighted_f1": 0.8574,
+      "red_to_laterite_errors": 3,
+      "per_class": {
+        "alluvial_soil": {
+          "precision": 0.9643,
+          "recall": 0.75,
+          "f1": 0.8438,
+          "support": 36
+        },
+        "black_soil": {
+          "precision": 0.9608,
+          "recall": 0.9245,
+          "f1": 0.9423,
+          "support": 53
+        },
+        "clay_soil": {
+          "precision": 0.7059,
+          "recall": 0.8,
+          "f1": 0.75,
+          "support": 15
+        },
+        "laterite_soil": {
+          "precision": 0.7714,
+          "recall": 0.871,
+          "f1": 0.8182,
+          "support": 31
+        },
+        "red_soil": {
+          "precision": 0.8333,
+          "recall": 0.9211,
+          "f1": 0.875,
+          "support": 38
+        },
+        "sandy_soil": {
+          "precision": 0.625,
+          "recall": 0.625,
+          "f1": 0.625,
+          "support": 8
+        }
+      },
+      "confusion_matrix": [
+        [
+          27,
+          2,
+          2,
+          3,
+          0,
+          2
+        ],
+        [
+          0,
+          49,
+          3,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          12,
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          27,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          35,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          2,
+          5
+        ]
+      ],
+      "checkpoint_path": "models\\experiments\\phase_d2\\multiseed\\weighted_ce_seed_2024.pth",
+      "checkpoint_sha256": "2447359ac039447bfad47f4c8fb7d11f5380d03b8f80bab711be8194504ced5c"
+    },
+    {
+      "loss_type": "weighted_focal",
+      "seed": 2024,
+      "best_epoch": 2,
+      "epochs_run": 9,
+      "training_duration_seconds": 70.9,
+      "test_accuracy": 0.8619,
+      "balanced_accuracy": 0.8246,
+      "macro_f1": 0.8251,
+      "weighted_f1": 0.8606,
+      "red_to_laterite_errors": 5,
+      "per_class": {
+        "alluvial_soil": {
+          "precision": 0.8966,
+          "recall": 0.7222,
+          "f1": 0.8,
+          "support": 36
+        },
+        "black_soil": {
+          "precision": 0.9444,
+          "recall": 0.9623,
+          "f1": 0.9533,
+          "support": 53
+        },
+        "clay_soil": {
+          "precision": 0.8125,
+          "recall": 0.8667,
+          "f1": 0.8387,
+          "support": 15
+        },
+        "laterite_soil": {
+          "precision": 0.7568,
+          "recall": 0.9032,
+          "f1": 0.8235,
+          "support": 31
+        },
+        "red_soil": {
+          "precision": 0.8684,
+          "recall": 0.8684,
+          "f1": 0.8684,
+          "support": 38
+        },
+        "sandy_soil": {
+          "precision": 0.7143,
+          "recall": 0.625,
+          "f1": 0.6667,
+          "support": 8
+        }
+      },
+      "confusion_matrix": [
+        [
+          26,
+          2,
+          2,
+          4,
+          0,
+          2
+        ],
+        [
+          1,
+          51,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          13,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          28,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          5,
+          33,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          2,
+          5
+        ]
+      ],
+      "checkpoint_path": "models\\experiments\\phase_d2\\multiseed\\weighted_focal_seed_2024.pth",
+      "checkpoint_sha256": "007655835b167831dc3bd6811e5751f9ad0269d0e6704ca49674c75a886fd6de"
+    },
+    {
+      "loss_type": "weighted_ce",
+      "seed": 3407,
+      "best_epoch": 6,
+      "epochs_run": 13,
+      "training_duration_seconds": 102.33,
+      "test_accuracy": 0.8895,
+      "balanced_accuracy": 0.8687,
+      "macro_f1": 0.8575,
+      "weighted_f1": 0.8907,
+      "red_to_laterite_errors": 4,
+      "per_class": {
+        "alluvial_soil": {
+          "precision": 0.9677,
+          "recall": 0.8333,
+          "f1": 0.8955,
+          "support": 36
+        },
+        "black_soil": {
+          "precision": 0.9808,
+          "recall": 0.9623,
+          "f1": 0.9714,
+          "support": 53
+        },
+        "clay_soil": {
+          "precision": 0.8235,
+          "recall": 0.9333,
+          "f1": 0.875,
+          "support": 15
+        },
+        "laterite_soil": {
+          "precision": 0.8125,
+          "recall": 0.8387,
+          "f1": 0.8254,
+          "support": 31
+        },
+        "red_soil": {
+          "precision": 0.85,
+          "recall": 0.8947,
+          "f1": 0.8718,
+          "support": 38
+        },
+        "sandy_soil": {
+          "precision": 0.6667,
+          "recall": 0.75,
+          "f1": 0.7059,
+          "support": 8
+        }
+      },
+      "confusion_matrix": [
+        [
+          30,
+          1,
+          1,
+          2,
+          0,
+          2
+        ],
+        [
+          0,
+          51,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          14,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          26,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          34,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          6
+        ]
+      ],
+      "checkpoint_path": "models\\experiments\\phase_d2\\multiseed\\weighted_ce_seed_3407.pth",
+      "checkpoint_sha256": "18051c5f27ec52aecdf0b7e7733bf207878c9d47ec928dfb90c04f4a2855660a"
+    },
+    {
+      "loss_type": "weighted_focal",
+      "seed": 3407,
+      "best_epoch": 6,
+      "epochs_run": 13,
+      "training_duration_seconds": 102.39,
+      "test_accuracy": 0.895,
+      "balanced_accuracy": 0.8763,
+      "macro_f1": 0.8595,
+      "weighted_f1": 0.8969,
+      "red_to_laterite_errors": 4,
+      "per_class": {
+        "alluvial_soil": {
+          "precision": 0.9677,
+          "recall": 0.8333,
+          "f1": 0.8955,
+          "support": 36
+        },
+        "black_soil": {
+          "precision": 0.9804,
+          "recall": 0.9434,
+          "f1": 0.9615,
+          "support": 53
+        },
+        "clay_soil": {
+          "precision": 0.8235,
+          "recall": 0.9333,
+          "f1": 0.875,
+          "support": 15
+        },
+        "laterite_soil": {
+          "precision": 0.8485,
+          "recall": 0.9032,
+          "f1": 0.875,
+          "support": 31
+        },
+        "red_soil": {
+          "precision": 0.8718,
+          "recall": 0.8947,
+          "f1": 0.8831,
+          "support": 38
+        },
+        "sandy_soil": {
+          "precision": 0.6,
+          "recall": 0.75,
+          "f1": 0.6667,
+          "support": 8
+        }
+      },
+      "confusion_matrix": [
+        [
+          30,
+          1,
+          1,
+          1,
+          0,
+          3
+        ],
+        [
+          1,
+          50,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          14,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          28,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          34,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          6
+        ]
+      ],
+      "checkpoint_path": "models\\experiments\\phase_d2\\multiseed\\weighted_focal_seed_3407.pth",
+      "checkpoint_sha256": "9fcf53dff7c7f4b35943ace44be8e8882e884b82fa1306295327f6e25a94f104"
+    },
+    {
+      "loss_type": "weighted_ce",
+      "seed": 7777,
+      "best_epoch": 6,
+      "epochs_run": 13,
+      "training_duration_seconds": 102.29,
+      "test_accuracy": 0.9061,
+      "balanced_accuracy": 0.8889,
+      "macro_f1": 0.8763,
+      "weighted_f1": 0.9069,
+      "red_to_laterite_errors": 2,
+      "per_class": {
+        "alluvial_soil": {
+          "precision": 0.9118,
+          "recall": 0.8611,
+          "f1": 0.8857,
+          "support": 36
+        },
+        "black_soil": {
+          "precision": 1.0,
+          "recall": 0.9623,
+          "f1": 0.9808,
+          "support": 53
+        },
+        "clay_soil": {
+          "precision": 0.7895,
+          "recall": 1.0,
+          "f1": 0.8824,
+          "support": 15
+        },
+        "laterite_soil": {
+          "precision": 0.8125,
+          "recall": 0.8387,
+          "f1": 0.8254,
+          "support": 31
+        },
+        "red_soil": {
+          "precision": 0.9459,
+          "recall": 0.9211,
+          "f1": 0.9333,
+          "support": 38
+        },
+        "sandy_soil": {
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1": 0.75,
+          "support": 8
+        }
+      },
+      "confusion_matrix": [
+        [
+          31,
+          0,
+          2,
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          51,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          15,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          26,
+          2,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          2,
+          35,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          6
+        ]
+      ],
+      "checkpoint_path": "models\\experiments\\phase_d2\\multiseed\\weighted_ce_seed_7777.pth",
+      "checkpoint_sha256": "980f8ef812e0c74dd3b5cc3a1b8bf2b0f7af7aa35f01d537f0e90b06e58cedfb"
+    },
+    {
+      "loss_type": "weighted_focal",
+      "seed": 7777,
+      "best_epoch": 6,
+      "epochs_run": 13,
+      "training_duration_seconds": 102.49,
+      "test_accuracy": 0.8785,
+      "balanced_accuracy": 0.8677,
+      "macro_f1": 0.854,
+      "weighted_f1": 0.8807,
+      "red_to_laterite_errors": 6,
+      "per_class": {
+        "alluvial_soil": {
+          "precision": 0.9091,
+          "recall": 0.8333,
+          "f1": 0.8696,
+          "support": 36
+        },
+        "black_soil": {
+          "precision": 1.0,
+          "recall": 0.9623,
+          "f1": 0.9808,
+          "support": 53
+        },
+        "clay_soil": {
+          "precision": 0.6818,
+          "recall": 1.0,
+          "f1": 0.8108,
+          "support": 15
+        },
+        "laterite_soil": {
+          "precision": 0.75,
+          "recall": 0.871,
+          "f1": 0.806,
+          "support": 31
+        },
+        "red_soil": {
+          "precision": 0.9375,
+          "recall": 0.7895,
+          "f1": 0.8571,
+          "support": 38
+        },
+        "sandy_soil": {
+          "precision": 0.8571,
+          "recall": 0.75,
+          "f1": 0.8,
+          "support": 8
+        }
+      },
+      "confusion_matrix": [
+        [
+          30,
+          0,
+          4,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          51,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          15,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          27,
+          2,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          6,
+          30,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          6
+        ]
+      ],
+      "checkpoint_path": "models\\experiments\\phase_d2\\multiseed\\weighted_focal_seed_7777.pth",
+      "checkpoint_sha256": "1f501df2ea998f04fadfd7eab71ec75d773834633cf9d587b4719d2f5a955e8a"
+    }
+  ],
+  "aggregate": {
+    "weighted_ce": {
+      "test_accuracy": {
+        "mean": 0.8895,
+        "std": 0.0237,
+        "ci95_low": 0.86,
+        "ci95_high": 0.919
+      },
+      "balanced_accuracy": {
+        "mean": 0.8663,
+        "std": 0.0308,
+        "ci95_low": 0.8282,
+        "ci95_high": 0.9045
+      },
+      "macro_f1": {
+        "mean": 0.8549,
+        "std": 0.0307,
+        "ci95_low": 0.8168,
+        "ci95_high": 0.893
+      },
+      "weighted_f1": {
+        "mean": 0.8911,
+        "std": 0.0238,
+        "ci95_low": 0.8615,
+        "ci95_high": 0.9206
+      },
+      "laterite_f1": {
+        "mean": 0.8185,
+        "std": 0.0108,
+        "ci95_low": 0.8051,
+        "ci95_high": 0.8319
+      },
+      "laterite_precision": {
+        "mean": 0.7742,
+        "std": 0.04,
+        "ci95_low": 0.7245,
+        "ci95_high": 0.8239
+      },
+      "sandy_f1": {
+        "mean": 0.6925,
+        "std": 0.0614,
+        "ci95_low": 0.6163,
+        "ci95_high": 0.7687
+      },
+      "sandy_precision": {
+        "mean": 0.6674,
+        "std": 0.087,
+        "ci95_low": 0.5594,
+        "ci95_high": 0.7755
+      },
+      "red_to_laterite_errors": {
+        "mean": 4.2,
+        "std": 1.9235,
+        "ci95_low": 1.8116,
+        "ci95_high": 6.5884
+      }
+    },
+    "weighted_focal": {
+      "test_accuracy": {
+        "mean": 0.8928,
+        "std": 0.0236,
+        "ci95_low": 0.8635,
+        "ci95_high": 0.9222
+      },
+      "balanced_accuracy": {
+        "mean": 0.8701,
+        "std": 0.0278,
+        "ci95_low": 0.8355,
+        "ci95_high": 0.9047
+      },
+      "macro_f1": {
+        "mean": 0.8577,
+        "std": 0.021,
+        "ci95_low": 0.8317,
+        "ci95_high": 0.8838
+      },
+      "weighted_f1": {
+        "mean": 0.8943,
+        "std": 0.0249,
+        "ci95_low": 0.8634,
+        "ci95_high": 0.9252
+      },
+      "laterite_f1": {
+        "mean": 0.8498,
+        "std": 0.0329,
+        "ci95_low": 0.8089,
+        "ci95_high": 0.8907
+      },
+      "laterite_precision": {
+        "mean": 0.7979,
+        "std": 0.0434,
+        "ci95_low": 0.744,
+        "ci95_high": 0.8518
+      },
+      "sandy_f1": {
+        "mean": 0.6934,
+        "std": 0.0596,
+        "ci95_low": 0.6193,
+        "ci95_high": 0.7674
+      },
+      "sandy_precision": {
+        "mean": 0.6743,
+        "std": 0.1136,
+        "ci95_low": 0.5333,
+        "ci95_high": 0.8153
+      },
+      "red_to_laterite_errors": {
+        "mean": 4.4,
+        "std": 1.1402,
+        "ci95_low": 2.9843,
+        "ci95_high": 5.8157
+      }
+    },
+    "paired_diff_focal_minus_ce": {
+      "test_accuracy": {
+        "per_seed": {
+          "42": 0.0056,
+          "123": 0.0276,
+          "2024": 0.0055,
+          "3407": 0.0055,
+          "7777": -0.0276
+        },
+        "mean": 0.0033,
+        "std": 0.0198,
+        "ci95_low": -0.0212,
+        "ci95_high": 0.0278
+      },
+      "balanced_accuracy": {
+        "per_seed": {
+          "42": 0.0064,
+          "123": 0.0167,
+          "2024": 0.0093,
+          "3407": 0.0076,
+          "7777": -0.0212
+        },
+        "mean": 0.0038,
+        "std": 0.0145,
+        "ci95_low": -0.0143,
+        "ci95_high": 0.0218
+      },
+      "macro_f1": {
+        "per_seed": {
+          "42": -0.0063,
+          "123": 0.0245,
+          "2024": 0.0161,
+          "3407": 0.002,
+          "7777": -0.0223
+        },
+        "mean": 0.0028,
+        "std": 0.0184,
+        "ci95_low": -0.0201,
+        "ci95_high": 0.0257
+      },
+      "weighted_f1": {
+        "per_seed": {
+          "42": 0.0064,
+          "123": 0.0264,
+          "2024": 0.0032,
+          "3407": 0.0062,
+          "7777": -0.0262
+        },
+        "mean": 0.0032,
+        "std": 0.0189,
+        "ci95_low": -0.0202,
+        "ci95_high": 0.0266
+      },
+      "laterite_f1": {
+        "per_seed": {
+          "42": 0.0553,
+          "123": 0.0657,
+          "2024": 0.0053,
+          "3407": 0.0496,
+          "7777": -0.0194
+        },
+        "mean": 0.0313,
+        "std": 0.0365,
+        "ci95_low": -0.0141,
+        "ci95_high": 0.0767
+      },
+      "laterite_precision": {
+        "per_seed": {
+          "42": 0.0718,
+          "123": 0.0877,
+          "2024": -0.0146,
+          "3407": 0.036,
+          "7777": -0.0625
+        },
+        "mean": 0.0237,
+        "std": 0.0622,
+        "ci95_low": -0.0535,
+        "ci95_high": 0.1009
+      },
+      "sandy_f1": {
+        "per_seed": {
+          "42": -0.0833,
+          "123": 0.0351,
+          "2024": 0.0417,
+          "3407": -0.0392,
+          "7777": 0.05
+        },
+        "mean": 0.0009,
+        "std": 0.059,
+        "ci95_low": -0.0724,
+        "ci95_high": 0.0742
+      },
+      "sandy_precision": {
+        "per_seed": {
+          "42": -0.15,
+          "123": 0.0545,
+          "2024": 0.0893,
+          "3407": -0.0667,
+          "7777": 0.1071
+        },
+        "mean": 0.0068,
+        "std": 0.1108,
+        "ci95_low": -0.1308,
+        "ci95_high": 0.1444
+      },
+      "red_to_laterite_errors": {
+        "per_seed": {
+          "42": -2.0,
+          "123": -3.0,
+          "2024": 2.0,
+          "3407": 0.0,
+          "7777": 4.0
+        },
+        "mean": 0.2,
+        "std": 2.8636,
+        "ci95_low": -3.3556,
+        "ci95_high": 3.7556
+      }
+    }
+  }
+}

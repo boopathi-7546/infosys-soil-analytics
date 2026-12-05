@@ -1,0 +1,134 @@
+{
+  "experiment": "phase_d2_2_clean_baseline",
+  "dataset": "data\\processed\\phase_d2_clean",
+  "split_sizes": {
+    "train": 843,
+    "val": 181,
+    "test": 181
+  },
+  "software": {
+    "torch": "2.14.1+cu130",
+    "torchvision": "0.29.1+cu130",
+    "sklearn": "1.9.1",
+    "device": "cuda"
+  },
+  "hyperparameters": {
+    "architecture": "efficientnet_b0",
+    "weights": "EfficientNet_B0_Weights.IMAGENET1K_V1",
+    "loss": "Weighted CrossEntropyLoss (no focal loss)",
+    "optimizer": "AdamW",
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "scheduler": "ReduceLROnPlateau(factor=0.5, patience=3)",
+    "batch_size": 32,
+    "max_epochs": 30,
+    "early_stopping_patience": 7,
+    "seed": 42
+  },
+  "best_epoch": 6,
+  "epochs_run": 13,
+  "training_duration_seconds": 155.07,
+  "test_loss": 0.3565,
+  "test_accuracy": 0.9171,
+  "balanced_accuracy": 0.8921,
+  "macro_avg": {
+    "precision": 0.8874,
+    "recall": 0.8921,
+    "f1": 0.8877
+  },
+  "weighted_avg": {
+    "precision": 0.9256,
+    "recall": 0.9171,
+    "f1": 0.9191
+  },
+  "per_class": {
+    "alluvial_soil": {
+      "precision": 0.9429,
+      "recall": 0.9167,
+      "f1": 0.9296,
+      "support": 36
+    },
+    "black_soil": {
+      "precision": 1.0,
+      "recall": 0.9811,
+      "f1": 0.9905,
+      "support": 53
+    },
+    "clay_soil": {
+      "precision": 0.875,
+      "recall": 0.9333,
+      "f1": 0.9032,
+      "support": 15
+    },
+    "laterite_soil": {
+      "precision": 0.7568,
+      "recall": 0.9032,
+      "f1": 0.8235,
+      "support": 31
+    },
+    "red_soil": {
+      "precision": 1.0,
+      "recall": 0.8684,
+      "f1": 0.9296,
+      "support": 38
+    },
+    "sandy_soil": {
+      "precision": 0.75,
+      "recall": 0.75,
+      "f1": 0.75,
+      "support": 8
+    }
+  },
+  "confusion_matrix": [
+    [
+      33,
+      0,
+      1,
+      1,
+      0,
+      1
+    ],
+    [
+      0,
+      52,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      14,
+      1,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0,
+      28,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      5,
+      33,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      2,
+      0,
+      6
+    ]
+  ],
+  "checkpoint_path": "models\\experiments\\phase_d2\\clean_baseline_efficientnet_b0.pth",
+  "checkpoint_sha256": "9392a9fffd9a500359c323c3777582e52a304da43dc009644ceaddfb923eb605"
+}
