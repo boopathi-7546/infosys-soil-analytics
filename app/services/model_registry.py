@@ -155,5 +155,17 @@ def get_model_registry() -> dict[str, dict[str, Any]]:
             },
             "limitations": "Trained on Canadian Ontario Topsoil (OTSP) distribution; cross-state Indian external validation yields Macro-F1 0.2639-0.4179 (LORO 0.18-0.45 for P/K). Use with regional calibration disclaimer.",
         },
+        "late_fusion": {
+            "model_name": "late_fusion",
+            "version": "deterministic_late_fusion_v1.0",
+            "architecture": "Deterministic Rule-Based Late Fusion (Visual EfficientNet-B0 + Soil-Test Health & Advisory + Optional OTSP XGBoost NPK)",
+            "dataset": "No joint neural training required (combines validated single-modal branches)",
+            "dataset_version": "N/A",
+            "training_date": "2026-12-05",
+            "status": "active_rule_based",
+            "checkpoint_path": None,
+            "metrics": {},
+            "limitations": "Combines optical soil classification and recorded soil-test metrics deterministically; never fabricates unmeasured NPK/pH. Distinct from untrained HybridSoilFusionNet.",
+        },
     }
 

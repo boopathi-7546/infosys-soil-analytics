@@ -293,3 +293,33 @@ class PredictionHistoryItem(BaseModel):
     probabilities: dict[str, float]
     model_version: str | None = None
     best_epoch: int | None = None
+
+
+# ---------------------------------------------------------------------------
+# Unified Analysis Schemas
+# ---------------------------------------------------------------------------
+class UnifiedAnalyzeIn(BaseModel):
+    image_id: int | None = None
+    soil_test_id: int | None = None
+    nitrogen: float | None = Field(default=None, ge=0, le=5000)
+    phosphorus: float | None = Field(default=None, ge=0, le=5000)
+    potassium: float | None = Field(default=None, ge=0, le=5000)
+    ph: float | None = Field(default=None, ge=0, le=14)
+    organic_matter: float | None = Field(default=None, ge=0, le=100)
+    moisture: float | None = Field(default=None, ge=0, le=100)
+    electrical_conductivity: float | None = Field(default=None, ge=0, le=50)
+    crop_type: str | None = None
+    region: str | None = None
+
+
+class UnifiedAnalyzeOut(BaseModel):
+    field_id: int | None = None
+    image_id: int | None = None
+    soil_test_id: int | None = None
+    fusion_mode: str
+    hybrid_neural_fusion_status: str
+    cnn_prediction: dict[str, Any] | None = None
+    soil_health: dict[str, Any] | None = None
+    npk_xgboost: dict[str, Any] | None = None
+    late_fusion: dict[str, Any]
+    limitations: str

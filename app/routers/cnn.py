@@ -129,6 +129,11 @@ def get_ml_capabilities():
     else:
         blocked["hybrid_fusion_model"] = reg["hybrid_fusion"]["limitations"]
 
+    active["late_fusion"] = {
+        "endpoint": "/api/analyze",
+        **reg["late_fusion"],
+    }
+
     if reg["degradation_forecaster"]["status"] == "trained_and_validated":
         active["ml_degradation_forecast"] = {
             "endpoint": "/api/ml/predict-degradation-risk",
