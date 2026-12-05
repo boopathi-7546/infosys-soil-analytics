@@ -74,10 +74,12 @@ GOOGLE_CLIENT_SECRET=<optional_google_oauth_client_secret>
 
 | Capability | Endpoint / Service | Maturity | Notes |
 |---|---|---|---|
-| **Soil Type CNN + Grad-CAM** | `POST /api/images/{id}/predict`, `GET /api/images/{id}/gradcam` | Demonstration / Active | EfficientNet-B0 (`models/soil_classifier/best_model.pth`) |
+| **Soil Type CNN + Grad-CAM** | `POST /api/images/{id}/predict`, `GET /api/images/{id}/gradcam` | Active (Clean Split v2.0) | EfficientNet-B0 (`seed=42`, `91.71%` test acc on `phase_d2_clean`, 5-seed mean `88.95% ± 2.37%`; `sandy_soil n=8`) |
+| **Unified Late-Fusion Analysis** | `POST /api/analyze` | `active_rule_based` | Combines CNN soil type + soil-test health/advisory + optional XGBoost NPK without fabricating missing lab values |
+| **Soil Texture CNN** | `POST /api/images/{id}/predict-texture` | Demonstration | Parent-grouped `StratifiedGroupKFold` (`90.24%` test acc, `0.9093` Macro-F1, `0` parent overlap) |
 | **Rule-Based NPK Deficiency** | `POST /api/ml/predict-nutrient-deficiency` | `rule_based` (**Primary**) | Uses cited USDA NRCS / FAO / ICAR thresholds (`mg/kg` / `ppm`); rejects unsupported units (`HTTP 422`) |
 | **XGBoost NPK Deficiency + SHAP** | `POST /api/ml/predict-nutrient-deficiency-xgb` | `experimental_ml` | Separate N, P, K `XGBClassifier` bundles (`models/npk_deficiency_xgboost/`) trained on Ontario `OTSP` (`n=1,511`) without target leakage |
-| **Soil Texture / Maize Deficiency / Degradation / Fusion** | `app/routers/ml_models.py` | Demonstration / Experimental | Clearly labelled in API & UI; hybrid fusion awaits genuine paired field records |
+| **Maize Leaf Deficiency / Rice Fertility / Degradation / Fusion** | `app/routers/ml_models.py` | Demonstration / Experimental | Explicitly labelled with empirical caveats (`26.25%` Rice demo, `0.6788` Degradation); `HybridSoilFusionNet` remains `architecture_ready_untrained` |
 
 ### Important NPK Model Limitations
 - The active XGBoost NPK models are **validated within Ontario (`OTSP`) only** (`N Macro-F1 = 0.788`, `P = 0.567`, `K = 0.651` on 101 held-out farms).
@@ -108,4 +110,5 @@ Reproducibility scripts (run after downloading datasets into `data/external/npk_
 .\venv\Scripts\python.exe -m pytest -q
 ```
 
-- **Latest verified result on the project environment:** `183 passed, 4 warnings` *(observed on Windows Python 3.11.9 with SQLite isolated test fixtures via `tests/conftest.py`; results on other machines depend on local dependency installation)*.
+- **Latest verified result on the project environment:** `221 passed, 42 warnings` *(observed on Windows Python 3.11.9 with SQLite isolated test fixtures via `tests/conftest.py`; results on other machines depend on local dependency installation)*.
+- **Consolidated Weeks 1–4 Report:** See [`docs/WEEKS_1_4_CONSOLIDATED_REPORT.md`](docs/WEEKS_1_4_CONSOLIDATED_REPORT.md) (historical phase reports are archived in `docs/archive/`).
