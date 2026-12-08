@@ -95,7 +95,9 @@ GOOGLE_CLIENT_SECRET=<optional_google_oauth_client_secret>
 
 ## Verified Datasets, Licences & Reproducibility
 
-Original external datasets are excluded from Git via `.gitignore` (`data/external/`). Verified public CC BY 4.0 datasets used for NPK auditing & training:
+Original external datasets are excluded from Git via `.gitignore` (`data/external/`).
+- **Soil Image Corpus (`data/raw`, `1,355` raw images):** Includes `900` images from *Soil Classification Research Dataset (Phantom-fs / Sheth et al. 2025)* licensed **`CC BY-NC 4.0` (non-commercial research/educational use only)**, `395` Kaggle (`CC0`) images, and `60` Wikimedia Commons (`CC BY-SA 4.0` / `CC BY` / Public Domain) `sandy_soil` images.
+- **Verified public `CC BY 4.0` datasets used for NPK auditing & training:**
 
 1. **Ontario Topsoil Sampling Project (OTSP)** — OMAFA, Zenodo `10.5281/zenodo.22681515` (`CC BY 4.0`, `n = 1,511` across `504` farms).
 2. **AgriNet** — ICAR–IVRI KVK Bareilly, Mendeley `10.17632/c7tr9j78td.1` (`CC BY 4.0`, `n = 257`).

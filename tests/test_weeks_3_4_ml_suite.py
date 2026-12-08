@@ -149,6 +149,25 @@ def test_soil_texture_endpoint_and_isolation(client):
         assert client.post(f"/api/images/{img_a}/predict-texture", headers=farmer_a["headers"]).status_code == 503
 
 
+def test_soil_classifier_temperature_scaling_probabilities_sum_to_one(client):
+    """Calibrated SoilClassifier endpoint output probabilities must sum to 1.0."""
+    farmer = _register_farmer(client, "Calib Farmer", "calib@example.com")
+    field_id = client.post("/api/fields", json={"name": "Calib Plot"}, headers=farmer["headers"]).json()["id"]
+    img_id = client.post(
+        f"/api/fields/{field_id}/images",
+        files={"file": ("soil_cal.jpg", _make_jpeg_bytes(303), "image/jpeg")},
+        headers=farmer["headers"],
+    ).json()["image"]["id"]
+
+    res = client.post(f"/api/images/{img_id}/predict", headers=farmer["headers"])
+    assert res.status_code == 200, res.text
+    body = res.json()
+    probs = body["prediction"]["probabilities"]
+    assert abs(sum(probs.values()) - 1.0) < 1e-2
+    from app.services.soil_classifier import get_soil_classifier
+    assert get_soil_classifier().temperature == pytest.approx(0.991, abs=1e-4)
+
+
 def test_structured_nutrient_ml_and_shap_endpoint(client):
     """XGBoost nutrient fertility endpoint returns TreeExplainer SHAP contributions and enforces auth."""
     farmer = _register_farmer(client, "Nutrient ML Farmer", "nutml@example.com")

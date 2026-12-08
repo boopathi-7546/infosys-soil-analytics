@@ -23,7 +23,7 @@ Weeks 1–4 deliverables for **SoilSense AI** have been completed, audited, and 
 ### 2.1 Primary Soil Image Corpus (`data/sources.csv`)
 | Source | Licence | Classes | Raw Images |
 |---|---|---|---:|
-| Soil Classification Research Dataset (Phantom-fs / Sheth et al. 2025) | `CC BY-NC 4.0` | `alluvial_soil`, `black_soil`, `laterite_soil`, `red_soil` | `900` |
+| Soil Classification Research Dataset (Phantom-fs / Sheth et al. 2025) | `CC BY-NC 4.0` (**non-commercial only**) | `alluvial_soil`, `black_soil`, `laterite_soil`, `red_soil` | `900` |
 | Soil Classification Dataset (Kaggle / Prasansha Satpathy) | `CC0: Public Domain` | `black_soil`, `red_soil`, `alluvial_soil`, `clay_soil` | `395` |
 | Wikimedia Commons Soil Pedology Archive | `CC BY-SA 4.0` / `CC BY` / Public Domain | `sandy_soil` | `60` |
 | **Total Verified Raw Soil Images** | — | **6 classes** | **`1,355`** |

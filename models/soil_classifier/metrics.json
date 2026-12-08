@@ -5,6 +5,18 @@
   "selection_criterion": "highest validation accuracy across 5 multiseed weighted_ce runs (val_acc=0.917127, val_macro_f1=0.894053)",
   "val_accuracy": 0.9171270718232044,
   "val_macro_f1": 0.8940527389923915,
+  "temperature": 0.991,
+  "tta_mode": "none",
+  "calibration": {
+    "method": "temperature_scaling_val_only",
+    "temperature": 0.991,
+    "val_log_loss_before": 0.3283,
+    "val_log_loss_after": 0.3282,
+    "val_ece_15_before": 0.0617,
+    "val_ece_15_after": 0.0575,
+    "test_ece_15_before": 0.0463,
+    "test_ece_15_after": 0.0455
+  },
   "test_loss": 0.335232049720722,
   "accuracy": 0.9171270718232044,
   "balanced_accuracy": 0.8921298224258151,
