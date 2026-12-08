@@ -36,3 +36,4 @@ MAX_PIXELS = 50_000_000             # decompression-bomb guard
 BLUR_THRESHOLD = 60.0               # Laplacian variance below this -> "blurry" warning
 JPEG_QUALITY = 90
 MODEL_INPUT_SIZE = 224              # CNN input size used by preprocessing
+ANALYSIS_CNN_CONFIDENCE_THRESHOLD = float(os.getenv("ANALYSIS_CNN_CONFIDENCE_THRESHOLD", "0.60"))

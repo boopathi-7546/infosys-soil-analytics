@@ -111,14 +111,20 @@ def get_model_registry() -> dict[str, dict[str, Any]]:
         "hybrid_fusion": {
             "model_name": "hybrid_fusion",
             "version": fusion_meta.get("model_version", "hybrid_fusion_v1.0"),
-            "architecture": "EfficientNet-B0 (1280-D frozen backbone) + Tabular MLP Encoder -> Fusion Head",
-            "dataset": fusion_meta.get("dataset", "None (blocked: 0 real paired image + soil-test records)"),
+            "architecture": fusion_meta.get(
+                "architecture",
+                "HybridSoilFusionNet (ml/train_fusion_model.py, 6 lab features) & HybridNPKFusionNet (ml/hybrid_npk_fusion.py, separate N/P/K heads, pilot/infra only)",
+            ),
+            "dataset": fusion_meta.get("dataset", "None (blocked: 0 laboratory_verified paired image + soil_test records)"),
             "dataset_version": fusion_meta.get("dataset_version", "N/A"),
             "training_date": fusion_meta.get("training_date"),
             "status": "trained_and_validated" if fusion_ckpt.is_file() else "architecture_ready_untrained",
             "checkpoint_path": "models/hybrid_fusion/best_model.pth",
             "metrics": fusion_meta.get("metrics", {}),
-            "limitations": "Training is pending genuine paired soil-image and soil-test records with shared ground-truth labels.",
+            "limitations": fusion_meta.get(
+                "limitations",
+                "HybridSoilFusionNet is registered but untrained (pending genuine paired image+lab records; 0 laboratory_verified pairs); HybridNPKFusionNet is used only for the controlled NPK-50 pilot and explainability infrastructure tests, not in production; live /api/analyze uses rule-based decision-level (late) fusion.",
+            ),
         },
         "degradation_forecaster": {
             "model_name": "degradation_forecaster",

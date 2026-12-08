@@ -42,6 +42,10 @@ class TestPhaseC2LeakageAndIsolation:
             PUNE_EXCLUDED,
         )
 
+    @pytest.mark.skipif(
+        not Path("data/external/npk_verified/pune_shc_prepared.csv").is_file(),
+        reason="Gitignored external dataset data/external/npk_verified/pune_shc_prepared.csv not present",
+    )
     def test_pune_group_kfold_separates_regions(self):
         df_pune = pd.read_csv("data/external/npk_verified/pune_shc_prepared.csv")
         gkf = GroupKFold(n_splits=5)
@@ -61,6 +65,13 @@ class TestPhaseC2LeakageAndIsolation:
         assert pytest.approx(scaler.mean_[0], abs=1e-6) == 3.0
         assert prep.transform(X_test)[0, 0] > 100.0
 
+    @pytest.mark.skipif(
+        not (
+            Path("data/external/npk_verified/agrinet_prepared.csv").is_file()
+            and Path("data/external/npk_verified/pune_shc_prepared.csv").is_file()
+        ),
+        reason="Gitignored external datasets data/external/npk_verified/{agrinet,pune_shc}_prepared.csv not present",
+    )
     def test_reproducibility_and_oof_completeness_and_isolation(self, tmp_path: Path):
         models_dir_1 = tmp_path / "m1"
         reports_dir_1 = tmp_path / "r1"

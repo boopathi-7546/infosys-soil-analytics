@@ -2580,6 +2580,7 @@ window.runImageSecondaryMl = async function(imageId, mode) {
           </div>
         </div>
         <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">Model: <code>${escHtml(res.model_version || '')}</code></div>
+        ${mode === 'deficiency' ? '<div style="font-size:11px; color:#92400E; font-weight:600; margin-top:4px;">Plant leaf photo only (model trained on maize leaf images, not soil photos).</div>' : ''}
         <div style="font-size:11px; color:#92400E; margin-top:4px;">${escHtml(res.disclaimer || '')}</div>
       </div>
     `;
@@ -2697,6 +2698,9 @@ function renderPredictionModalContent(p) {
               <button type="button" class="btn btn-outline btn-sm" onclick="window.runImageSecondaryMl(${Number(p.image_id)}, 'deficiency')">
                 🌿 Detect Visible Plant Deficiency
               </button>
+            </div>
+            <div style="font-size:11px; color:#92400E; margin-bottom:6px;">
+              Plant leaf photo only (model trained on maize leaf images, not soil photos).
             </div>
             <div id="predModalSecondaryMlBox"></div>
           </div>

@@ -1,8 +1,9 @@
 {
   "model_name": "hybrid_fusion",
   "model_version": "hybrid_fusion_v1.0",
-  "architecture": "EfficientNet-B0 (1280-D frozen backbone) + Tabular MLP Encoder -> Fusion Head",
+  "architecture": "HybridSoilFusionNet (ml/train_fusion_model.py, 6 lab features, EfficientNet-B0 1280-D + Tabular MLP) and HybridNPKFusionNet (ml/hybrid_npk_fusion.py, separate N/P/K heads, controlled NPK-50 pilot & explainability infra only)",
   "status": "architecture_ready_untrained",
+  "production_substitute": "decision-level late fusion (POST /api/analyze via app/services/analysis.py)",
   "tabular_features": [
     "nitrogen",
     "phosphorus",
@@ -11,7 +12,7 @@
     "organic_matter",
     "moisture"
   ],
-  "dataset": "None (blocked: 0 paired image + soil_test records with ground-truth labels)",
+  "dataset": "None (blocked: 0 laboratory_verified paired image + soil_test records)",
   "metrics": {},
-  "limitations": "Training requires real co-located (image, soil_test) pairs with verified ground-truth labels."
+  "limitations": "HybridSoilFusionNet is registered but untrained (pending genuine paired image+lab records; 0 laboratory_verified pairs). HybridNPKFusionNet is used only for the controlled NPK-50 pilot and explainability infrastructure tests, not in production. Live /api/analyze uses rule-based decision-level (late) fusion."
 }

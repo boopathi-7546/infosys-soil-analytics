@@ -1,8 +1,8 @@
 # SoilSense AI — Weeks 1–4 Consolidated Technical Report
 
-**Branch:** `weeks-1-4-completion`  
-**Date:** 2026-12-05  
-**Test Suite:** `.\venv\Scripts\python.exe -m pytest -q` -> **221 passed** (`0` failed)
+**Branch:** `weeks-1-4-final`  
+**Date:** 2026-12-08  
+**Test Suite:** `.\venv\Scripts\python.exe -m pytest -q` -> **280 passed, 43 warnings** (`0` failed, `2026-12-08`)
 
 ---
 
@@ -23,7 +23,7 @@ Weeks 1–4 deliverables for **SoilSense AI** have been completed, audited, and 
 ### 2.1 Primary Soil Image Corpus (`data/sources.csv`)
 | Source | Licence | Classes | Raw Images |
 |---|---|---|---:|
-| Soil Classification Research Dataset (Phantom-fs / Sheth et al. 2025) | `CC BY-NC 4.0` | `alluvial_soil`, `black_soil`, `laterite_soil`, `red_soil` | `900` |
+| Soil Classification Research Dataset (Phantom-fs / Sheth et al. 2025) | `CC BY-NC 4.0` (**non-commercial only**) | `alluvial_soil`, `black_soil`, `laterite_soil`, `red_soil` | `900` |
 | Soil Classification Dataset (Kaggle / Prasansha Satpathy) | `CC0: Public Domain` | `black_soil`, `red_soil`, `alluvial_soil`, `clay_soil` | `395` |
 | Wikimedia Commons Soil Pedology Archive | `CC BY-SA 4.0` / `CC BY` / Public Domain | `sandy_soil` | `60` |
 | **Total Verified Raw Soil Images** | — | **6 classes** | **`1,355`** |
@@ -56,6 +56,20 @@ Weeks 1–4 deliverables for **SoilSense AI** have been completed, audited, and 
 
 ---
 
+## 3.1 Fusion Architectures
+- **`HybridSoilFusionNet` (`ml/train_fusion_model.py`):** Multimodal architecture over frozen EfficientNet-B0 1280-D features and six lab features (`nitrogen`, `phosphorus`, `potassium`, `ph`, `organic_matter`, `moisture`). Registered in `models/hybrid_fusion/metadata.json` and `app/services/model_registry.py` as `architecture_ready_untrained` because `0` laboratory-verified paired records exist.
+- **`HybridNPKFusionNet` (`ml/hybrid_npk_fusion.py`):** Multi-task network with separate N, P, and K heads, used only for the controlled NPK-50 pilot and explainability infrastructure tests, **not in production**.
+- **Live `/api/analyze` (`app/services/analysis.py`):** Uses deterministic rule-based **decision-level (late) fusion** combining visual soil CNN predictions, structured soil-test scoring/advisory, and optional OTSP XGBoost NPK without fabricating unmeasured lab values.
+
+---
+
+## 3.2 Hybrid Fusion Status & LUCAS 2018 Rejection
+
+- **Hybrid fusion status:** **decision-level late fusion; joint model pending verified data.** A read-only audit of the live database (`python -m ml.evaluate_hybrid_fusion`) confirmed `43` images and `33` soil tests (`13` FK-paired, `13` same-field, `11` unit-consistent, **`0` `laboratory_verified`** pairs, `0` eligible for fusion; `2` rejected for `mixed_or_unsupported_units` and `11` for `not_laboratory_verified`). Decision-level late fusion (`POST /api/analyze`) is the delivered substitute, and the one-command readiness gate (`python -m ml.run_hybrid_when_ready`) is built to unlock leakage-safe joint training once at least **`50` `laboratory_verified`, unit-consistent, same-sample pairs from at least `5` distinct farms** are collected via the E7 workflow. No accuracy claim is made for joint hybrid fusion.
+- **Why LUCAS 2018 was rejected:** LUCAS 2018 (`LUCAS_COVER` + `LUCAS 2018 TOPSOIL`) was rejected because `lucas_cover_attr.csv` contains **`0` `F40` bare-soil rows in `2018`** and the laboratory table is ESDAC request-form gated, with European soil units/domain. Cover photos from a different survey year must never be paired with 2018 laboratory rows.
+
+---
+
 ## 4. Reproduction Steps
 
 ```powershell
@@ -80,5 +94,6 @@ Weeks 1–4 deliverables for **SoilSense AI** have been completed, audited, and 
 ## 5. Archived & Supporting Documentation
 
 - [Android Testing Checklist](android_testing_checklist.md)
-- Historical phase audits and intermediate reports have been archived under `docs/archive/`.
+- Historical Weeks 1–4 phase audits and intermediate reports have been archived under `docs/archive/`.
+- Phase E7 / lab-evidence workflow, Docker, and PostgreSQL collection-infrastructure reports are grouped under `docs/archive/week5_plus_infrastructure/` and are **beyond the Weeks 1–4 scope**.
 

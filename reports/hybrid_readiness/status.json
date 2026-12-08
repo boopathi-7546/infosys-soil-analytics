@@ -1,0 +1,38 @@
+{
+  "status": "BLOCKED_INSUFFICIENT_VERIFIED_DATA",
+  "eligible_pairs": 0,
+  "distinct_farms": 0,
+  "min_required_pairs": 50,
+  "min_required_farms": 5,
+  "pair_shortfall": 50,
+  "farm_shortfall": 5,
+  "validation_summary": {
+    "total_rows": 0,
+    "eligible_training_pairs": 0,
+    "verified_pairs": 0,
+    "unverified_pairs": 0,
+    "evidence_approved_pairs": 0,
+    "incomplete_records": 0,
+    "invalid_records": 0,
+    "duplicate_records": 0
+  },
+  "db_audit": {
+    "total_images_in_db": 45,
+    "total_soil_tests_in_db": 34,
+    "fk_paired_count": 14,
+    "same_field_count": 14,
+    "existing_file_count": 14,
+    "unit_consistent_count": 12,
+    "lab_verified_count": 0,
+    "eligible_for_fusion_count": 0,
+    "rejection_reasons": {
+      "mismatched_field": 0,
+      "missing_image_file": 0,
+      "missing_or_nonfinite_lab_values": 0,
+      "mixed_or_unsupported_units": 2,
+      "not_laboratory_verified": 12,
+      "duplicate_soil_test_link": 0
+    }
+  },
+  "exit_code": 2
+}

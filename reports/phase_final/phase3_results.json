@@ -1,0 +1,396 @@
+{
+  "experiment_a": {
+    "n_val": 181,
+    "n_test": 181,
+    "classes": [
+      "alluvial_soil",
+      "black_soil",
+      "clay_soil",
+      "laterite_soil",
+      "red_soil",
+      "sandy_soil"
+    ],
+    "candidates": [
+      {
+        "candidate": "Baseline",
+        "temperature": 1.0,
+        "tta_mode": "none",
+        "val": {
+          "accuracy": 0.9171,
+          "macro_f1": 0.8941,
+          "log_loss": 0.3283,
+          "ece_15": 0.0617
+        },
+        "test": {
+          "accuracy": 0.9171,
+          "macro_f1": 0.8877,
+          "log_loss": 0.3352,
+          "ece_15": 0.0463
+        }
+      },
+      {
+        "candidate": "TTA_hflip",
+        "temperature": 1.0,
+        "tta_mode": "hflip",
+        "val": {
+          "accuracy": 0.9006,
+          "macro_f1": 0.8797,
+          "log_loss": 0.327,
+          "ece_15": 0.0576
+        },
+        "test": {
+          "accuracy": 0.9171,
+          "macro_f1": 0.8942,
+          "log_loss": 0.3284,
+          "ece_15": 0.0394
+        }
+      },
+      {
+        "candidate": "TTA_4view",
+        "temperature": 1.0,
+        "tta_mode": "4view",
+        "val": {
+          "accuracy": 0.9116,
+          "macro_f1": 0.8952,
+          "log_loss": 0.3252,
+          "ece_15": 0.0448
+        },
+        "test": {
+          "accuracy": 0.9116,
+          "macro_f1": 0.872,
+          "log_loss": 0.3209,
+          "ece_15": 0.0432
+        }
+      },
+      {
+        "candidate": "TempScale_only",
+        "temperature": 0.991,
+        "tta_mode": "none",
+        "val": {
+          "accuracy": 0.9171,
+          "macro_f1": 0.8941,
+          "log_loss": 0.3282,
+          "ece_15": 0.0575
+        },
+        "test": {
+          "accuracy": 0.9171,
+          "macro_f1": 0.8877,
+          "log_loss": 0.3352,
+          "ece_15": 0.0455
+        }
+      },
+      {
+        "candidate": "TTA_hflip_TempScale",
+        "temperature": 0.9846,
+        "tta_mode": "hflip",
+        "val": {
+          "accuracy": 0.9006,
+          "macro_f1": 0.8797,
+          "log_loss": 0.3269,
+          "ece_15": 0.0569
+        },
+        "test": {
+          "accuracy": 0.9171,
+          "macro_f1": 0.8942,
+          "log_loss": 0.3285,
+          "ece_15": 0.0371
+        }
+      },
+      {
+        "candidate": "TTA_4view_TempScale",
+        "temperature": 0.9942,
+        "tta_mode": "4view",
+        "val": {
+          "accuracy": 0.9116,
+          "macro_f1": 0.8952,
+          "log_loss": 0.3252,
+          "ece_15": 0.042
+        },
+        "test": {
+          "accuracy": 0.9116,
+          "macro_f1": 0.872,
+          "log_loss": 0.3209,
+          "ece_15": 0.0391
+        }
+      }
+    ],
+    "adopted_candidate": "TempScale_only",
+    "adopted_temperature": 0.991,
+    "adopted_tta_mode": "none",
+    "test_per_class": {
+      "alluvial_soil": {
+        "precision": 0.9428571428571428,
+        "recall": 0.9166666666666666,
+        "f1-score": 0.9295774647887324,
+        "support": 36.0
+      },
+      "black_soil": {
+        "precision": 1.0,
+        "recall": 0.9811320754716981,
+        "f1-score": 0.9904761904761905,
+        "support": 53.0
+      },
+      "clay_soil": {
+        "precision": 0.875,
+        "recall": 0.9333333333333333,
+        "f1-score": 0.9032258064516129,
+        "support": 15.0
+      },
+      "laterite_soil": {
+        "precision": 0.7567567567567568,
+        "recall": 0.9032258064516129,
+        "f1-score": 0.8235294117647058,
+        "support": 31.0
+      },
+      "red_soil": {
+        "precision": 1.0,
+        "recall": 0.868421052631579,
+        "f1-score": 0.9295774647887324,
+        "support": 38.0
+      },
+      "sandy_soil": {
+        "precision": 0.75,
+        "recall": 0.75,
+        "f1-score": 0.75,
+        "support": 8.0
+      },
+      "accuracy": 0.9171270718232044,
+      "macro avg": {
+        "precision": 0.88743564993565,
+        "recall": 0.8921298224258151,
+        "f1-score": 0.887731056378329,
+        "support": 181.0
+      },
+      "weighted avg": {
+        "precision": 0.9255652850956718,
+        "recall": 0.9171270718232044,
+        "f1-score": 0.9191257975198032,
+        "support": 181.0
+      }
+    },
+    "caveat": "sandy_soil test support is n=8; single-sample shifts change recall by +/-12.5 percentage points."
+  },
+  "experiment_b": {
+    "n_total": 387,
+    "features": [
+      "pH",
+      "OC"
+    ],
+    "nutrients": {
+      "N": {
+        "n_samples": 387,
+        "loro_macro_f1": {
+          "OTSP_Baseline": {
+            "to_agrinet_bareilly": 1.0,
+            "to_pune_shc": 0.3571
+          },
+          "RegLogReg": {
+            "to_agrinet_bareilly": 1.0,
+            "to_pune_shc": 0.2397
+          },
+          "ShallowRF": {
+            "to_agrinet_bareilly": 1.0,
+            "to_pune_shc": 0.2397
+          },
+          "MonotoneXGB": {
+            "to_agrinet_bareilly": 1.0,
+            "to_pune_shc": 0.2397
+          },
+          "OTSP_Pretrained_Finetuned_XGB": {
+            "to_agrinet_bareilly": 1.0,
+            "to_pune_shc": 0.2397
+          }
+        },
+        "repeated_grouped_cv_15folds": {
+          "OTSP_Baseline": {
+            "mean_macro_f1": 0.4048,
+            "std_macro_f1": 0.0858
+          },
+          "RegLogReg": {
+            "mean_macro_f1": 0.5689,
+            "std_macro_f1": 0.1075,
+            "paired_diff_vs_otsp": {
+              "mean_diff": 0.1641,
+              "ci95_low": 0.0894,
+              "ci95_high": 0.2387,
+              "beats_ci": true
+            }
+          },
+          "ShallowRF": {
+            "mean_macro_f1": 0.6723,
+            "std_macro_f1": 0.1482,
+            "paired_diff_vs_otsp": {
+              "mean_diff": 0.2675,
+              "ci95_low": 0.1728,
+              "ci95_high": 0.3621,
+              "beats_ci": true
+            }
+          },
+          "MonotoneXGB": {
+            "mean_macro_f1": 0.6142,
+            "std_macro_f1": 0.1634,
+            "paired_diff_vs_otsp": {
+              "mean_diff": 0.2094,
+              "ci95_low": 0.1488,
+              "ci95_high": 0.2701,
+              "beats_ci": true
+            }
+          },
+          "OTSP_Pretrained_Finetuned_XGB": {
+            "mean_macro_f1": 0.6032,
+            "std_macro_f1": 0.169,
+            "paired_diff_vs_otsp": {
+              "mean_diff": 0.1985,
+              "ci95_low": 0.1213,
+              "ci95_high": 0.2757,
+              "beats_ci": true
+            }
+          }
+        }
+      },
+      "P": {
+        "n_samples": 387,
+        "loro_macro_f1": {
+          "OTSP_Baseline": {
+            "to_agrinet_bareilly": 0.0,
+            "to_pune_shc": 0.1469
+          },
+          "RegLogReg": {
+            "to_agrinet_bareilly": 0.3393,
+            "to_pune_shc": 0.2623
+          },
+          "ShallowRF": {
+            "to_agrinet_bareilly": 0.6359,
+            "to_pune_shc": 0.2909
+          },
+          "MonotoneXGB": {
+            "to_agrinet_bareilly": 0.638,
+            "to_pune_shc": 0.269
+          },
+          "OTSP_Pretrained_Finetuned_XGB": {
+            "to_agrinet_bareilly": 0.638,
+            "to_pune_shc": 0.2279
+          }
+        },
+        "repeated_grouped_cv_15folds": {
+          "OTSP_Baseline": {
+            "mean_macro_f1": 0.0515,
+            "std_macro_f1": 0.0275
+          },
+          "RegLogReg": {
+            "mean_macro_f1": 0.4342,
+            "std_macro_f1": 0.111,
+            "paired_diff_vs_otsp": {
+              "mean_diff": 0.3827,
+              "ci95_low": 0.3303,
+              "ci95_high": 0.4352,
+              "beats_ci": true
+            }
+          },
+          "ShallowRF": {
+            "mean_macro_f1": 0.6456,
+            "std_macro_f1": 0.1165,
+            "paired_diff_vs_otsp": {
+              "mean_diff": 0.5942,
+              "ci95_low": 0.5353,
+              "ci95_high": 0.653,
+              "beats_ci": true
+            }
+          },
+          "MonotoneXGB": {
+            "mean_macro_f1": 0.5179,
+            "std_macro_f1": 0.0354,
+            "paired_diff_vs_otsp": {
+              "mean_diff": 0.4664,
+              "ci95_low": 0.4422,
+              "ci95_high": 0.4907,
+              "beats_ci": true
+            }
+          },
+          "OTSP_Pretrained_Finetuned_XGB": {
+            "mean_macro_f1": 0.6069,
+            "std_macro_f1": 0.1105,
+            "paired_diff_vs_otsp": {
+              "mean_diff": 0.5554,
+              "ci95_low": 0.5001,
+              "ci95_high": 0.6106,
+              "beats_ci": true
+            }
+          }
+        }
+      },
+      "K": {
+        "n_samples": 387,
+        "loro_macro_f1": {
+          "OTSP_Baseline": {
+            "to_agrinet_bareilly": 0.3792,
+            "to_pune_shc": 0.2408
+          },
+          "RegLogReg": {
+            "to_agrinet_bareilly": 0.1459,
+            "to_pune_shc": 0.1864
+          },
+          "ShallowRF": {
+            "to_agrinet_bareilly": 0.2801,
+            "to_pune_shc": 0.1617
+          },
+          "MonotoneXGB": {
+            "to_agrinet_bareilly": 0.2907,
+            "to_pune_shc": 0.1533
+          },
+          "OTSP_Pretrained_Finetuned_XGB": {
+            "to_agrinet_bareilly": 0.2907,
+            "to_pune_shc": 0.1635
+          }
+        },
+        "repeated_grouped_cv_15folds": {
+          "OTSP_Baseline": {
+            "mean_macro_f1": 0.3413,
+            "std_macro_f1": 0.047
+          },
+          "RegLogReg": {
+            "mean_macro_f1": 0.6734,
+            "std_macro_f1": 0.0359,
+            "paired_diff_vs_otsp": {
+              "mean_diff": 0.3321,
+              "ci95_low": 0.304,
+              "ci95_high": 0.3602,
+              "beats_ci": true
+            }
+          },
+          "ShallowRF": {
+            "mean_macro_f1": 0.7927,
+            "std_macro_f1": 0.0409,
+            "paired_diff_vs_otsp": {
+              "mean_diff": 0.4514,
+              "ci95_low": 0.4215,
+              "ci95_high": 0.4813,
+              "beats_ci": true
+            }
+          },
+          "MonotoneXGB": {
+            "mean_macro_f1": 0.7916,
+            "std_macro_f1": 0.0675,
+            "paired_diff_vs_otsp": {
+              "mean_diff": 0.4503,
+              "ci95_low": 0.4089,
+              "ci95_high": 0.4917,
+              "beats_ci": true
+            }
+          },
+          "OTSP_Pretrained_Finetuned_XGB": {
+            "mean_macro_f1": 0.7793,
+            "std_macro_f1": 0.0592,
+            "paired_diff_vs_otsp": {
+              "mean_diff": 0.4381,
+              "ci95_low": 0.4021,
+              "ci95_high": 0.474,
+              "beats_ci": true
+            }
+          }
+        }
+      }
+    },
+    "adopted_candidate": "RegLogReg"
+  }
+}

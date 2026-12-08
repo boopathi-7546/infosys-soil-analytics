@@ -69,6 +69,7 @@ class SoilClassifier:
         self.class_names: List[str] = DEFAULT_CLASSES
         self.model_version: str = "efficientnet_b0_v1.0"
         self.best_epoch: int = 7
+        self.temperature: float = self._load_temperature()
 
         # Deterministic evaluation transform (strictly matches ml/train_cnn.py eval_transform)
         self.transform = transforms.Compose([
@@ -76,6 +77,18 @@ class SoilClassifier:
             transforms.ToTensor(),
             transforms.Normalize(mean=IMAGENET_MEAN, std=IMAGENET_STD),
         ])
+
+    def _load_temperature(self) -> float:
+        metrics_path = self.model_path.parent / "metrics.json"
+        if metrics_path.is_file():
+            try:
+                data = json.loads(metrics_path.read_text(encoding="utf-8"))
+                t = float(data.get("temperature", 1.0))
+                if t > 0.0:
+                    return t
+            except (OSError, ValueError, TypeError, json.JSONDecodeError):
+                pass
+        return 1.0
 
     def load_model(self, force_reload: bool = False) -> None:
         """Load checkpoint and instantiate EfficientNet-B0 architecture."""
@@ -101,6 +114,7 @@ class SoilClassifier:
             self.model = model
             self.class_names = checkpoint.get("class_names", DEFAULT_CLASSES)
             self.best_epoch = checkpoint.get("epoch", 7)
+            self.temperature = self._load_temperature()
             logger.info(
                 f"Successfully loaded EfficientNet-B0 soil classifier from {self.model_path} "
                 f"(Epoch {self.best_epoch}, Device: {self.device})"
@@ -137,7 +151,7 @@ class SoilClassifier:
         try:
             tensor = self.transform(pil_image).unsqueeze(0).to(self.device)
             with torch.no_grad():
-                logits = self.model(tensor)
+                logits = self.model(tensor) / max(self.temperature, 1e-6)
                 probs = torch.softmax(logits, dim=1).cpu().squeeze(0).numpy()
 
             pred_idx = int(np.argmax(probs))
@@ -157,6 +171,7 @@ class SoilClassifier:
                 "probabilities": all_probs,
                 "model_version": self.model_version,
                 "best_epoch": self.best_epoch,
+                "temperature": self.temperature,
             }
         except Exception as exc:
             if isinstance(exc, InvalidImagePredictionError):

@@ -81,6 +81,11 @@ GOOGLE_CLIENT_SECRET=<optional_google_oauth_client_secret>
 | **XGBoost NPK Deficiency + SHAP** | `POST /api/ml/predict-nutrient-deficiency-xgb` | `experimental_ml` | Separate N, P, K `XGBClassifier` bundles (`models/npk_deficiency_xgboost/`) trained on Ontario `OTSP` (`n=1,511`) without target leakage |
 | **Maize Leaf Deficiency / Rice Fertility / Degradation / Fusion** | `app/routers/ml_models.py` | Demonstration / Experimental | Explicitly labelled with empirical caveats (`26.25%` Rice demo, `0.6788` Degradation); `HybridSoilFusionNet` remains `architecture_ready_untrained` |
 
+### Fusion Architectures
+- **`HybridSoilFusionNet` (`ml/train_fusion_model.py`):** Multimodal architecture combining frozen EfficientNet-B0 1280-D visual embeddings with six laboratory features (`nitrogen`, `phosphorus`, `potassium`, `ph`, `organic_matter`, `moisture`). Registered in `models/hybrid_fusion/metadata.json` as `architecture_ready_untrained` because `0` laboratory-verified paired image+lab records exist.
+- **`HybridNPKFusionNet` (`ml/hybrid_npk_fusion.py`):** Multi-task architecture with separate N, P, and K classification heads, used only for the controlled NPK-50 liquid-extract pilot and Grad-CAM/Gradient×Input explainability infrastructure tests — **not in production**.
+- **Live `/api/analyze` (`app/services/analysis.py`):** Uses deterministic rule-based **decision-level (late) fusion** across the visual soil CNN, structured soil-test health/advisory, and optional OTSP XGBoost NPK + SHAP without fabricating missing chemical values.
+
 ### Important NPK Model Limitations
 - The active XGBoost NPK models are **validated within Ontario (`OTSP`) only** (`N Macro-F1 = 0.788`, `P = 0.567`, `K = 0.651` on 101 held-out farms).
 - **Do NOT assume pan-Indian generalisation or use ML predictions for fertilizer dosage.** Cross-state Indian testing (`AgriNet UP` ↔ `Pune MH`) showed `0.26–0.42` Macro-F1 due to regional soil domain shift.
@@ -90,7 +95,9 @@ GOOGLE_CLIENT_SECRET=<optional_google_oauth_client_secret>
 
 ## Verified Datasets, Licences & Reproducibility
 
-Original external datasets are excluded from Git via `.gitignore` (`data/external/`). Verified public CC BY 4.0 datasets used for NPK auditing & training:
+Original external datasets are excluded from Git via `.gitignore` (`data/external/`).
+- **Soil Image Corpus (`data/raw`, `1,355` raw images):** Includes `900` images from *Soil Classification Research Dataset (Phantom-fs / Sheth et al. 2025)* licensed **`CC BY-NC 4.0` (non-commercial research/educational use only)**, `395` Kaggle (`CC0`) images, and `60` Wikimedia Commons (`CC BY-SA 4.0` / `CC BY` / Public Domain) `sandy_soil` images.
+- **Verified public `CC BY 4.0` datasets used for NPK auditing & training:**
 
 1. **Ontario Topsoil Sampling Project (OTSP)** — OMAFA, Zenodo `10.5281/zenodo.22681515` (`CC BY 4.0`, `n = 1,511` across `504` farms).
 2. **AgriNet** — ICAR–IVRI KVK Bareilly, Mendeley `10.17632/c7tr9j78td.1` (`CC BY 4.0`, `n = 257`).
@@ -110,5 +117,6 @@ Reproducibility scripts (run after downloading datasets into `data/external/npk_
 .\venv\Scripts\python.exe -m pytest -q
 ```
 
-- **Latest verified result on the project environment:** `221 passed, 42 warnings` *(observed on Windows Python 3.11.9 with SQLite isolated test fixtures via `tests/conftest.py`; results on other machines depend on local dependency installation)*.
+- **Latest verified result on the project environment (`2026-12-08`):** `280 passed, 43 warnings` (`.\venv\Scripts\python.exe -m pytest -q`, observed on Windows Python 3.11 with SQLite isolated test fixtures via `tests/conftest.py`; results on other machines depend on local dependency installation).
 - **Consolidated Weeks 1–4 Report:** See [`docs/WEEKS_1_4_CONSOLIDATED_REPORT.md`](docs/WEEKS_1_4_CONSOLIDATED_REPORT.md) (historical phase reports are archived in `docs/archive/`).
+- **Review & Release Docs:** [`Review Summary`](docs/REVIEW_SUMMARY_WEEKS_1_4.md) · [`8-Min Demo Script`](docs/DEMO_SCRIPT.md) · [`Viva Q&A`](docs/VIVA_QA.md) · [`Weeks 5–6 Roadmap`](docs/WEEKS_5_6_ROADMAP.md)

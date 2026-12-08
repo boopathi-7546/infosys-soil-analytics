@@ -138,3 +138,94 @@ def test_late_fusion_registered_in_capabilities_and_registry(client):
     reg = client.get("/api/ml/registry").json()["models"]
     assert reg["late_fusion"]["status"] == "active_rule_based"
     assert reg["hybrid_fusion"]["status"] == "architecture_ready_untrained"
+
+
+@pytest.mark.parametrize(
+    "sand,silt,clay,expected",
+    [
+        (92.0, 5.0, 3.0, "sand"),
+        (82.0, 12.0, 6.0, "loamy_sand"),
+        (65.0, 22.0, 13.0, "sandy_loam"),
+        (40.0, 40.0, 20.0, "loam"),
+        (20.0, 65.0, 15.0, "silt_loam"),
+        (5.0, 88.0, 7.0, "silt"),
+        (55.0, 18.0, 27.0, "sandy_clay_loam"),
+        (32.0, 35.0, 33.0, "clay_loam"),
+        (10.0, 57.0, 33.0, "silty_clay_loam"),
+        (52.0, 8.0, 40.0, "sandy_clay"),
+        (8.0, 46.0, 46.0, "silty_clay"),
+        (20.0, 25.0, 55.0, "clay"),
+    ],
+)
+def test_usda_texture_triangle_boundaries(sand, silt, clay, expected):
+    from app.services.analysis import classify_usda_texture
+
+    assert classify_usda_texture(sand, silt, clay) == expected
+
+
+def test_usda_texture_triangle_rejects_invalid_sum():
+    from app.services.analysis import AnalysisInputError, classify_usda_texture
+
+    with pytest.raises(AnalysisInputError):
+        classify_usda_texture(50.0, 50.0, 50.0)
+
+
+def test_consistency_checks_and_uncertainty_propagation(monkeypatch):
+    from app.services.analysis import _build_consistency_checks
+    from types import SimpleNamespace
+
+    # Missing texture -> not_checked
+    c_missing = _build_consistency_checks({"predicted_soil_type": "sandy_soil"}, None, None, None, None)
+    assert c_missing["texture_triangle"]["status"] == "not_checked"
+    assert c_missing["soil_type_ph_moisture"]["status"] == "not_checked"
+
+    # Sandy CNN + high clay -> inconsistent
+    c_clay = _build_consistency_checks({"predicted_soil_type": "sandy_soil"}, None, 20.0, 25.0, 55.0)
+    assert c_clay["texture_triangle"]["status"] == "inconsistent"
+    assert c_clay["texture_triangle"]["usda_texture"] == "clay"
+
+    # Laterite + alkaline pH -> inconsistent
+    c_ph = _build_consistency_checks({"predicted_soil_type": "laterite_soil"}, SimpleNamespace(ph=8.1, moisture=None), None, None, None)
+    assert c_ph["soil_type_ph_moisture"]["status"] == "inconsistent"
+
+    # Black soil + acidic pH -> inconsistent
+    c_black = _build_consistency_checks({"predicted_soil_type": "black_soil"}, SimpleNamespace(ph=4.9, moisture=None), None, None, None)
+    assert c_black["soil_type_ph_moisture"]["status"] == "inconsistent"
+
+    # Sandy soil + high moisture -> inconsistent
+    c_moist = _build_consistency_checks({"predicted_soil_type": "sandy_soil"}, SimpleNamespace(ph=6.5, moisture=72.0), None, None, None)
+    assert c_moist["soil_type_ph_moisture"]["status"] == "inconsistent"
+
+
+def test_analyze_uncertain_flag_propagates_low_cnn_confidence_and_inconsistency(client, monkeypatch):
+    farmer = _register_farmer(client, "Uncertain Farmer", "uncertain.f@example.com")
+    field_id = client.post("/api/fields", json={"name": "Uncertain Plot"}, headers=farmer["headers"]).json()["id"]
+    img_id = client.post(
+        f"/api/fields/{field_id}/images",
+        files={"file": ("soil_u.jpg", _make_jpeg_bytes(33), "image/jpeg")},
+        headers=farmer["headers"],
+    ).json()["image"]["id"]
+
+    # Force low CNN confidence via mocked classifier
+    class _FakeClassifier:
+        def predict(self, _raw):
+            return {
+                "predicted_soil_type": "sandy_soil",
+                "confidence": 0.42,
+                "confidence_percentage": 42.0,
+                "probabilities": {"sandy_soil": 0.42},
+                "model_version": "test",
+                "best_epoch": 1,
+            }
+
+    monkeypatch.setattr("app.services.analysis.get_soil_classifier", lambda: _FakeClassifier())
+    res = client.post(
+        "/api/analyze",
+        json={"image_id": img_id, "sand_pct": 20.0, "silt_pct": 25.0, "clay_pct": 55.0},
+        headers=farmer["headers"],
+    )
+    assert res.status_code == 200, res.text
+    body = res.json()
+    assert body["uncertain"] is True
+    assert body["consistency"]["texture_triangle"]["status"] == "inconsistent"
+    assert body["consistency"]["texture_triangle"]["usda_texture"] == "clay"
