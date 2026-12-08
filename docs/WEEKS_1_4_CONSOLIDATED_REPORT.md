@@ -1,7 +1,7 @@
 # SoilSense AI — Weeks 1–4 Consolidated Technical Report
 
-**Branch:** `weeks-1-4-completion`  
-**Date:** 2026-12-05  
+**Branch:** `weeks-1-4-final`  
+**Date:** 2026-12-08  
 **Test Suite:** `.\venv\Scripts\python.exe -m pytest -q` -> **221 passed** (`0` failed)
 
 ---
@@ -56,6 +56,13 @@ Weeks 1–4 deliverables for **SoilSense AI** have been completed, audited, and 
 
 ---
 
+## 3.1 Fusion Architectures
+- **`HybridSoilFusionNet` (`ml/train_fusion_model.py`):** Multimodal architecture over frozen EfficientNet-B0 1280-D features and six lab features (`nitrogen`, `phosphorus`, `potassium`, `ph`, `organic_matter`, `moisture`). Registered in `models/hybrid_fusion/metadata.json` and `app/services/model_registry.py` as `architecture_ready_untrained` because `0` laboratory-verified paired records exist.
+- **`HybridNPKFusionNet` (`ml/hybrid_npk_fusion.py`):** Multi-task network with separate N, P, and K heads, used only for the controlled NPK-50 pilot and explainability infrastructure tests, **not in production**.
+- **Live `/api/analyze` (`app/services/analysis.py`):** Uses deterministic rule-based **decision-level (late) fusion** combining visual soil CNN predictions, structured soil-test scoring/advisory, and optional OTSP XGBoost NPK without fabricating unmeasured lab values.
+
+---
+
 ## 4. Reproduction Steps
 
 ```powershell
@@ -80,5 +87,6 @@ Weeks 1–4 deliverables for **SoilSense AI** have been completed, audited, and 
 ## 5. Archived & Supporting Documentation
 
 - [Android Testing Checklist](android_testing_checklist.md)
-- Historical phase audits and intermediate reports have been archived under `docs/archive/`.
+- Historical Weeks 1–4 phase audits and intermediate reports have been archived under `docs/archive/`.
+- Phase E7 / lab-evidence workflow, Docker, and PostgreSQL collection-infrastructure reports are grouped under `docs/archive/week5_plus_infrastructure/` and are **beyond the Weeks 1–4 scope**.
 

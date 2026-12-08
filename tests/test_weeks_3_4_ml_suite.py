@@ -106,10 +106,15 @@ def test_visible_deficiency_endpoint_and_isolation(client):
     assert 0.0 <= body["confidence"] <= 1.0
     assert body["model_maturity"] == "demonstration"
     assert "demonstration model" in body["disclaimer"].lower()
+    assert "plant leaf photo only" in body["disclaimer"].lower()
     assert "not a laboratory soil nutrient measurement" in body["disclaimer"].lower()
 
     assert client.post(f"/api/images/{img_a}/predict-deficiency", headers=farmer_b["headers"]).status_code == 404
     assert client.post(f"/api/images/{img_a}/predict-deficiency").status_code == 401
+
+    from app.services.deficiency_detector import InvalidDeficiencyImageError
+    with patch.object(NutrientDeficiencyDetector, "predict", side_effect=InvalidDeficiencyImageError("Invalid image")):
+        assert client.post(f"/api/images/{img_a}/predict-deficiency", headers=farmer_a["headers"]).status_code == 422
 
     with patch.object(NutrientDeficiencyDetector, "load_model", side_effect=DeficiencyModelError("Missing")):
         assert client.post(f"/api/images/{img_a}/predict-deficiency", headers=farmer_a["headers"]).status_code == 503

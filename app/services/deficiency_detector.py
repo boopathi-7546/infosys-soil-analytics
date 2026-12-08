@@ -96,7 +96,8 @@ class NutrientDeficiencyDetector:
             "probabilities": {c: round(float(p), 4) for c, p in zip(self.class_names, probs)},
             "model_version": self.model_version,
             "model_maturity": "demonstration",
-            "disclaimer": "Demonstration model (maize leaf P-omission): visual nutrient deficiency indication from plant image only — not a laboratory soil nutrient measurement.",
+            "limitations": "Plant leaf photo only (model trained on maize leaf images, not soil photos).",
+            "disclaimer": "Demonstration model — Plant leaf photo only (model trained on maize leaf images, not soil photos): visual nutrient deficiency indication from plant image only — not a laboratory soil nutrient measurement.",
         }
 
 

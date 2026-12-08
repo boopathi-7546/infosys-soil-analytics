@@ -81,6 +81,11 @@ GOOGLE_CLIENT_SECRET=<optional_google_oauth_client_secret>
 | **XGBoost NPK Deficiency + SHAP** | `POST /api/ml/predict-nutrient-deficiency-xgb` | `experimental_ml` | Separate N, P, K `XGBClassifier` bundles (`models/npk_deficiency_xgboost/`) trained on Ontario `OTSP` (`n=1,511`) without target leakage |
 | **Maize Leaf Deficiency / Rice Fertility / Degradation / Fusion** | `app/routers/ml_models.py` | Demonstration / Experimental | Explicitly labelled with empirical caveats (`26.25%` Rice demo, `0.6788` Degradation); `HybridSoilFusionNet` remains `architecture_ready_untrained` |
 
+### Fusion Architectures
+- **`HybridSoilFusionNet` (`ml/train_fusion_model.py`):** Multimodal architecture combining frozen EfficientNet-B0 1280-D visual embeddings with six laboratory features (`nitrogen`, `phosphorus`, `potassium`, `ph`, `organic_matter`, `moisture`). Registered in `models/hybrid_fusion/metadata.json` as `architecture_ready_untrained` because `0` laboratory-verified paired image+lab records exist.
+- **`HybridNPKFusionNet` (`ml/hybrid_npk_fusion.py`):** Multi-task architecture with separate N, P, and K classification heads, used only for the controlled NPK-50 liquid-extract pilot and Grad-CAM/Gradient×Input explainability infrastructure tests — **not in production**.
+- **Live `/api/analyze` (`app/services/analysis.py`):** Uses deterministic rule-based **decision-level (late) fusion** across the visual soil CNN, structured soil-test health/advisory, and optional OTSP XGBoost NPK + SHAP without fabricating missing chemical values.
+
 ### Important NPK Model Limitations
 - The active XGBoost NPK models are **validated within Ontario (`OTSP`) only** (`N Macro-F1 = 0.788`, `P = 0.567`, `K = 0.651` on 101 held-out farms).
 - **Do NOT assume pan-Indian generalisation or use ML predictions for fertilizer dosage.** Cross-state Indian testing (`AgriNet UP` ↔ `Pune MH`) showed `0.26–0.42` Macro-F1 due to regional soil domain shift.
