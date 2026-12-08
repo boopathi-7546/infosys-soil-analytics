@@ -117,5 +117,5 @@ Reproducibility scripts (run after downloading datasets into `data/external/npk_
 .\venv\Scripts\python.exe -m pytest -q
 ```
 
-- **Latest verified result on the project environment:** `221 passed, 42 warnings` *(observed on Windows Python 3.11.9 with SQLite isolated test fixtures via `tests/conftest.py`; results on other machines depend on local dependency installation)*.
+- **Latest verified result on the project environment (`2026-12-08`):** `280 passed, 43 warnings` (`.\venv\Scripts\python.exe -m pytest -q`, observed on Windows Python 3.11 with SQLite isolated test fixtures via `tests/conftest.py`; results on other machines depend on local dependency installation).
 - **Consolidated Weeks 1–4 Report:** See [`docs/WEEKS_1_4_CONSOLIDATED_REPORT.md`](docs/WEEKS_1_4_CONSOLIDATED_REPORT.md) (historical phase reports are archived in `docs/archive/`).

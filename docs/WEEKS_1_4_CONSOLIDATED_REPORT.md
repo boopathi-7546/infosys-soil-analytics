@@ -2,7 +2,7 @@
 
 **Branch:** `weeks-1-4-final`  
 **Date:** 2026-12-08  
-**Test Suite:** `.\venv\Scripts\python.exe -m pytest -q` -> **221 passed** (`0` failed)
+**Test Suite:** `.\venv\Scripts\python.exe -m pytest -q` -> **280 passed, 43 warnings** (`0` failed, `2026-12-08`)
 
 ---
 
