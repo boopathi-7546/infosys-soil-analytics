@@ -414,6 +414,9 @@ class UnifiedAnalyzeIn(BaseModel):
     organic_matter: float | None = Field(default=None, ge=0, le=100)
     moisture: float | None = Field(default=None, ge=0, le=100)
     electrical_conductivity: float | None = Field(default=None, ge=0, le=50)
+    sand_pct: float | None = Field(default=None, ge=0, le=100)
+    silt_pct: float | None = Field(default=None, ge=0, le=100)
+    clay_pct: float | None = Field(default=None, ge=0, le=100)
     crop_type: str | None = None
     region: str | None = None
 
@@ -424,6 +427,8 @@ class UnifiedAnalyzeOut(BaseModel):
     soil_test_id: int | None = None
     fusion_mode: str
     hybrid_neural_fusion_status: str
+    uncertain: bool = False
+    consistency: dict[str, Any] = {}
     cnn_prediction: dict[str, Any] | None = None
     soil_health: dict[str, Any] | None = None
     npk_xgboost: dict[str, Any] | None = None

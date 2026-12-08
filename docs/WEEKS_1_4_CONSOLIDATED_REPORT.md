@@ -63,6 +63,13 @@ Weeks 1–4 deliverables for **SoilSense AI** have been completed, audited, and 
 
 ---
 
+## 3.2 Hybrid Fusion Status & LUCAS 2018 Rejection
+
+- **Hybrid fusion status:** **decision-level late fusion; joint model pending verified data.** A read-only audit of the live database (`python -m ml.evaluate_hybrid_fusion`) confirmed `43` images and `33` soil tests (`13` FK-paired, `13` same-field, `11` unit-consistent, **`0` `laboratory_verified`** pairs, `0` eligible for fusion; `2` rejected for `mixed_or_unsupported_units` and `11` for `not_laboratory_verified`). Decision-level late fusion (`POST /api/analyze`) is the delivered substitute, and the one-command readiness gate (`python -m ml.run_hybrid_when_ready`) is built to unlock leakage-safe joint training once at least **`50` `laboratory_verified`, unit-consistent, same-sample pairs from at least `5` distinct farms** are collected via the E7 workflow. No accuracy claim is made for joint hybrid fusion.
+- **Why LUCAS 2018 was rejected:** LUCAS 2018 (`LUCAS_COVER` + `LUCAS 2018 TOPSOIL`) was rejected because `lucas_cover_attr.csv` contains **`0` `F40` bare-soil rows in `2018`** and the laboratory table is ESDAC request-form gated, with European soil units/domain. Cover photos from a different survey year must never be paired with 2018 laboratory rows.
+
+---
+
 ## 4. Reproduction Steps
 
 ```powershell

@@ -33,6 +33,9 @@ def unified_analyze(
             organic_matter=payload.organic_matter,
             moisture=payload.moisture,
             electrical_conductivity=payload.electrical_conductivity,
+            sand_pct=payload.sand_pct,
+            silt_pct=payload.silt_pct,
+            clay_pct=payload.clay_pct,
             crop_type=payload.crop_type,
             region=payload.region,
         )
