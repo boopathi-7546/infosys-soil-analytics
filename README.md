@@ -119,3 +119,4 @@ Reproducibility scripts (run after downloading datasets into `data/external/npk_
 
 - **Latest verified result on the project environment (`2026-12-08`):** `280 passed, 43 warnings` (`.\venv\Scripts\python.exe -m pytest -q`, observed on Windows Python 3.11 with SQLite isolated test fixtures via `tests/conftest.py`; results on other machines depend on local dependency installation).
 - **Consolidated Weeks 1–4 Report:** See [`docs/WEEKS_1_4_CONSOLIDATED_REPORT.md`](docs/WEEKS_1_4_CONSOLIDATED_REPORT.md) (historical phase reports are archived in `docs/archive/`).
+- **Review & Release Docs:** [`Review Summary`](docs/REVIEW_SUMMARY_WEEKS_1_4.md) · [`8-Min Demo Script`](docs/DEMO_SCRIPT.md) · [`Viva Q&A`](docs/VIVA_QA.md) · [`Weeks 5–6 Roadmap`](docs/WEEKS_5_6_ROADMAP.md)

@@ -2,9 +2,15 @@
 import json
 from pathlib import Path
 
-from ml.run_phase_e3_controlled_npk import OUT_DIR, TARGET_CONFIG, load_controlled_npk_dataset
+import pytest
+
+from ml.run_phase_e3_controlled_npk import OUT_DIR, TARGET_CONFIG, ZIP_PATH, load_controlled_npk_dataset
 
 
+@pytest.mark.skipif(
+    not ZIP_PATH.is_file(),
+    reason="Gitignored external benchmark archive data/external_benchmarks/controlled_npk_50/PONE-D-26-13720_NPK_Dataset_Images_and_Analysis_Code_and_results.zip not present",
+)
 def test_phase_e3_feature_exclusion_and_fold_isolation():
     df, folds, color_cols, emb_cols = load_controlled_npk_dataset()
     assert len(df) == 50
