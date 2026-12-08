@@ -8,7 +8,7 @@ from sqlalchemy import text
 
 from . import config
 from .database import Base, engine
-from .routers import analyze, auth, cnn, dataset, fields, images, ml_models, npk_deficiency, soil_tests
+from .routers import analyze, auth, cnn, dataset, fields, images, ml_models, npk_deficiency, soil_samples, soil_tests
 
 STATIC_DIR = Path(__file__).parent / "static"
 
@@ -17,6 +17,7 @@ STATIC_DIR = Path(__file__).parent / "static"
 async def lifespan(app: FastAPI):
     # Ensure directories exist
     config.UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+    config.EVIDENCE_DIR.mkdir(parents=True, exist_ok=True)
     Path("data/processed").mkdir(parents=True, exist_ok=True)
     
     # Safe schema creation & migration
@@ -53,6 +54,7 @@ app.add_middleware(
 # Include routers without prefix (backward compatibility)
 app.include_router(auth.router)
 app.include_router(fields.router)
+app.include_router(soil_samples.router)
 app.include_router(images.router)
 app.include_router(soil_tests.router)
 app.include_router(dataset.router)
@@ -64,6 +66,7 @@ app.include_router(analyze.router)
 # Include routers with /api prefix (standard REST convention)
 app.include_router(auth.router, prefix="/api")
 app.include_router(fields.router, prefix="/api")
+app.include_router(soil_samples.router, prefix="/api")
 app.include_router(images.router, prefix="/api")
 app.include_router(soil_tests.router, prefix="/api")
 app.include_router(dataset.router, prefix="/api")

@@ -1,0 +1,28 @@
+{
+  "csv_path": "reports\\phase_e7_5_4_export\\verified_paired_soil_dataset.csv",
+  "csv_sha256": "7994b44ef3df9e747464dc7a86663c5d9d7a4750b882858cb27bc4f3a91d8504",
+  "dataset_version": "e7.5.4-v1",
+  "eligible_pair_count": 0,
+  "excluded_counts": {
+    "not_laboratory_verified": 31
+  },
+  "exported_at_utc": "2026-12-05T17:24:23.465032+00:00",
+  "included_evidence_refs": [],
+  "qc_duplicate_count": 0,
+  "source_db_counts": {
+    "analysis_results": 37,
+    "evidence_review_events": 0,
+    "farmers": 11,
+    "fields": 19,
+    "soil_images": 41,
+    "soil_samples": 0,
+    "soil_tests": 31
+  },
+  "validator_summary": {
+    "blocked": true,
+    "distinct_fields": 0,
+    "evidence_approved_pairs": 0,
+    "evidence_pending_pairs": 0,
+    "evidence_rejected_pairs": 0
+  }
+}

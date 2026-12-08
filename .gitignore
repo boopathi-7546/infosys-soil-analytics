@@ -39,6 +39,7 @@ data/raw_sample/
 Thumbs.db
 
 data/external/
+data/external_benchmarks/
 
 # NPK model backups and experimental calibrated candidates (keep active models/npk_deficiency_xgboost/ tracked)
 models/npk_deficiency_xgboost_backup/

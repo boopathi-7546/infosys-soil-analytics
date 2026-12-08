@@ -7,6 +7,7 @@ Handles:
 4. Secure farmer account creation and account linking for verified emails.
 """
 from datetime import datetime, timedelta, timezone
+import logging
 import secrets
 from typing import Any
 import urllib.parse
@@ -20,6 +21,8 @@ from sqlalchemy.orm import Session
 from .. import config
 from ..models import Farmer
 from .auth import create_access_token, hash_password
+
+logger = logging.getLogger(__name__)
 
 GOOGLE_AUTH_ENDPOINT = "https://accounts.google.com/o/oauth2/v2/auth"
 GOOGLE_TOKEN_ENDPOINT = "https://oauth2.googleapis.com/token"
@@ -110,6 +113,7 @@ def get_google_auth_url(redirect_uri: str | None = None, state: str | None = Non
         "prompt": "select_account",
     }
     url = f"{GOOGLE_AUTH_ENDPOINT}?{urllib.parse.urlencode(params)}"
+    logger.info("Generated Google OAuth URL (redirect_uri=%s)", target_redirect_uri)
     return url, state_token
 
 
@@ -133,6 +137,7 @@ def exchange_code_for_tokens(
     }
 
     headers = {"Accept": "application/json"}
+    logger.info("Exchanging Google authorization code (redirect_uri=%s)", target_redirect_uri)
     try:
         if client:
             resp = client.post(GOOGLE_TOKEN_ENDPOINT, data=data, headers=headers, timeout=15.0)
@@ -142,13 +147,16 @@ def exchange_code_for_tokens(
         
         if resp.status_code != 200:
             err_data = resp.json() if resp.headers.get("content-type", "").startswith("application/json") else {}
-            err_desc = err_data.get("error_description") or err_data.get("error") or resp.text
+            err_desc = err_data.get("error_description") or err_data.get("error") or f"HTTP {resp.status_code}"
+            logger.warning("Google token exchange failed (status=%s, error=%s)", resp.status_code, err_desc)
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail=f"Failed to exchange authorization code with Google: {err_desc}",
             )
+        logger.info("Google token exchange succeeded (status=200)")
         return resp.json()
     except httpx.RequestError as exc:
+        logger.error("Network error during Google token exchange: %s", exc)
         raise HTTPException(
             status_code=status.HTTP_502_BAD_GATEWAY,
             detail=f"Network error connecting to Google OAuth servers: {exc}",
@@ -169,12 +177,21 @@ def get_google_user_info(access_token: str, client: httpx.Client | None = None) 
                 resp = http_client.get(GOOGLE_USERINFO_ENDPOINT, headers=headers)
 
         if resp.status_code != 200:
+            logger.warning("Google UserInfo retrieval failed (status=%s)", resp.status_code)
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED,
                 detail="Failed to retrieve profile information from Google. Token may be expired or invalid.",
             )
-        return resp.json()
+        info = resp.json()
+        logger.info(
+            "Google UserInfo retrieved (has_email=%s, email_verified=%s, has_sub=%s)",
+            bool(info.get("email")),
+            bool(info.get("email_verified") in (True, "true", "True", 1)),
+            bool(info.get("sub")),
+        )
+        return info
     except httpx.RequestError as exc:
+        logger.error("Network error contacting Google UserInfo endpoint: %s", exc)
         raise HTTPException(
             status_code=status.HTTP_502_BAD_GATEWAY,
             detail=f"Network error contacting Google UserInfo endpoint: {exc}",
@@ -227,6 +244,7 @@ def authenticate_or_link_google_user(user_info: dict[str, Any], db: Session) -> 
             )
         db.commit()
         db.refresh(farmer)
+        logger.info("Google user authenticated/linked (farmer_id=%s, auth_provider=%s)", farmer.id, farmer.auth_provider)
         return farmer
 
     # Step C: Create brand-new farmer account with random hashed password
@@ -243,5 +261,6 @@ def authenticate_or_link_google_user(user_info: dict[str, Any], db: Session) -> 
     db.add(new_farmer)
     db.commit()
     db.refresh(new_farmer)
+    logger.info("Created new Google farmer account (farmer_id=%s, auth_provider=%s)", new_farmer.id, new_farmer.auth_provider)
     return new_farmer
 

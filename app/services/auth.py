@@ -103,3 +103,15 @@ def get_current_farmer(
             headers={"WWW-Authenticate": "Bearer"},
         )
     return farmer
+
+
+def get_current_reviewer(
+    current_farmer: Farmer = Depends(get_current_farmer),
+) -> Farmer:
+    """FastAPI dependency requiring an authenticated farmer with server-assigned reviewer privileges."""
+    if not bool(current_farmer.is_reviewer):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Reviewer privileges are required to access this resource.",
+        )
+    return current_farmer

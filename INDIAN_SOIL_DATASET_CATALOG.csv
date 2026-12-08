@@ -1,0 +1,14 @@
+source_id,title,repository,doi_or_url,country_region,modality,raw_count,clean_or_prepared_count,has_rgb_soil_images,has_lab_npk,has_ph_oc_ec,genuine_1to1_paired,license,access_status,eligible_for_hybrid_training
+indian_agrinet_shc,AgriNet: Soil Fertility Dataset for Fertilizer Recommendation,Mendeley Data,https://doi.org/10.17632/c7tr9j78td.1,India (Bareilly UP),Tabular SHC Lab,258,257,false,true,true,false,CC BY 4.0,downloaded_local_unpaired,false
+indian_pune_shc,Soil Nutrient Dataset for Crop Advice (Pune),Mendeley Data,https://doi.org/10.17632/6n3jjhncbp.1,India (Pune MH),Tabular SHC Lab,1653,130,false,true,true,false,CC BY 4.0,downloaded_local_unpaired,false
+indian_rice_npk,Rice NPK Fertility Dataset,Local External Archive,data/external/rice_npk_fertility/,India (Regional),Tabular NPK,2000,1999,false,true,false,false,Open Research,downloaded_local_unpaired,false
+indian_soil_rgb_raw,SoilSense Raw & Clean Soil Image Dataset,Local Repository,data/processed/phase_d2_clean/,India / Mixed Soil Classes,RGB Soil Images,1355,1205,true,false,false,false,Project Local,downloaded_local_unpaired,false
+soil_texture_92k,92k Soil Texture Patch Dataset,Zenodo,https://doi.org/10.5281/zenodo.20404766,Global,RGB Soil Patches,92050,92050,true,false,false,false,CC BY 4.0,downloaded_local_unpaired,false
+icar_nssl,National Soil Spectral Library (NSSL),ICAR-NBSS&LUP,https://www.icar.org.in/,India (National),VNIR Hyperspectral,36000,0,false,true,true,false,Institutional Access,gated_registration_required,false
+icar_bhoomi_nsdas,BHOOMI Geoportal / NSDAS Soil Layers,ICAR-NBSS&LUP,https://www.bhoomigeoportal-nbsslup.in/,India (National),GIS Raster/Vector,0,0,false,true,true,false,National Geospatial Policy,gated_registration_required,false
+odisha_uav_vnir,UAV VNIR Hyperspectral Imagery of Agricultural Soil from Odisha,IEEE DataPort,https://doi.org/10.21227/gtzr-t642,India (Odisha),UAV VNIR Hyperspectral,0,0,false,false,false,false,IEEE DataPort Terms,gated_or_non_rgb,false
+controlled_npk_50,Controlled Soil-Extract Image Dataset for NPK Classification,Zenodo,https://doi.org/10.5281/zenodo.22485202,Non-Raw-Soil (Liquid Extract),Liquid-Extract RGB + NPK,50,50,false,true,false,false,CC BY 4.0,downloaded_benchmark_isolated,false
+lucas_2018_topsoil,LUCAS 2018 Topsoil + LUCAS_COVER,EC JRC / ESDAC,https://esdac.jrc.ec.europa.eu/content/lucas-2018-topsoil-data,Europe (28 Countries),Cover Photos + Lab,18984,0,false,true,true,false,CC BY 4.0 / ESDAC,lab_table_form_gated,false
+otsp_ontario,Ontario Topsoil Sampling Project (OTSP),Zenodo / OMAFA,https://doi.org/10.5281/zenodo.22681515,Canada (Ontario),Tabular Lab,1511,1511,false,true,true,false,CC BY 4.0,downloaded_local_unpaired,false
+soildb_live_postgres,SoilSense Live PostgreSQL soildb,Local PostgreSQL,postgresql://soildb,India (Tamil Nadu),Linked Unverified,32,0,true,false,true,false,Internal App Data,live_db_unverified,false
+

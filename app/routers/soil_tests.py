@@ -16,19 +16,54 @@ Health score formula (0–100):
        + potassium_score * 15 + om_score * 15 + moisture_score * 10)
       , 2)
 """
-from fastapi import APIRouter, Depends, HTTPException, Query, status
-from sqlalchemy import func as sa_func, select
+from datetime import datetime, timezone
+import hashlib
+from pathlib import Path
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Response, UploadFile, status
+from sqlalchemy import func as sa_func, or_, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from .. import config
 from ..database import get_db
-from ..models import AnalysisResult, Farmer, Field, SoilImage, SoilTest
-from ..schemas import AdvisoryOut, SoilTestIn, SoilTestOut, SoilTrendResponseOut
-from ..services.auth import get_current_farmer
+from ..models import AnalysisResult, EvidenceReviewEvent, Farmer, Field, SoilImage, SoilSample, SoilTest
+from ..schemas import (
+    CLIENT_CREATABLE_VERIFICATION_STATUSES,
+    AdvisoryOut,
+    EvidenceMetadataOut,
+    EvidenceRejectIn,
+    EvidenceReviewEventOut,
+    EvidenceReviewOut,
+    PendingEvidenceItemOut,
+    SoilTestIn,
+    SoilTestOut,
+    SoilTrendResponseOut,
+)
+from ..services import storage
+from ..services.auth import get_current_farmer, get_current_reviewer
+from ..services.evidence_validation import EvidenceValidationError, validate_evidence_bytes
 from ..services.npk_deficiency import classify_npk_deficiency
 from ..services.soil_trends import compute_historical_soil_trends
 from .fields import get_farmer_field_or_404
 
 router = APIRouter(tags=["soil-tests"])
+
+CANONICAL_EVIDENCE_STATUSES = (
+    "PENDING_EVIDENCE_REVIEW",
+    "EVIDENCE_APPROVED",
+    "EVIDENCE_REJECTED",
+)
+LEGACY_EVIDENCE_STATUS_ALIASES = {
+    "APPROVED": "EVIDENCE_APPROVED",
+    "REJECTED": "EVIDENCE_REJECTED",
+}
+
+
+def normalize_evidence_review_status(value: str | None) -> str | None:
+    if value is None:
+        return None
+    upper = value.strip().upper()
+    return LEGACY_EVIDENCE_STATUS_ALIASES.get(upper, upper)
 
 
 # ---------------------------------------------------------------------------
@@ -246,6 +281,22 @@ def _get_farmer_soil_test_or_404(test_id: int, current_farmer: Farmer, db: Sessi
     return obj
 
 
+def _get_soil_test_for_owner_or_reviewer_or_404(test_id: int, current_farmer: Farmer, db: Session) -> SoilTest:
+    """Allow field owner OR authorized reviewer to inspect evidence; return 404 for all other farmers."""
+    obj = db.get(SoilTest, test_id)
+    if not obj or not obj.field:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Soil test not found")
+    if obj.field.farmer_id == current_farmer.id or bool(current_farmer.is_reviewer):
+        return obj
+    raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Soil test not found")
+
+
+def _can_attach_or_replace_evidence(obj: SoilTest) -> bool:
+    if not obj.lab_evidence_ref:
+        return True
+    return normalize_evidence_review_status(obj.evidence_review_status) == "EVIDENCE_REJECTED"
+
+
 # ---------------------------------------------------------------------------
 # Routes (Authenticated)
 # ---------------------------------------------------------------------------
@@ -261,8 +312,22 @@ def create_soil_test(
     field = get_farmer_field_or_404(field_id, current_farmer, db)
     data = body.model_dump()
     image_id = data.pop("image_id", None)
-    if data.get("verification_status") is None:
+    raw_status = data.get("verification_status")
+    if raw_status is None:
         data["verification_status"] = "user_entered_unverified"
+    else:
+        normalized_status = raw_status.strip().lower()
+        if normalized_status == "laboratory_verified":
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Only an authorized laboratory verification workflow may assign 'laboratory_verified'.",
+            )
+        if normalized_status not in CLIENT_CREATABLE_VERIFICATION_STATUSES:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+                detail=f"Unsupported verification_status '{raw_status}'. Allowed client values: {CLIENT_CREATABLE_VERIFICATION_STATUSES}.",
+            )
+        data["verification_status"] = normalized_status
 
     paired_image: SoilImage | None = None
     if image_id is not None:
@@ -418,3 +483,392 @@ def get_advisory(
     obj = _get_farmer_soil_test_or_404(test_id, current_farmer, db)
     score = _compute_health_score(obj)
     return _make_advisory(obj, score)
+
+
+@router.post("/soil-tests/{test_id}/evidence", response_model=EvidenceMetadataOut, status_code=status.HTTP_201_CREATED)
+async def upload_lab_evidence(
+    test_id: int,
+    file: UploadFile = File(...),
+    lab_report_id: str = Form(..., min_length=1, max_length=120),
+    laboratory_name: str = Form(..., min_length=1, max_length=160),
+    soil_sample_id: int | None = Form(default=None),
+    current_farmer: Farmer = Depends(get_current_farmer),
+    db: Session = Depends(get_db),
+):
+    """Upload private laboratory evidence (PDF/JPEG/PNG) without auto-verifying measurements."""
+    # 1-2. Authenticate & verify soil-test ownership (non-locking pre-check)
+    obj = _get_farmer_soil_test_or_404(test_id, current_farmer, db)
+    if not _can_attach_or_replace_evidence(obj):
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Laboratory evidence is already attached to this soil test and cannot be overwritten.",
+        )
+
+    clean_report_id = lab_report_id.strip()
+    clean_lab_name = laboratory_name.strip()
+    if not clean_report_id or not clean_lab_name:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail="lab_report_id and laboratory_name must not be blank.",
+        )
+
+    if soil_sample_id is not None:
+        sample = db.get(SoilSample, soil_sample_id)
+        if not sample or sample.field_id != obj.field_id:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="SoilSample not found on this field.",
+            )
+        if obj.soil_sample_id is not None and obj.soil_sample_id != soil_sample_id:
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail="Soil test is already linked to a different SoilSample.",
+            )
+
+    # 3-4. Read & validate upload + compute SHA-256 BEFORE acquiring DB row lock
+    max_bytes = config.MAX_EVIDENCE_MB * 1024 * 1024
+    raw = await file.read(max_bytes + 1)
+    if len(raw) > max_bytes:
+        raise HTTPException(
+            status_code=status.HTTP_413_CONTENT_TOO_LARGE,
+            detail=f"Evidence file exceeds maximum size of {config.MAX_EVIDENCE_MB} MB.",
+        )
+
+    try:
+        ev = validate_evidence_bytes(raw)
+    except EvidenceValidationError as e:
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(e))
+
+    existing_dup_id = db.scalar(
+        select(SoilTest.id).where(SoilTest.evidence_sha256 == ev.sha256)
+    )
+    if existing_dup_id is not None:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Duplicate laboratory evidence file detected (SHA-256 already registered).",
+        )
+
+    # 5. Save file atomically using unique request-scoped path
+    rel_path = storage.save_evidence(obj.field_id, ev.ext, ev.data)
+    submitted_at = datetime.now(timezone.utc)
+
+    # 6-11. Short DB critical section with row lock on PostgreSQL
+    try:
+        stmt = (
+            select(SoilTest)
+            .where(SoilTest.id == test_id)
+            .execution_options(populate_existing=True)
+        )
+        bind = db.get_bind()
+        if bind is not None and bind.dialect.name != "sqlite":
+            stmt = stmt.with_for_update()
+        locked_obj = db.scalar(stmt)
+        if not locked_obj or not locked_obj.field or locked_obj.field.farmer_id != current_farmer.id:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Soil test not found")
+        if not _can_attach_or_replace_evidence(locked_obj):
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail="Laboratory evidence is already attached to this soil test and cannot be overwritten.",
+            )
+        if soil_sample_id is not None:
+            if locked_obj.soil_sample_id is not None and locked_obj.soil_sample_id != soil_sample_id:
+                raise HTTPException(
+                    status_code=status.HTTP_409_CONFLICT,
+                    detail="Soil test is already linked to a different SoilSample.",
+                )
+            locked_obj.soil_sample_id = soil_sample_id
+
+        locked_obj.lab_report_id = clean_report_id
+        locked_obj.laboratory_name = clean_lab_name
+        locked_obj.lab_evidence_ref = rel_path
+        locked_obj.evidence_review_status = "PENDING_EVIDENCE_REVIEW"
+        locked_obj.verification_status = "user_entered_unverified"
+        locked_obj.evidence_reviewer_id = None
+        locked_obj.evidence_review_date = None
+        locked_obj.rejection_reason = None
+        locked_obj.evidence_sha256 = ev.sha256
+        locked_obj.evidence_content_type = ev.content_type
+        locked_obj.evidence_size_bytes = ev.size_bytes
+        locked_obj.evidence_submitted_by_farmer_id = current_farmer.id
+        locked_obj.evidence_submitted_at = submitted_at
+
+        db.commit()
+        db.refresh(locked_obj)
+    except IntegrityError:
+        db.rollback()
+        storage.delete_evidence(rel_path)
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Duplicate laboratory evidence file detected (SHA-256 already registered).",
+        )
+    except Exception:
+        db.rollback()
+        storage.delete_evidence(rel_path)
+        raise
+
+    return EvidenceMetadataOut(
+        soil_test_id=locked_obj.id,
+        field_id=locked_obj.field_id,
+        soil_sample_id=locked_obj.soil_sample_id,
+        lab_report_id=locked_obj.lab_report_id,
+        laboratory_name=locked_obj.laboratory_name,
+        lab_evidence_ref=locked_obj.lab_evidence_ref,
+        evidence_review_status=normalize_evidence_review_status(locked_obj.evidence_review_status) or "PENDING_EVIDENCE_REVIEW",
+        verification_status=locked_obj.verification_status,
+        evidence_sha256=locked_obj.evidence_sha256,
+        submitted_by_farmer_id=locked_obj.evidence_submitted_by_farmer_id,
+        submitted_at=locked_obj.evidence_submitted_at.isoformat() if locked_obj.evidence_submitted_at else submitted_at.isoformat(),
+        content_type=locked_obj.evidence_content_type,
+        size_bytes=locked_obj.evidence_size_bytes,
+    )
+
+
+@router.get("/soil-tests/{test_id}/evidence", response_model=EvidenceMetadataOut)
+def get_lab_evidence_metadata(
+    test_id: int,
+    current_farmer: Farmer = Depends(get_current_farmer),
+    db: Session = Depends(get_db),
+):
+    """Retrieve private laboratory evidence metadata (owner or authorized reviewer)."""
+    obj = _get_soil_test_for_owner_or_reviewer_or_404(test_id, current_farmer, db)
+    if not obj.lab_evidence_ref:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="No laboratory evidence attached.")
+    legacy_meta = storage.get_legacy_evidence_metadata_by_ref(obj.lab_evidence_ref) or {}
+    submitted_at_str = (
+        obj.evidence_submitted_at.isoformat()
+        if obj.evidence_submitted_at is not None
+        else legacy_meta.get("submitted_at")
+    )
+    return EvidenceMetadataOut(
+        soil_test_id=obj.id,
+        field_id=obj.field_id,
+        soil_sample_id=obj.soil_sample_id,
+        lab_report_id=obj.lab_report_id or "",
+        laboratory_name=obj.laboratory_name or "",
+        lab_evidence_ref=obj.lab_evidence_ref,
+        evidence_review_status=normalize_evidence_review_status(obj.evidence_review_status) or "PENDING_EVIDENCE_REVIEW",
+        verification_status=obj.verification_status,
+        evidence_sha256=obj.evidence_sha256 or legacy_meta.get("sha256"),
+        submitted_by_farmer_id=obj.evidence_submitted_by_farmer_id or legacy_meta.get("submitted_by_farmer_id"),
+        submitted_at=submitted_at_str,
+        content_type=obj.evidence_content_type or legacy_meta.get("content_type"),
+        size_bytes=obj.evidence_size_bytes if obj.evidence_size_bytes is not None else legacy_meta.get("size_bytes"),
+    )
+
+
+@router.get("/soil-tests/{test_id}/evidence/file")
+def download_lab_evidence_file(
+    test_id: int,
+    current_farmer: Farmer = Depends(get_current_farmer),
+    db: Session = Depends(get_db),
+):
+    """Download private laboratory evidence file (owner or authorized reviewer, path-traversal guarded)."""
+    obj = _get_soil_test_for_owner_or_reviewer_or_404(test_id, current_farmer, db)
+    if not obj.lab_evidence_ref:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="No laboratory evidence attached.")
+    try:
+        raw = storage.read_evidence(obj.lab_evidence_ref)
+    except FileNotFoundError:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Evidence file missing on disk.")
+    legacy_meta = {}
+    if not obj.evidence_content_type:
+        legacy_meta = storage.get_legacy_evidence_metadata_by_ref(obj.lab_evidence_ref) or {}
+    media_type = obj.evidence_content_type or legacy_meta.get("content_type") or "application/octet-stream"
+    safe_filename = Path(obj.lab_evidence_ref).name
+    return Response(
+        content=raw,
+        media_type=media_type,
+        headers={
+            "X-Content-Type-Options": "nosniff",
+            "Content-Disposition": f'attachment; filename="{safe_filename}"',
+        },
+    )
+
+
+def _lock_soil_test_for_review(test_id: int, reviewer: Farmer, db: Session) -> SoilTest:
+    """Lock SoilTest row (with_for_update + populate_existing) and enforce review preconditions."""
+    stmt = (
+        select(SoilTest)
+        .where(SoilTest.id == test_id)
+        .execution_options(populate_existing=True)
+    )
+    bind = db.get_bind()
+    if bind is not None and bind.dialect.name != "sqlite":
+        stmt = stmt.with_for_update()
+    locked_obj = db.scalar(stmt)
+    if not locked_obj or not locked_obj.field:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Soil test not found.")
+    if not locked_obj.lab_evidence_ref:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="No laboratory evidence attached.")
+    if (
+        not locked_obj.evidence_sha256
+        or not locked_obj.lab_report_id
+        or not locked_obj.laboratory_name
+        or locked_obj.evidence_submitted_by_farmer_id is None
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Evidence metadata is incomplete and cannot be reviewed.",
+        )
+    if (
+        locked_obj.evidence_submitted_by_farmer_id == reviewer.id
+        or locked_obj.field.farmer_id == reviewer.id
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Reviewers cannot approve or reject evidence they submitted or own.",
+        )
+    if normalize_evidence_review_status(locked_obj.evidence_review_status) != "PENDING_EVIDENCE_REVIEW":
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Only pending laboratory evidence can be reviewed.",
+        )
+    return locked_obj
+
+
+@router.get("/reviewer/evidence/pending", response_model=list[PendingEvidenceItemOut])
+def list_pending_evidence_for_reviewer(
+    reviewer: Farmer = Depends(get_current_reviewer),
+    db: Session = Depends(get_db),
+):
+    """List pending laboratory evidence items excluding tests submitted or owned by the reviewer."""
+    stmt = (
+        select(SoilTest)
+        .join(Field, SoilTest.field_id == Field.id)
+        .where(
+            SoilTest.lab_evidence_ref.is_not(None),
+            SoilTest.evidence_review_status == "PENDING_EVIDENCE_REVIEW",
+            Field.farmer_id != reviewer.id,
+            or_(
+                SoilTest.evidence_submitted_by_farmer_id.is_(None),
+                SoilTest.evidence_submitted_by_farmer_id != reviewer.id,
+            ),
+        )
+        .order_by(SoilTest.id.asc())
+    )
+    rows = db.scalars(stmt).all()
+    return [
+        PendingEvidenceItemOut(
+            soil_test_id=row.id,
+            field_id=row.field_id,
+            soil_sample_id=row.soil_sample_id,
+            lab_report_id=row.lab_report_id,
+            laboratory_name=row.laboratory_name,
+            lab_evidence_ref=row.lab_evidence_ref,
+            evidence_review_status=normalize_evidence_review_status(row.evidence_review_status) or "PENDING_EVIDENCE_REVIEW",
+            evidence_sha256=row.evidence_sha256,
+            submitted_by_farmer_id=row.evidence_submitted_by_farmer_id,
+            submitted_at=row.evidence_submitted_at,
+        )
+        for row in rows
+    ]
+
+
+@router.post("/soil-tests/{test_id}/evidence/approve", response_model=EvidenceReviewOut)
+def approve_lab_evidence(
+    test_id: int,
+    reviewer: Farmer = Depends(get_current_reviewer),
+    db: Session = Depends(get_db),
+):
+    """Approve pending laboratory evidence after verifying file readability and live SHA-256."""
+    locked_obj = _lock_soil_test_for_review(test_id, reviewer, db)
+
+    try:
+        raw = storage.read_evidence(locked_obj.lab_evidence_ref)
+    except (FileNotFoundError, OSError):
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Evidence file missing or unreadable on disk.",
+        )
+
+    live_sha256 = hashlib.sha256(raw).hexdigest()
+    if live_sha256 != locked_obj.evidence_sha256:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Evidence file SHA-256 mismatch on disk; cannot approve.",
+        )
+
+    reviewed_at = datetime.now(timezone.utc)
+    locked_obj.evidence_review_status = "EVIDENCE_APPROVED"
+    locked_obj.verification_status = "laboratory_verified"
+    locked_obj.evidence_reviewer_id = reviewer.id
+    locked_obj.evidence_review_date = reviewed_at
+    locked_obj.rejection_reason = None
+
+    event = EvidenceReviewEvent(
+        soil_test_id=locked_obj.id,
+        reviewer_id=reviewer.id,
+        evidence_sha256=locked_obj.evidence_sha256,
+        lab_evidence_ref=locked_obj.lab_evidence_ref,
+        decision="EVIDENCE_APPROVED",
+        rejection_reason=None,
+        reviewed_at=reviewed_at,
+    )
+    db.add(event)
+    db.commit()
+    db.refresh(locked_obj)
+    db.refresh(event)
+
+    return EvidenceReviewOut(
+        soil_test_id=locked_obj.id,
+        field_id=locked_obj.field_id,
+        evidence_review_status=locked_obj.evidence_review_status,
+        verification_status=locked_obj.verification_status,
+        evidence_reviewer_id=locked_obj.evidence_reviewer_id,
+        evidence_review_date=locked_obj.evidence_review_date,
+        rejection_reason=locked_obj.rejection_reason,
+        evidence_sha256=locked_obj.evidence_sha256,
+        review_event=EvidenceReviewEventOut.model_validate(event),
+    )
+
+
+@router.post("/soil-tests/{test_id}/evidence/reject", response_model=EvidenceReviewOut)
+def reject_lab_evidence(
+    test_id: int,
+    body: EvidenceRejectIn,
+    reviewer: Farmer = Depends(get_current_reviewer),
+    db: Session = Depends(get_db),
+):
+    """Reject pending laboratory evidence with a mandatory non-blank reason."""
+    clean_reason = body.rejection_reason.strip()
+    if not clean_reason:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail="rejection_reason must not be blank.",
+        )
+
+    locked_obj = _lock_soil_test_for_review(test_id, reviewer, db)
+
+    reviewed_at = datetime.now(timezone.utc)
+    locked_obj.evidence_review_status = "EVIDENCE_REJECTED"
+    if not locked_obj.verification_status or locked_obj.verification_status == "laboratory_verified":
+        locked_obj.verification_status = "user_entered_unverified"
+    locked_obj.evidence_reviewer_id = reviewer.id
+    locked_obj.evidence_review_date = reviewed_at
+    locked_obj.rejection_reason = clean_reason
+
+    event = EvidenceReviewEvent(
+        soil_test_id=locked_obj.id,
+        reviewer_id=reviewer.id,
+        evidence_sha256=locked_obj.evidence_sha256,
+        lab_evidence_ref=locked_obj.lab_evidence_ref,
+        decision="EVIDENCE_REJECTED",
+        rejection_reason=clean_reason,
+        reviewed_at=reviewed_at,
+    )
+    db.add(event)
+    db.commit()
+    db.refresh(locked_obj)
+    db.refresh(event)
+
+    return EvidenceReviewOut(
+        soil_test_id=locked_obj.id,
+        field_id=locked_obj.field_id,
+        evidence_review_status=locked_obj.evidence_review_status,
+        verification_status=locked_obj.verification_status,
+        evidence_reviewer_id=locked_obj.evidence_reviewer_id,
+        evidence_review_date=locked_obj.evidence_review_date,
+        rejection_reason=locked_obj.rejection_reason,
+        evidence_sha256=locked_obj.evidence_sha256,
+        review_event=EvidenceReviewEventOut.model_validate(event),
+    )

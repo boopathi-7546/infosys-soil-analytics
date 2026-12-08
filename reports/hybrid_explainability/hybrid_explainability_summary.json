@@ -1,0 +1,132 @@
+{
+  "label": "infrastructure_test_only_untrained",
+  "non_causal_disclosure": "Attributions reflect model sensitivity only, not soil-chemistry causality.",
+  "nutrients": {
+    "N": {
+      "predicted_class": "High",
+      "image_grad_l2": 0.52687,
+      "tabular_grad_l2": 0.38308,
+      "image_modality_share": 0.579,
+      "tabular_modality_share": 0.421,
+      "gradcam_plot": "reports\\hybrid_explainability\\hybrid_gradcam_n.png",
+      "top_tabular_attributions": [
+        {
+          "feature": "silt_pct",
+          "attribution": 0.02586
+        },
+        {
+          "feature": "organic_matter",
+          "attribution": -0.01714
+        },
+        {
+          "feature": "clay_pct",
+          "attribution": 0.0146
+        },
+        {
+          "feature": "moisture",
+          "attribution": -0.01428
+        },
+        {
+          "feature": "bulk_density",
+          "attribution": -0.01221
+        },
+        {
+          "feature": "organic_carbon",
+          "attribution": -0.00659
+        },
+        {
+          "feature": "sample_depth_cm",
+          "attribution": -0.00549
+        },
+        {
+          "feature": "ph",
+          "attribution": -0.00533
+        }
+      ]
+    },
+    "P": {
+      "predicted_class": "High",
+      "image_grad_l2": 0.53072,
+      "tabular_grad_l2": 0.38737,
+      "image_modality_share": 0.5781,
+      "tabular_modality_share": 0.4219,
+      "gradcam_plot": "reports\\hybrid_explainability\\hybrid_gradcam_p.png",
+      "top_tabular_attributions": [
+        {
+          "feature": "organic_matter",
+          "attribution": -0.11514
+        },
+        {
+          "feature": "clay_pct",
+          "attribution": 0.09919
+        },
+        {
+          "feature": "silt_pct",
+          "attribution": -0.01729
+        },
+        {
+          "feature": "ph",
+          "attribution": 0.01377
+        },
+        {
+          "feature": "organic_carbon",
+          "attribution": 0.01132
+        },
+        {
+          "feature": "electrical_conductivity",
+          "attribution": 0.01073
+        },
+        {
+          "feature": "bulk_density",
+          "attribution": 0.00717
+        },
+        {
+          "feature": "moisture",
+          "attribution": -0.0054
+        }
+      ]
+    },
+    "K": {
+      "predicted_class": "High",
+      "image_grad_l2": 0.59035,
+      "tabular_grad_l2": 0.43733,
+      "image_modality_share": 0.5744,
+      "tabular_modality_share": 0.4256,
+      "gradcam_plot": "reports\\hybrid_explainability\\hybrid_gradcam_k.png",
+      "top_tabular_attributions": [
+        {
+          "feature": "organic_matter",
+          "attribution": 0.03164
+        },
+        {
+          "feature": "silt_pct",
+          "attribution": 0.0284
+        },
+        {
+          "feature": "ph",
+          "attribution": -0.02834
+        },
+        {
+          "feature": "moisture",
+          "attribution": -0.01383
+        },
+        {
+          "feature": "bulk_density",
+          "attribution": -0.013
+        },
+        {
+          "feature": "clay_pct",
+          "attribution": -0.01111
+        },
+        {
+          "feature": "electrical_conductivity",
+          "attribution": 0.00831
+        },
+        {
+          "feature": "sand_pct",
+          "attribution": -0.0007
+        }
+      ]
+    }
+  }
+}

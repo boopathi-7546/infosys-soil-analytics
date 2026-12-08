@@ -1,0 +1,6 @@
+{
+  "status": "BLOCKED_INSUFFICIENT_GENUINE_PAIRED_DATA",
+  "eligible_indian_paired_samples": 0,
+  "min_required": 50,
+  "reason": "Genuine raw-soil + approved lab pairs are unavailable; no synthetic pairs fabricated."
+}

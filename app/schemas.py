@@ -24,6 +24,7 @@ class FarmerOut(BaseModel):
     full_name: str
     email: str
     is_active: bool
+    is_reviewer: bool = False
     created_at: datetime
     google_id: str | None = None
     avatar_url: str | None = None
@@ -80,8 +81,7 @@ class FieldStats(BaseModel):
 # ---------------------------------------------------------------------------
 ALLOWED_NUTRIENT_UNITS = ("kg/ha", "mg/kg", "ppm")
 ALLOWED_BULK_DENSITY_UNITS = ("g/cm3", "kg/m3")
-ALLOWED_VERIFICATION_STATUSES = (
-    "laboratory_verified",
+CLIENT_CREATABLE_VERIFICATION_STATUSES = (
     "user_entered_unverified",
     "field_sensor_estimate",
 )
@@ -102,11 +102,7 @@ class SoilTestIn(BaseModel):
     bulk_density: float | None = Field(default=None, gt=0, le=3000)
     bulk_density_unit: Literal["g/cm3", "kg/m3"] | None = None
     sample_collected_at: datetime | None = None
-    verification_status: Literal[
-        "laboratory_verified",
-        "user_entered_unverified",
-        "field_sensor_estimate",
-    ] | None = None
+    verification_status: str | None = None
     image_id: int | None = Field(default=None, ge=1, description="Optional soil image ID to pair with this test")
     notes: str | None = Field(default=None, max_length=500)
 
@@ -155,6 +151,96 @@ class SoilTestOut(BaseModel):
     ph_method: str | None = None
     data_provenance: str | None = None
     npk_deficiency_diagnosis: dict[str, Any] | None = None
+    soil_sample_id: int | None = None
+    lab_report_id: str | None = None
+    laboratory_name: str | None = None
+    evidence_review_status: str | None = None
+
+
+class EvidenceMetadataOut(BaseModel):
+    soil_test_id: int
+    field_id: int
+    soil_sample_id: int | None = None
+    lab_report_id: str
+    laboratory_name: str
+    lab_evidence_ref: str
+    evidence_review_status: str
+    verification_status: str | None = None
+    evidence_sha256: str | None = None
+    submitted_by_farmer_id: int | None = None
+    submitted_at: str | None = None
+    content_type: str | None = None
+    size_bytes: int | None = None
+
+
+class EvidenceRejectIn(BaseModel):
+    rejection_reason: str = Field(..., min_length=1, max_length=500)
+
+
+class EvidenceReviewEventOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    soil_test_id: int
+    reviewer_id: int | None = None
+    evidence_sha256: str
+    lab_evidence_ref: str
+    decision: str
+    rejection_reason: str | None = None
+    reviewed_at: datetime
+
+
+class EvidenceReviewOut(BaseModel):
+    soil_test_id: int
+    field_id: int
+    evidence_review_status: str
+    verification_status: str | None = None
+    evidence_reviewer_id: int | None = None
+    evidence_review_date: datetime | None = None
+    rejection_reason: str | None = None
+    evidence_sha256: str
+    review_event: EvidenceReviewEventOut
+
+
+class PendingEvidenceItemOut(BaseModel):
+    soil_test_id: int
+    field_id: int
+    soil_sample_id: int | None = None
+    lab_report_id: str | None = None
+    laboratory_name: str | None = None
+    lab_evidence_ref: str
+    evidence_review_status: str
+    evidence_sha256: str | None = None
+    submitted_by_farmer_id: int | None = None
+    submitted_at: datetime | None = None
+
+
+class SoilSampleIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    field_id: int = Field(..., ge=1)
+    sample_id: str = Field(..., min_length=1, max_length=64)
+    collection_linkage_id: str = Field(..., min_length=1, max_length=80)
+    sample_collected_at: datetime | None = None
+    sample_depth_cm: float = Field(default=15.0, gt=0, le=300)
+    crop_type: str | None = Field(default=None, max_length=80)
+    crop_stage: str | None = Field(default=None, max_length=80)
+    consent_id: str | None = Field(default=None, max_length=80)
+
+
+class SoilSampleOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    field_id: int
+    sample_id: str
+    collection_linkage_id: str
+    sample_collected_at: datetime
+    sample_depth_cm: float
+    crop_type: str | None = None
+    crop_stage: str | None = None
+    consent_id: str | None = None
+    created_at: datetime
 
 
 class AdvisoryOut(BaseModel):
@@ -203,11 +289,25 @@ class SoilTrendResponseOut(BaseModel):
 # ---------------------------------------------------------------------------
 # Image Schemas
 # ---------------------------------------------------------------------------
+ALLOWED_RAW_PHOTO_CAPTURE_STAGES = (
+    "pre_bagging_in_situ",
+    "composite_tray_pre_quartering",
+    "core_exposed_face",
+)
+
+
 class ImageOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: int
     field_id: int
     soil_test_id: int | None = None
+    soil_sample_id: int | None = None
+    photo_capture_stage: str | None = None
+    image_sha256: str | None = None
+    camera_device: str | None = None
+    lighting_condition: str | None = None
+    color_card_present: bool | None = None
+    scale_ref_present: bool | None = None
     original_filename: str | None
     original_format: str
     size_bytes: int
@@ -236,6 +336,12 @@ class ImageUploadResponse(BaseModel):
 class Base64UploadIn(BaseModel):
     field_id: int
     image_data: str = Field(description="data:image/jpeg;base64,... or data:image/png;base64,...")
+    soil_sample_id: int | None = Field(default=None, ge=1)
+    photo_capture_stage: str | None = Field(default=None, max_length=40)
+    camera_device: str | None = Field(default=None, max_length=120)
+    lighting_condition: str | None = Field(default=None, max_length=40)
+    color_card_present: bool | None = None
+    scale_ref_present: bool | None = None
 
 
 class PreprocessResult(BaseModel):

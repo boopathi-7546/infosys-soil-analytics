@@ -1,5 +1,6 @@
 """Authentication router: registration, login, profile, and Google OAuth endpoints."""
 from datetime import timedelta
+import logging
 import urllib.parse
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request, status
@@ -33,6 +34,7 @@ from ..services.google_oauth import (
 )
 
 router = APIRouter(prefix="/auth", tags=["auth"])
+logger = logging.getLogger(__name__)
 
 
 @router.post("/register", response_model=TokenOut, status_code=status.HTTP_201_CREATED)
@@ -173,9 +175,17 @@ def google_callback_get(
     """Handle Google OAuth 2.0 callback for browser redirect or API client."""
     accept_header = request.headers.get("accept", "")
     wants_json = format == "json" or "application/json" in accept_header
+    logger.info(
+        "Google OAuth GET callback entered (host=%s, has_code=%s, has_state=%s, has_error=%s)",
+        request.headers.get("host"),
+        bool(code),
+        bool(state),
+        bool(error),
+    )
 
     if error:
         err_msg = error_description or error or "Google authentication was cancelled."
+        logger.warning("Google OAuth callback returned error: %s", err_msg)
         if wants_json:
             raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=err_msg)
         return RedirectResponse(
@@ -185,6 +195,7 @@ def google_callback_get(
 
     if not code or not state:
         err_msg = "Missing authorization code or state from Google callback."
+        logger.warning("Google OAuth callback missing required params (has_code=%s, has_state=%s)", bool(code), bool(state))
         if wants_json:
             raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=err_msg)
         return RedirectResponse(
@@ -218,6 +229,7 @@ def google_callback_get(
             data={"sub": str(farmer.id), "email": farmer.email},
             expires_delta=timedelta(minutes=expires_minutes),
         )
+        logger.info("Issued SoilSense JWT for Google OAuth farmer_id=%s (redirect_target=/?token=...)", farmer.id)
 
         if wants_json:
             return TokenOut(
@@ -231,6 +243,7 @@ def google_callback_get(
         return HTMLResponse(content=_build_auth_bridge_html(access_token))
 
     except HTTPException as exc:
+        logger.warning("Google OAuth callback HTTPException (status=%s, detail=%s)", exc.status_code, exc.detail)
         if wants_json:
             raise exc
         return RedirectResponse(
@@ -238,6 +251,7 @@ def google_callback_get(
             status_code=status.HTTP_302_FOUND,
         )
     except Exception as exc:
+        logger.exception("Unexpected error during Google OAuth callback: %s", exc)
         if wants_json:
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -253,10 +267,10 @@ def google_callback_get(
 def google_callback_post(payload: GoogleCallbackIn, db: Session = Depends(get_db)):
     """API-friendly POST endpoint for exchanging Google OAuth code and state for a JWT."""
     # Step 1: CSRF state verification
-    verify_oauth_state(payload.state)
+    state_payload = verify_oauth_state(payload.state)
 
     # Step 2: Code exchange
-    tokens = exchange_code_for_tokens(payload.code)
+    tokens = exchange_code_for_tokens(payload.code, redirect_uri=state_payload.get("redirect_uri"))
     google_access_token = tokens.get("access_token")
     if not google_access_token:
         raise HTTPException(

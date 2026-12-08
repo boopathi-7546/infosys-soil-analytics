@@ -125,7 +125,6 @@ def test_create_soil_test_with_metadata_and_pair_image(client):
             "bulk_density": 1.32,
             "bulk_density_unit": "g/cm3",
             "sample_collected_at": "2026-11-27T10:00:00Z",
-            "verification_status": "laboratory_verified",
             "image_id": image_id,
             "notes": "Paired sample",
         },
@@ -140,8 +139,8 @@ def test_create_soil_test_with_metadata_and_pair_image(client):
     assert data["sample_depth_cm"] == 15.0
     assert data["bulk_density"] == 1.32
     assert data["bulk_density_unit"] == "g/cm3"
-    assert data["verification_status"] == "laboratory_verified"
-    assert data["data_provenance"] == "Laboratory Verified"
+    assert data["verification_status"] == "user_entered_unverified"
+    assert data["data_provenance"] == "User-Entered Record (Unverified)"
     assert data["paired_image_ids"] == [image_id]
 
     # Verify image metadata & analysis_results now carry soil_test_id

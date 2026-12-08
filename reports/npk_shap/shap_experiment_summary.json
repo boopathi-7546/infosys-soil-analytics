@@ -1,0 +1,910 @@
+{
+  "experiment": "OTSP XGBoost NPK SHAP Explainability",
+  "random_seed": 42,
+  "dataset_path": "data/external/npk_verified/otsp_prepared.csv",
+  "dataset_provenance": "Ontario Topsoil Sampling Project (OMAFA, Zenodo 22681515, CC BY 4.0, n=1,511 across 504 farms)",
+  "shap_output_scale": "log_odds_margin (additive TreeExplainer contributions relative to expected_value; not probability %)",
+  "limitations": [
+    "Trained on Ontario (OTSP) topsoil only; cross-state Indian external validation yields Macro-F1 0.2639-0.4179 (LORO 0.18-0.45 for P/K).",
+    "Experimental ML only; do not use for prescriptive fertilizer dosing.",
+    "Omitted optional chemistry features (e.g., CEC, BD, Sand, Silt, Clay) are median-imputed and receive non-zero SHAP attributions."
+  ],
+  "versions": {
+    "shap": "0.51.0",
+    "xgboost": "3.2.0",
+    "sklearn": "1.9.1",
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "matplotlib": "3.11.2"
+  },
+  "nutrients": {
+    "N": {
+      "bundle_path": "models/npk_deficiency_xgboost/n_model.joblib",
+      "train_samples": 1209,
+      "test_samples": 302,
+      "train_farms": 403,
+      "test_farms": 101,
+      "feature_count": 56,
+      "expected_values": {
+        "Low": 0.0335,
+        "Medium": 0.1337,
+        "High": -0.0949
+      },
+      "max_reconstruction_error": 2.5860244932118803e-06,
+      "global_importance": [
+        {
+          "feature": "TOC",
+          "mean_abs_shap": 1.6162
+        },
+        {
+          "feature": "CEC",
+          "mean_abs_shap": 0.3142
+        },
+        {
+          "feature": "BD",
+          "mean_abs_shap": 0.2169
+        },
+        {
+          "feature": "Silt",
+          "mean_abs_shap": 0.1809
+        },
+        {
+          "feature": "Sand",
+          "mean_abs_shap": 0.125
+        },
+        {
+          "feature": "Potassium",
+          "mean_abs_shap": 0.1054
+        },
+        {
+          "feature": "OlsenP",
+          "mean_abs_shap": 0.0884
+        },
+        {
+          "feature": "pH_water",
+          "mean_abs_shap": 0.0881
+        },
+        {
+          "feature": "Clay",
+          "mean_abs_shap": 0.0768
+        },
+        {
+          "feature": "crop_clean_Forage",
+          "mean_abs_shap": 0.0595
+        },
+        {
+          "feature": "crop_clean_Peas",
+          "mean_abs_shap": 0.0284
+        },
+        {
+          "feature": "texture_clean_Clay",
+          "mean_abs_shap": 0.0273
+        }
+      ],
+      "per_class_top": {
+        "Low": [
+          {
+            "feature": "TOC",
+            "mean_abs_shap": 1.8726
+          },
+          {
+            "feature": "CEC",
+            "mean_abs_shap": 0.4398
+          },
+          {
+            "feature": "Silt",
+            "mean_abs_shap": 0.2285
+          },
+          {
+            "feature": "BD",
+            "mean_abs_shap": 0.1644
+          },
+          {
+            "feature": "Potassium",
+            "mean_abs_shap": 0.1275
+          },
+          {
+            "feature": "Clay",
+            "mean_abs_shap": 0.1171
+          },
+          {
+            "feature": "pH_water",
+            "mean_abs_shap": 0.1114
+          },
+          {
+            "feature": "Sand",
+            "mean_abs_shap": 0.0777
+          },
+          {
+            "feature": "crop_clean_Forage",
+            "mean_abs_shap": 0.0734
+          },
+          {
+            "feature": "OlsenP",
+            "mean_abs_shap": 0.0635
+          }
+        ],
+        "Medium": [
+          {
+            "feature": "TOC",
+            "mean_abs_shap": 0.9515
+          },
+          {
+            "feature": "Sand",
+            "mean_abs_shap": 0.1334
+          },
+          {
+            "feature": "BD",
+            "mean_abs_shap": 0.1175
+          },
+          {
+            "feature": "CEC",
+            "mean_abs_shap": 0.1065
+          },
+          {
+            "feature": "Potassium",
+            "mean_abs_shap": 0.0987
+          },
+          {
+            "feature": "OlsenP",
+            "mean_abs_shap": 0.0929
+          },
+          {
+            "feature": "Silt",
+            "mean_abs_shap": 0.0662
+          },
+          {
+            "feature": "Clay",
+            "mean_abs_shap": 0.0656
+          },
+          {
+            "feature": "pH_water",
+            "mean_abs_shap": 0.063
+          },
+          {
+            "feature": "crop_clean_Soybeans",
+            "mean_abs_shap": 0.0299
+          }
+        ],
+        "High": [
+          {
+            "feature": "TOC",
+            "mean_abs_shap": 2.0245
+          },
+          {
+            "feature": "CEC",
+            "mean_abs_shap": 0.3963
+          },
+          {
+            "feature": "BD",
+            "mean_abs_shap": 0.3687
+          },
+          {
+            "feature": "Silt",
+            "mean_abs_shap": 0.248
+          },
+          {
+            "feature": "Sand",
+            "mean_abs_shap": 0.1639
+          },
+          {
+            "feature": "OlsenP",
+            "mean_abs_shap": 0.109
+          },
+          {
+            "feature": "crop_clean_Forage",
+            "mean_abs_shap": 0.0953
+          },
+          {
+            "feature": "Potassium",
+            "mean_abs_shap": 0.0901
+          },
+          {
+            "feature": "pH_water",
+            "mean_abs_shap": 0.0898
+          },
+          {
+            "feature": "Clay",
+            "mean_abs_shap": 0.0478
+          }
+        ]
+      },
+      "low_summary_bar_plot": "reports/npk_shap/n_low_summary_bar.png",
+      "low_beeswarm_plot": "reports/npk_shap/n_low_beeswarm.png",
+      "representative_cases": [
+        {
+          "case_id": 1,
+          "case_type": "high_conf_low_deficiency",
+          "test_row_position": 198,
+          "original_csv_index": 1062,
+          "survey_id": "OTSP_355",
+          "true_label": "Low",
+          "predicted_label": "Low",
+          "predicted_probabilities": {
+            "Low": 0.9962,
+            "Medium": 0.0033,
+            "High": 0.0004
+          },
+          "base_value_margin": 0.0335,
+          "model_margin": 3.0792,
+          "reconstructed_margin": 3.0792,
+          "waterfall_plot": "reports/npk_shap/n_waterfall_case_1.png",
+          "top_factors": [
+            {
+              "feature": "TOC",
+              "transformed_value": 0.4,
+              "shap_value": 1.9755
+            },
+            {
+              "feature": "CEC",
+              "transformed_value": 2.65,
+              "shap_value": 0.6559
+            },
+            {
+              "feature": "Silt",
+              "transformed_value": 4.9,
+              "shap_value": 0.2388
+            },
+            {
+              "feature": "pH_water",
+              "transformed_value": 7.05,
+              "shap_value": 0.1479
+            },
+            {
+              "feature": "Clay",
+              "transformed_value": 2.5,
+              "shap_value": -0.0843
+            },
+            {
+              "feature": "OlsenP",
+              "transformed_value": 48.0,
+              "shap_value": -0.062
+            }
+          ]
+        },
+        {
+          "case_id": 2,
+          "case_type": "borderline_case",
+          "test_row_position": 275,
+          "original_csv_index": 1448,
+          "survey_id": "OTSP_484",
+          "true_label": "High",
+          "predicted_label": "Medium",
+          "predicted_probabilities": {
+            "Low": 0.0071,
+            "Medium": 0.504,
+            "High": 0.4889
+          },
+          "base_value_margin": 0.1337,
+          "model_margin": 0.3289,
+          "reconstructed_margin": 0.3289,
+          "waterfall_plot": "reports/npk_shap/n_waterfall_case_2.png",
+          "top_factors": [
+            {
+              "feature": "TOC",
+              "transformed_value": 2.85,
+              "shap_value": -0.6068
+            },
+            {
+              "feature": "BD",
+              "transformed_value": 1.4095,
+              "shap_value": 0.2365
+            },
+            {
+              "feature": "OlsenP",
+              "transformed_value": 23.0,
+              "shap_value": 0.1904
+            },
+            {
+              "feature": "CEC",
+              "transformed_value": 27.1,
+              "shap_value": 0.1649
+            },
+            {
+              "feature": "Sand",
+              "transformed_value": 6.3,
+              "shap_value": 0.0735
+            },
+            {
+              "feature": "Potassium",
+              "transformed_value": 143.0,
+              "shap_value": -0.0726
+            }
+          ]
+        }
+      ]
+    },
+    "P": {
+      "bundle_path": "models/npk_deficiency_xgboost/p_model.joblib",
+      "train_samples": 1206,
+      "test_samples": 302,
+      "train_farms": 403,
+      "test_farms": 101,
+      "feature_count": 56,
+      "expected_values": {
+        "Low": -0.0542,
+        "Medium": 0.0507,
+        "High": -0.0918
+      },
+      "max_reconstruction_error": 1.7246929928660393e-06,
+      "global_importance": [
+        {
+          "feature": "Potassium",
+          "mean_abs_shap": 0.5294
+        },
+        {
+          "feature": "Clay",
+          "mean_abs_shap": 0.1481
+        },
+        {
+          "feature": "crop_clean_Pasture",
+          "mean_abs_shap": 0.1466
+        },
+        {
+          "feature": "BD",
+          "mean_abs_shap": 0.1206
+        },
+        {
+          "feature": "pH_water",
+          "mean_abs_shap": 0.1023
+        },
+        {
+          "feature": "Nitrogen",
+          "mean_abs_shap": 0.0965
+        },
+        {
+          "feature": "TOC",
+          "mean_abs_shap": 0.0867
+        },
+        {
+          "feature": "Sand",
+          "mean_abs_shap": 0.0847
+        },
+        {
+          "feature": "CEC",
+          "mean_abs_shap": 0.0649
+        },
+        {
+          "feature": "Silt",
+          "mean_abs_shap": 0.0618
+        },
+        {
+          "feature": "crop_clean_Forage",
+          "mean_abs_shap": 0.0557
+        },
+        {
+          "feature": "crop_clean_Soybeans",
+          "mean_abs_shap": 0.0383
+        }
+      ],
+      "per_class_top": {
+        "Low": [
+          {
+            "feature": "Potassium",
+            "mean_abs_shap": 0.6349
+          },
+          {
+            "feature": "crop_clean_Pasture",
+            "mean_abs_shap": 0.2799
+          },
+          {
+            "feature": "Clay",
+            "mean_abs_shap": 0.1988
+          },
+          {
+            "feature": "BD",
+            "mean_abs_shap": 0.1581
+          },
+          {
+            "feature": "pH_water",
+            "mean_abs_shap": 0.1207
+          },
+          {
+            "feature": "crop_clean_Forage",
+            "mean_abs_shap": 0.1153
+          },
+          {
+            "feature": "CEC",
+            "mean_abs_shap": 0.0974
+          },
+          {
+            "feature": "TOC",
+            "mean_abs_shap": 0.0919
+          },
+          {
+            "feature": "Nitrogen",
+            "mean_abs_shap": 0.0845
+          },
+          {
+            "feature": "Sand",
+            "mean_abs_shap": 0.0809
+          }
+        ],
+        "Medium": [
+          {
+            "feature": "Potassium",
+            "mean_abs_shap": 0.1751
+          },
+          {
+            "feature": "BD",
+            "mean_abs_shap": 0.1288
+          },
+          {
+            "feature": "TOC",
+            "mean_abs_shap": 0.0996
+          },
+          {
+            "feature": "crop_clean_Pasture",
+            "mean_abs_shap": 0.0958
+          },
+          {
+            "feature": "Nitrogen",
+            "mean_abs_shap": 0.0776
+          },
+          {
+            "feature": "Silt",
+            "mean_abs_shap": 0.0677
+          },
+          {
+            "feature": "pH_water",
+            "mean_abs_shap": 0.0644
+          },
+          {
+            "feature": "CEC",
+            "mean_abs_shap": 0.0605
+          },
+          {
+            "feature": "Sand",
+            "mean_abs_shap": 0.0526
+          },
+          {
+            "feature": "Clay",
+            "mean_abs_shap": 0.0448
+          }
+        ],
+        "High": [
+          {
+            "feature": "Potassium",
+            "mean_abs_shap": 0.7781
+          },
+          {
+            "feature": "Clay",
+            "mean_abs_shap": 0.2008
+          },
+          {
+            "feature": "Nitrogen",
+            "mean_abs_shap": 0.1274
+          },
+          {
+            "feature": "pH_water",
+            "mean_abs_shap": 0.1217
+          },
+          {
+            "feature": "Sand",
+            "mean_abs_shap": 0.1206
+          },
+          {
+            "feature": "Silt",
+            "mean_abs_shap": 0.0756
+          },
+          {
+            "feature": "BD",
+            "mean_abs_shap": 0.0748
+          },
+          {
+            "feature": "TOC",
+            "mean_abs_shap": 0.0685
+          },
+          {
+            "feature": "crop_clean_Pasture",
+            "mean_abs_shap": 0.0641
+          },
+          {
+            "feature": "crop_clean_Soybeans",
+            "mean_abs_shap": 0.0487
+          }
+        ]
+      },
+      "low_summary_bar_plot": "reports/npk_shap/p_low_summary_bar.png",
+      "low_beeswarm_plot": "reports/npk_shap/p_low_beeswarm.png",
+      "representative_cases": [
+        {
+          "case_id": 1,
+          "case_type": "high_conf_low_deficiency",
+          "test_row_position": 44,
+          "original_csv_index": 212,
+          "survey_id": "OTSP_071",
+          "true_label": "Low",
+          "predicted_label": "Low",
+          "predicted_probabilities": {
+            "Low": 0.9891,
+            "Medium": 0.0086,
+            "High": 0.0024
+          },
+          "base_value_margin": -0.0542,
+          "model_margin": 3.5943,
+          "reconstructed_margin": 3.5944,
+          "waterfall_plot": "reports/npk_shap/p_waterfall_case_1.png",
+          "top_factors": [
+            {
+              "feature": "crop_clean_Pasture",
+              "transformed_value": 1.0,
+              "shap_value": 1.8859
+            },
+            {
+              "feature": "Potassium",
+              "transformed_value": 41.8,
+              "shap_value": 1.1864
+            },
+            {
+              "feature": "Clay",
+              "transformed_value": 17.7,
+              "shap_value": 0.1763
+            },
+            {
+              "feature": "Nitrogen",
+              "transformed_value": 0.14,
+              "shap_value": 0.1714
+            },
+            {
+              "feature": "TOC",
+              "transformed_value": 1.96,
+              "shap_value": 0.1296
+            },
+            {
+              "feature": "Silt",
+              "transformed_value": 38.9,
+              "shap_value": 0.1153
+            }
+          ]
+        },
+        {
+          "case_id": 2,
+          "case_type": "borderline_case",
+          "test_row_position": 275,
+          "original_csv_index": 1448,
+          "survey_id": "OTSP_484",
+          "true_label": "High",
+          "predicted_label": "High",
+          "predicted_probabilities": {
+            "Low": 0.0762,
+            "Medium": 0.4603,
+            "High": 0.4635
+          },
+          "base_value_margin": -0.0918,
+          "model_margin": 0.2614,
+          "reconstructed_margin": 0.2614,
+          "waterfall_plot": "reports/npk_shap/p_waterfall_case_2.png",
+          "top_factors": [
+            {
+              "feature": "BD",
+              "transformed_value": 1.4095,
+              "shap_value": 0.0945
+            },
+            {
+              "feature": "CEC",
+              "transformed_value": 27.1,
+              "shap_value": -0.0942
+            },
+            {
+              "feature": "pH_water",
+              "transformed_value": 7.56,
+              "shap_value": 0.0877
+            },
+            {
+              "feature": "Nitrogen",
+              "transformed_value": 0.29,
+              "shap_value": 0.0842
+            },
+            {
+              "feature": "TOC",
+              "transformed_value": 2.85,
+              "shap_value": 0.0798
+            },
+            {
+              "feature": "crop_clean_Soybeans",
+              "transformed_value": 0.0,
+              "shap_value": 0.0352
+            }
+          ]
+        }
+      ]
+    },
+    "K": {
+      "bundle_path": "models/npk_deficiency_xgboost/k_model.joblib",
+      "train_samples": 1209,
+      "test_samples": 302,
+      "train_farms": 403,
+      "test_farms": 101,
+      "feature_count": 56,
+      "expected_values": {
+        "Low": -0.0444,
+        "Medium": 0.1074,
+        "High": -0.1045
+      },
+      "max_reconstruction_error": 2.2934909793548286e-06,
+      "global_importance": [
+        {
+          "feature": "OlsenP",
+          "mean_abs_shap": 0.5953
+        },
+        {
+          "feature": "Clay",
+          "mean_abs_shap": 0.5362
+        },
+        {
+          "feature": "Silt",
+          "mean_abs_shap": 0.1443
+        },
+        {
+          "feature": "crop_clean_Forage",
+          "mean_abs_shap": 0.131
+        },
+        {
+          "feature": "Sand",
+          "mean_abs_shap": 0.1214
+        },
+        {
+          "feature": "pH_water",
+          "mean_abs_shap": 0.1082
+        },
+        {
+          "feature": "BD",
+          "mean_abs_shap": 0.1054
+        },
+        {
+          "feature": "CEC",
+          "mean_abs_shap": 0.0948
+        },
+        {
+          "feature": "TOC",
+          "mean_abs_shap": 0.081
+        },
+        {
+          "feature": "Nitrogen",
+          "mean_abs_shap": 0.0726
+        },
+        {
+          "feature": "crop_clean_Corn",
+          "mean_abs_shap": 0.0361
+        },
+        {
+          "feature": "crop_clean_Soybeans",
+          "mean_abs_shap": 0.0186
+        }
+      ],
+      "per_class_top": {
+        "Low": [
+          {
+            "feature": "Clay",
+            "mean_abs_shap": 0.8973
+          },
+          {
+            "feature": "OlsenP",
+            "mean_abs_shap": 0.7193
+          },
+          {
+            "feature": "Sand",
+            "mean_abs_shap": 0.1845
+          },
+          {
+            "feature": "crop_clean_Forage",
+            "mean_abs_shap": 0.152
+          },
+          {
+            "feature": "Silt",
+            "mean_abs_shap": 0.139
+          },
+          {
+            "feature": "pH_water",
+            "mean_abs_shap": 0.1226
+          },
+          {
+            "feature": "BD",
+            "mean_abs_shap": 0.1122
+          },
+          {
+            "feature": "CEC",
+            "mean_abs_shap": 0.1039
+          },
+          {
+            "feature": "TOC",
+            "mean_abs_shap": 0.0797
+          },
+          {
+            "feature": "crop_clean_Corn",
+            "mean_abs_shap": 0.0702
+          }
+        ],
+        "Medium": [
+          {
+            "feature": "OlsenP",
+            "mean_abs_shap": 0.2238
+          },
+          {
+            "feature": "Silt",
+            "mean_abs_shap": 0.1423
+          },
+          {
+            "feature": "Clay",
+            "mean_abs_shap": 0.1352
+          },
+          {
+            "feature": "BD",
+            "mean_abs_shap": 0.0952
+          },
+          {
+            "feature": "CEC",
+            "mean_abs_shap": 0.0901
+          },
+          {
+            "feature": "pH_water",
+            "mean_abs_shap": 0.0879
+          },
+          {
+            "feature": "TOC",
+            "mean_abs_shap": 0.0878
+          },
+          {
+            "feature": "Sand",
+            "mean_abs_shap": 0.0841
+          },
+          {
+            "feature": "Nitrogen",
+            "mean_abs_shap": 0.0529
+          },
+          {
+            "feature": "crop_clean_Soybeans",
+            "mean_abs_shap": 0.0352
+          }
+        ],
+        "High": [
+          {
+            "feature": "OlsenP",
+            "mean_abs_shap": 0.8429
+          },
+          {
+            "feature": "Clay",
+            "mean_abs_shap": 0.5763
+          },
+          {
+            "feature": "crop_clean_Forage",
+            "mean_abs_shap": 0.2209
+          },
+          {
+            "feature": "Silt",
+            "mean_abs_shap": 0.1516
+          },
+          {
+            "feature": "pH_water",
+            "mean_abs_shap": 0.1142
+          },
+          {
+            "feature": "BD",
+            "mean_abs_shap": 0.1087
+          },
+          {
+            "feature": "Nitrogen",
+            "mean_abs_shap": 0.1005
+          },
+          {
+            "feature": "Sand",
+            "mean_abs_shap": 0.0957
+          },
+          {
+            "feature": "CEC",
+            "mean_abs_shap": 0.0905
+          },
+          {
+            "feature": "TOC",
+            "mean_abs_shap": 0.0754
+          }
+        ]
+      },
+      "low_summary_bar_plot": "reports/npk_shap/k_low_summary_bar.png",
+      "low_beeswarm_plot": "reports/npk_shap/k_low_beeswarm.png",
+      "representative_cases": [
+        {
+          "case_id": 1,
+          "case_type": "high_conf_low_deficiency",
+          "test_row_position": 248,
+          "original_csv_index": 1352,
+          "survey_id": "OTSP_452",
+          "true_label": "Low",
+          "predicted_label": "Low",
+          "predicted_probabilities": {
+            "Low": 0.9805,
+            "Medium": 0.0162,
+            "High": 0.0033
+          },
+          "base_value_margin": -0.0444,
+          "model_margin": 3.0701,
+          "reconstructed_margin": 3.0701,
+          "waterfall_plot": "reports/npk_shap/k_waterfall_case_1.png",
+          "top_factors": [
+            {
+              "feature": "OlsenP",
+              "transformed_value": 3.62,
+              "shap_value": 1.157
+            },
+            {
+              "feature": "Clay",
+              "transformed_value": 12.2,
+              "shap_value": 0.7205
+            },
+            {
+              "feature": "crop_clean_Forage",
+              "transformed_value": 1.0,
+              "shap_value": 0.5351
+            },
+            {
+              "feature": "Sand",
+              "transformed_value": 66.0,
+              "shap_value": 0.4202
+            },
+            {
+              "feature": "Nitrogen",
+              "transformed_value": 0.18,
+              "shap_value": 0.1159
+            },
+            {
+              "feature": "TOC",
+              "transformed_value": 1.75,
+              "shap_value": 0.1057
+            }
+          ]
+        },
+        {
+          "case_id": 2,
+          "case_type": "borderline_case",
+          "test_row_position": 102,
+          "original_csv_index": 516,
+          "survey_id": "OTSP_173",
+          "true_label": "Medium",
+          "predicted_label": "High",
+          "predicted_probabilities": {
+            "Low": 0.0456,
+            "Medium": 0.4769,
+            "High": 0.4774
+          },
+          "base_value_margin": -0.1045,
+          "model_margin": 0.3116,
+          "reconstructed_margin": 0.3116,
+          "waterfall_plot": "reports/npk_shap/k_waterfall_case_2.png",
+          "top_factors": [
+            {
+              "feature": "Clay",
+              "transformed_value": 11.4,
+              "shap_value": -0.6995
+            },
+            {
+              "feature": "OlsenP",
+              "transformed_value": 32.0,
+              "shap_value": 0.6862
+            },
+            {
+              "feature": "CEC",
+              "transformed_value": 7.12,
+              "shap_value": -0.1907
+            },
+            {
+              "feature": "Silt",
+              "transformed_value": 16.7,
+              "shap_value": 0.1719
+            },
+            {
+              "feature": "crop_clean_Forage",
+              "transformed_value": 0.0,
+              "shap_value": 0.1071
+            },
+            {
+              "feature": "pH_water",
+              "transformed_value": 7.17,
+              "shap_value": 0.1014
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

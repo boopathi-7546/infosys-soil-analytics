@@ -1,14 +1,18 @@
 import base64
+from datetime import datetime
+import hashlib
 import math
 import re
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Response, UploadFile, status
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from .. import config
 from ..database import get_db
-from ..models import AnalysisResult, Farmer, Field, SoilImage, SoilTest
+from ..models import AnalysisResult, Farmer, Field, SoilImage, SoilSample, SoilTest
 from ..schemas import (
+    ALLOWED_RAW_PHOTO_CAPTURE_STAGES,
     Base64UploadIn,
     ImageOut,
     ImagePairSoilTestIn,
@@ -42,15 +46,123 @@ def _get_farmer_image_or_404(image_id: int, current_farmer: Farmer, db: Session)
     return obj
 
 
+def _validate_sample_and_stage(
+    field: Field,
+    current_farmer: Farmer,
+    db: Session,
+    soil_sample_id: int | None,
+    photo_capture_stage: str | None,
+) -> tuple[int | None, str | None]:
+    """Validate optional SoilSample linkage and raw-soil photo_capture_stage."""
+    clean_stage: str | None = None
+    if photo_capture_stage is not None:
+        clean_stage = photo_capture_stage.strip().lower()
+        if clean_stage not in ALLOWED_RAW_PHOTO_CAPTURE_STAGES:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+                detail=(
+                    f"Unsupported photo_capture_stage '{photo_capture_stage}'. "
+                    f"Allowed raw-soil stages: {ALLOWED_RAW_PHOTO_CAPTURE_STAGES}."
+                ),
+            )
+
+    if soil_sample_id is not None:
+        sample = db.get(SoilSample, soil_sample_id)
+        if not sample or not sample.field or sample.field.farmer_id != current_farmer.id:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Soil sample not found")
+        if sample.field_id != field.id:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+                detail="Soil sample does not belong to the selected field.",
+            )
+        if not clean_stage:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+                detail=(
+                    "photo_capture_stage is required when linking an image to a SoilSample. "
+                    f"Allowed raw-soil stages: {ALLOWED_RAW_PHOTO_CAPTURE_STAGES}."
+                ),
+            )
+    return soil_sample_id, clean_stage
+
+
+def _persist_validated_soil_image(
+    *,
+    field: Field,
+    result,
+    original_filename: str | None,
+    soil_sample_id: int | None,
+    photo_capture_stage: str | None,
+    camera_device: str | None,
+    lighting_condition: str | None,
+    color_card_present: bool | None,
+    scale_ref_present: bool | None,
+    db: Session,
+) -> ImageUploadOut:
+    image_sha256: str | None = None
+    if soil_sample_id is not None:
+        image_sha256 = hashlib.sha256(result.data).hexdigest()
+        if db.scalar(select(SoilImage.id).where(SoilImage.image_sha256 == image_sha256)) is not None:
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail="Duplicate soil image detected (SHA-256 already registered).",
+            )
+
+    rel_path = storage.save_image(field.id, result.data)
+    obj = SoilImage(
+        field_id=field.id,
+        soil_sample_id=soil_sample_id,
+        photo_capture_stage=photo_capture_stage,
+        image_sha256=image_sha256,
+        camera_device=camera_device.strip()[:120] if camera_device else None,
+        lighting_condition=lighting_condition.strip()[:40] if lighting_condition else None,
+        color_card_present=color_card_present,
+        scale_ref_present=scale_ref_present,
+        file_path=rel_path,
+        original_filename=original_filename,
+        original_format=result.original_format,
+        size_bytes=len(result.data),
+        width=result.width,
+        height=result.height,
+        blur_score=result.blur_score,
+    )
+    try:
+        db.add(obj)
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        storage.delete_image(rel_path)
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Duplicate soil image detected (SHA-256 already registered).",
+        )
+    except Exception:
+        db.rollback()
+        storage.delete_image(rel_path)
+        raise
+    db.refresh(obj)
+    return ImageUploadOut(image=ImageOut.model_validate(obj), warnings=result.warnings)
+
+
 @router.post("/fields/{field_id}/images", response_model=ImageUploadOut, status_code=status.HTTP_201_CREATED)
 async def upload_image_for_field(
     field_id: int,
     file: UploadFile = File(...),
+    soil_sample_id: int | None = Form(default=None),
+    photo_capture_stage: str | None = Form(default=None),
+    camera_device: str | None = Form(default=None),
+    lighting_condition: str | None = Form(default=None),
+    color_card_present: bool | None = Form(default=None),
+    scale_ref_present: bool | None = Form(default=None),
+    captured_at: datetime | None = Form(default=None),
     current_farmer: Farmer = Depends(get_current_farmer),
     db: Session = Depends(get_db),
 ):
     """Multipart file upload (strictly owned by authenticated farmer)."""
     field = get_farmer_field_or_404(field_id, current_farmer, db)
+    linked_sample_id, clean_stage = _validate_sample_and_stage(
+        field, current_farmer, db, soil_sample_id, photo_capture_stage
+    )
 
     max_bytes = config.MAX_UPLOAD_MB * 1024 * 1024
     raw = await file.read(max_bytes + 1)
@@ -65,37 +177,48 @@ async def upload_image_for_field(
             detail=str(e),
         )
 
-    rel_path = storage.save_image(field.id, result.data)
-    obj = SoilImage(
-        field_id=field.id,
-        file_path=rel_path,
+    return _persist_validated_soil_image(
+        field=field,
+        result=result,
         original_filename=(file.filename or "")[:255] or None,
-        original_format=result.original_format,
-        size_bytes=len(result.data),
-        width=result.width,
-        height=result.height,
-        blur_score=result.blur_score,
+        soil_sample_id=linked_sample_id,
+        photo_capture_stage=clean_stage,
+        camera_device=camera_device,
+        lighting_condition=lighting_condition,
+        color_card_present=color_card_present,
+        scale_ref_present=scale_ref_present,
+        db=db,
     )
-    try:
-        db.add(obj)
-        db.commit()
-    except Exception:
-        db.rollback()
-        storage.delete_image(rel_path)
-        raise
-    db.refresh(obj)
-    return ImageUploadOut(image=ImageOut.model_validate(obj), warnings=result.warnings)
 
 
 @router.post("/images/upload", response_model=ImageUploadOut, status_code=status.HTTP_201_CREATED)
 async def upload_image_flat(
     field_id: int = Form(...),
     file: UploadFile = File(...),
+    soil_sample_id: int | None = Form(default=None),
+    photo_capture_stage: str | None = Form(default=None),
+    camera_device: str | None = Form(default=None),
+    lighting_condition: str | None = Form(default=None),
+    color_card_present: bool | None = Form(default=None),
+    scale_ref_present: bool | None = Form(default=None),
+    captured_at: datetime | None = Form(default=None),
     current_farmer: Farmer = Depends(get_current_farmer),
     db: Session = Depends(get_db),
 ):
     """Alternative flat upload endpoint matching frontend form-data conventions."""
-    return await upload_image_for_field(field_id=field_id, file=file, current_farmer=current_farmer, db=db)
+    return await upload_image_for_field(
+        field_id=field_id,
+        file=file,
+        soil_sample_id=soil_sample_id,
+        photo_capture_stage=photo_capture_stage,
+        camera_device=camera_device,
+        lighting_condition=lighting_condition,
+        color_card_present=color_card_present,
+        scale_ref_present=scale_ref_present,
+        captured_at=captured_at,
+        current_farmer=current_farmer,
+        db=db,
+    )
 
 
 @router.post("/images/upload-base64", response_model=ImageUploadOut, status_code=status.HTTP_201_CREATED)
@@ -106,6 +229,9 @@ def upload_image_base64(
 ):
     """Receives base64-encoded image data from live camera capture (strictly checks farm ownership)."""
     field = get_farmer_field_or_404(payload.field_id, current_farmer, db)
+    linked_sample_id, clean_stage = _validate_sample_and_stage(
+        field, current_farmer, db, payload.soil_sample_id, payload.photo_capture_stage
+    )
 
     raw_str = payload.image_data.strip()
     content_type = "image/jpeg"
@@ -134,26 +260,18 @@ def upload_image_base64(
             detail=str(e),
         )
 
-    rel_path = storage.save_image(field.id, result.data)
-    obj = SoilImage(
-        field_id=field.id,
-        file_path=rel_path,
+    return _persist_validated_soil_image(
+        field=field,
+        result=result,
         original_filename="camera_capture.jpg",
-        original_format=result.original_format,
-        size_bytes=len(result.data),
-        width=result.width,
-        height=result.height,
-        blur_score=result.blur_score,
+        soil_sample_id=linked_sample_id,
+        photo_capture_stage=clean_stage,
+        camera_device=payload.camera_device,
+        lighting_condition=payload.lighting_condition,
+        color_card_present=payload.color_card_present,
+        scale_ref_present=payload.scale_ref_present,
+        db=db,
     )
-    try:
-        db.add(obj)
-        db.commit()
-    except Exception:
-        db.rollback()
-        storage.delete_image(rel_path)
-        raise
-    db.refresh(obj)
-    return ImageUploadOut(image=ImageOut.model_validate(obj), warnings=result.warnings)
 
 
 @router.get("/fields/{field_id}/images", response_model=list[ImageOut])

@@ -1,0 +1,3 @@
+sample_id,collection_linkage_id,farm_id,field_id,collection_date,sample_depth_cm,crop_type,crop_stage,consent_id,notes
+IN-TN-FARM001-SAMPLE001,BAG-TN-FARM001-001,IN-TN-FARM001,FIELD001,2026-12-07,15.0,Paddy,pre_sowing,CONSENT-TN-001,ILLUSTRATIVE EXAMPLE ONLY - NOT GENUINE COLLECTED DATA
+

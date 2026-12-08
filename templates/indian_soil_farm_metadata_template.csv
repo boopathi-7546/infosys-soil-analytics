@@ -1,0 +1,3 @@
+farm_id,field_id,district,state,agro_climatic_zone,latitude,longitude,elevation_m,irrigation_type,soil_series_or_type,consent_verified,notes
+IN-TN-FARM001,FIELD001,Coimbatore,Tamil Nadu,Western Zone,11.0168,76.9558,411,canal_and_borewell,clay_loam,true,ILLUSTRATIVE EXAMPLE ONLY - NOT GENUINE COLLECTED DATA
+
